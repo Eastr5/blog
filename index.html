@@ -15,18 +15,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js")</script>
 <script src="assets/js/marked.min.js"></script>
+<link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* 标题宋体：自托管的思源宋体子集（scripts/build_font_subset.py 生成），访客无需本机安装 */
+@font-face{
+  font-family:"SZ Serif";
+  src:url("assets/fonts/noto-serif-sc-subset.woff2") format("woff2");
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
 :root{
-  --paper:#F6F5F1; --ink:#1B1A17; --soft:#4A4842; --muted:#8C887D; --line:#DDDBD2;
-  --green:#1F7A52; --green-deep:#0F4B32; --green-soft:#E9EFE9;
-  --tan:#A8692F; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --serif:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --paper:#F6F5F1; --ink:#1B1A17; --soft:#45433D; --muted:#6F6B62; --line:#DFDCD2;
+  --green:#1F7A52; --green-deep:#0F4B32; --green-soft:#E5EEE7;
+  --tan:#9A5F28;
+  /* 子集缺字时，依次回落到本机的思源宋体、华文宋体 */
+  --serif:"SZ Serif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  --latin:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  /* 等宽只管数字和英文；中文落到黑体，避免回落成新宋体 */
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  --measure:760px; --gutter:28px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --paper:#191917; --ink:#E9E6DE; --soft:#C3BFB4; --muted:#8E8A7E; --line:#33312B;
-    --green:#5CB98C; --green-deep:#0E2E20; --green-soft:#1C2620;
-    --tan:#C98F55;
+    --paper:#191917; --ink:#ECE9E1; --soft:#C9C5BB; --muted:#9C988C; --line:#35332D;
+    --green:#62BE91; --green-deep:#0E2E20; --green-soft:#1D2A22;
+    --tan:#CF9659;
   }
 }
 *{box-sizing:border-box}
@@ -39,7 +52,7 @@
 .dotfield.ready{opacity:1}
 .masthead,main,.foot{position:relative; z-index:1}
 .progress{
-  position:fixed; top:0; left:0; width:100%; height:2px; z-index:60;
+  position:fixed; top:0; left:0; width:100%; height:3px; z-index:60;
   background:var(--tan); transform:scaleX(0); transform-origin:0 50%;
   pointer-events:none; will-change:transform;
 }
@@ -61,7 +74,7 @@
 }
 .entry:hover::before{transform:scaleY(1)}
 .entry:hover .no{color:var(--green)}
-@media (max-width:640px){.entry::before{display:none}}
+@media (max-width:860px){.entry::before{display:none}}
 @media (prefers-reduced-motion:reduce){
   .dotfield,.progress{display:none}
   html{scroll-behavior:auto}
@@ -71,80 +84,72 @@
 }
 ::selection{background:var(--green-soft); color:var(--ink)}
 :focus-visible{outline:2px solid var(--green); outline-offset:3px}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:24px}
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font:16px/1.95 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;
-  font-feature-settings:"palt" 1;
+  font:17px/1.85 var(--sans);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
-a{color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .15s,color .15s}
+p,li,dd{text-wrap:pretty}
+a{color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s,color .2s}
 a:hover{color:var(--green); border-bottom-color:var(--green); text-decoration:none}
-.wrap{max-width:720px; margin:0 auto; padding:0 24px}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter)); margin:0 auto; padding:0 var(--gutter)}
 
-/* 报头：绿——棕双线 */
 /* 顶端只留一条线：深绿打底，滚动进度用棕褐叠在上面 */
-.topline{height:2px; background:var(--green-deep)}
+.topline{height:3px; background:var(--green-deep)}
 
+/* 报头 */
 .masthead{padding:34px 0 0; text-align:center}
 .masthead .wrap{position:relative}
 .wordmark{
-  font-family:var(--serif); font-size:16px; letter-spacing:6px; font-weight:700;
-  border-bottom:0;
+  font-family:var(--serif); font-size:22px; letter-spacing:.3em; font-weight:700;
+  border-bottom:0; display:inline-block;
 }
-.wordmark .mono-mark{letter-spacing:4px; color:var(--ink)}
+.wordmark .mono-mark{color:var(--ink); display:inline-block; transition:color .2s}
+.wordmark:hover{border-bottom:0}
 .wordmark:hover .mono-mark{color:var(--green)}
 .wordmark em{
-  display:block; font-style:normal; font-size:12px; letter-spacing:3.6px;
-  color:var(--muted); font-weight:400; margin-top:8px;
+  display:block; font-style:normal; font-family:var(--sans); font-size:13px; letter-spacing:.3em;
+  color:var(--muted); font-weight:400; margin-top:10px;
 }
 .lang{
-  position:absolute; right:0; top:2px; font-family:var(--mono);
-  font-size:12px; letter-spacing:1.2px; color:var(--muted);
-  display:flex; gap:9px; align-items:baseline;
+  position:absolute; right:var(--gutter); top:6px; font-family:var(--mono);
+  font-size:13.5px; letter-spacing:.06em; color:var(--muted);
+  display:flex; gap:10px; align-items:baseline;
 }
-.lang b{color:var(--green); font-weight:700}
+.lang b{color:var(--green); font-weight:600}
 .lang a{cursor:pointer; border-bottom:0}
 .lang a:hover{color:var(--green); border-bottom:0}
 .lang .sep{color:var(--line)}
 .masthead nav{
   margin:20px 0 0; padding:12px 0; border-top:1px solid var(--line);
-  display:flex; justify-content:center; gap:0; font-size:12.5px; letter-spacing:2.4px;
-  color:var(--muted);
+  display:flex; justify-content:center; font-size:15px; letter-spacing:.14em; line-height:1.6;
 }
-.masthead nav a{padding:0 16px; color:var(--muted)}
+.masthead nav a{padding:0 22px; color:var(--soft); border-bottom:0}
 .masthead nav a + a{border-left:1px solid var(--line)}
-.masthead nav a:hover{color:var(--green)}
+.masthead nav a:hover{color:var(--green); border-bottom:0}
 
-main{padding:58px 0 30px}
+section{margin-bottom:66px}
 .sechead{
   display:flex; align-items:center; gap:12px; margin:0 0 8px;
-  font-family:var(--mono); font-size:12px; letter-spacing:2px; color:var(--tan);
+  font-family:var(--mono); font-size:13.5px; letter-spacing:.1em; color:var(--tan);
 }
-.sechead .label{letter-spacing:4px; color:var(--muted)}
+.sechead .label{letter-spacing:.16em; color:var(--muted)}
 .sechead .line{flex:1; height:1px; background:var(--line)}
 h2.sec{
-  font-family:var(--serif); font-size:27px; line-height:1.45; font-weight:700;
-  margin:0 0 26px; letter-spacing:.5px; text-wrap:balance;
+  font-family:var(--serif); font-size:clamp(28px,3.4vw,36px); line-height:1.35; font-weight:700;
+  margin:0 0 26px; letter-spacing:.02em; text-wrap:balance;
 }
-section{margin-bottom:66px}
 
-/* 求职意向 / 事实条 */
+/* 求职意向：整站最该被一眼看到的一行 */
 .available{
-  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
-  padding:0; margin:0 0 34px;
-  font-size:14px; color:var(--soft);
+  display:flex; align-items:baseline; gap:4px 16px; flex-wrap:wrap;
+  margin:0 0 34px; padding:12px 18px;
+  background:var(--green-soft); border-left:3px solid var(--green);
+  font-size:15.5px; line-height:1.75; color:var(--soft);
 }
-.available .k{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:2px;
-  color:var(--tan); white-space:nowrap;
-}
-.available .flag{color:var(--green); font-weight:700; letter-spacing:1px}
-.facts{
-  font-family:var(--mono); font-size:12px; letter-spacing:1.2px; color:var(--muted);
-  margin:0 0 26px; line-height:1.95;
-}
-.facts .s{color:var(--line); margin:0 10px}
+.available .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; white-space:nowrap}
+.available .flag{color:var(--green); font-weight:700}
 
 /* Hero */
 h1.hero{
@@ -152,180 +157,268 @@ h1.hero{
   margin:0 0 4px; letter-spacing:2px; text-wrap:balance;
 }
 .hero-latin{
-  font-family:var(--serif); font-style:italic; font-size:22px; color:var(--muted);
-  margin:0 0 26px; letter-spacing:.5px;
+  font-family:var(--latin); font-style:italic; font-size:22px; color:var(--muted);
+  margin:0 0 26px; letter-spacing:.01em;
 }
+/* 英文版：拉丁字母不需要中文那样的字距；副名是中文，不能用斜体（会被机械倾斜） */
+html[lang="en"] .hero-latin{font-family:var(--serif); font-style:normal; letter-spacing:.12em}
+html[lang="en"] .masthead nav{letter-spacing:.08em}
 .statement{
-  font-family:var(--serif); font-size:21px; line-height:1.9; margin:0 0 24px;
-  color:var(--ink); max-width:34em;
+  font-family:var(--serif); font-size:22px; line-height:1.8; font-weight:500;
+  margin:0 0 24px; color:var(--ink);
 }
-.statement .hl{color:var(--green)}
-.hero-text{font-size:16px; line-height:1.95; color:var(--soft)}
+.statement .hl{
+  color:var(--green);
+  background:linear-gradient(transparent 64%, var(--green-soft) 64%);
+}
+.facts{font-size:14.5px; letter-spacing:.04em; color:var(--muted); margin:0 0 26px; line-height:1.9}
+.facts .s{color:var(--line); margin:0 12px}
+.hero-text{font-size:17px; line-height:1.9; color:var(--soft)}
 .hero-text p{margin:0 0 16px}
 .now{
   margin:26px 0 0; padding:2px 0 2px 16px; border-left:2px solid var(--tan);
-  font-size:15px; color:var(--soft); line-height:1.9;
+  font-size:16px; color:var(--soft); line-height:1.85;
 }
-.now .k{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:2.4px; color:var(--tan);
-  margin-right:10px;
+.now .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; margin-right:12px}
+.focus{margin:26px 0 30px; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.focus .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; margin-right:6px}
+.focus .tag{
+  font-family:var(--mono); font-size:13.5px; line-height:1.5; letter-spacing:.02em; color:var(--soft);
+  padding:4px 12px; border:1px solid var(--line); border-radius:3px;
 }
-.focus{
-  padding:0; margin:26px 0 30px; display:flex; flex-wrap:wrap;
-  align-items:baseline; gap:0 10px;
-  font-family:var(--mono); font-size:12.5px; letter-spacing:1.2px; color:var(--soft);
-}
-.focus .k{color:var(--tan); letter-spacing:3px; margin-right:6px}
-.focus .s{color:var(--line)}
-.links{font-size:13px; letter-spacing:2px; color:var(--muted); margin-top:4px}
-.links a{border-bottom:1px solid var(--line)}
+.links{font-size:15px; letter-spacing:.08em; color:var(--muted)}
+.links a{border-bottom:1px solid var(--line); padding-bottom:1px}
 .links a:hover{border-bottom-color:var(--green)}
 
 /* 索引式条目 */
 .entry{border-top:1px solid var(--line); padding:24px 0 22px}
-.entry .head{display:flex; align-items:baseline; gap:14px}
+.entry .head{display:flex; align-items:baseline; gap:16px}
 .entry .no{
-  font-family:var(--mono); font-size:12px; color:var(--tan);
-  letter-spacing:1px; width:24px; flex:0 0 24px; padding-top:2px;
+  font-family:var(--mono); font-size:13px; color:var(--tan); letter-spacing:.04em;
+  flex:0 0 28px; transition:color .2s;
 }
 .entry h3{
-  font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5;
-  margin:0; flex:1; letter-spacing:.3px;
+  font-family:var(--serif); font-size:clamp(19px,2.1vw,22px); font-weight:700; line-height:1.45;
+  margin:0; flex:1; letter-spacing:.01em; text-wrap:balance; transition:color .2s;
 }
 .entry .when{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:1.2px; color:var(--muted);
-  white-space:nowrap; padding-top:4px;
+  font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:var(--muted); white-space:nowrap;
 }
-.entry .desc{margin:8px 0 0 38px; font-size:15px; line-height:1.95; color:var(--soft)}
-.entry .more{margin:10px 0 0 38px; font-size:12.5px; letter-spacing:1.8px; color:var(--muted)}
+.entry .desc{margin:8px 0 0 44px; font-size:16.5px; line-height:1.85; color:var(--soft)}
+.entry .more{margin:10px 0 0 44px; font-size:14px; letter-spacing:.08em; color:var(--muted)}
 .entry .more a{border-bottom:1px solid var(--line)}
 .entry .more a:hover{border-bottom-color:var(--green)}
 a.rowlink{display:block; border-bottom:0}
 a.rowlink:hover{border-bottom:0; color:inherit}
 a.rowlink:hover h3{color:var(--green)}
-.kind{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:1.4px; color:var(--muted);
-  display:block; margin:8px 0 0 38px;
-}
+.kind{font-size:13.5px; letter-spacing:.04em; color:var(--muted); display:block; margin:8px 0 0 44px}
 .kind .draft{color:var(--tan)}
-.section-note{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:1.2px;
-  color:var(--muted); margin:-14px 0 22px; line-height:1.9;
+.section-note{font-size:14px; letter-spacing:.02em; color:var(--muted); margin:-14px 0 22px; line-height:1.8}
+
+/* GitHub 标识 */
+svg.gh{width:1em; height:1em; fill:currentColor; flex:0 0 auto}
+.repo-mark{display:inline-flex; vertical-align:-.08em; margin-left:.45em; color:var(--muted); font-size:.7em; transition:color .2s}
+.entry:hover .repo-mark{color:var(--green)}
+.entry .more a{display:inline-flex; align-items:center; gap:6px}
+
+/* 更多 GitHub 项目 */
+.repos{border-top:1px solid var(--line); padding-top:22px; margin-top:4px}
+.repos-head{
+  display:flex; align-items:center; gap:10px; margin:0 0 14px;
+  font-size:13.5px; letter-spacing:.14em; color:var(--tan); font-weight:600;
 }
+.repos-head .line{flex:1; height:1px; background:var(--line)}
+.repos ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.repos li a{
+  display:flex; flex-direction:column; gap:4px; height:100%;
+  padding:12px 14px; border:1px solid var(--line); border-radius:6px;
+  transition:border-color .2s, background .2s;
+}
+.repos li a:hover{border-color:var(--green); border-bottom-color:var(--green); background:var(--green-soft)}
+.repos .n{font-family:var(--mono); font-size:14px; color:var(--ink); word-break:break-all}
+.repos li a:hover .n{color:var(--green)}
+.repos .d{font-size:14px; line-height:1.7; color:var(--soft)}
 
 /* 经历 */
-.cv{border-top:1px solid var(--line)}
+.cv{border-top:1px solid var(--line); margin:0}
 .cv-row{
-  display:grid; grid-template-columns:158px 1fr; gap:6px 24px;
+  display:grid; grid-template-columns:180px 1fr; gap:6px 28px;
   padding:18px 0; border-bottom:1px solid var(--line);
 }
-.cv-row dt{
-  font-family:var(--mono); font-size:12px; letter-spacing:1.2px; color:var(--tan);
-  padding-top:3px;
-}
+.cv-row dt{font-family:var(--mono); font-size:13.5px; letter-spacing:.04em; color:var(--tan); padding-top:4px}
 .cv-row dd{margin:0}
-.cv-row dd b{
-  font-family:var(--serif); font-size:16.5px; font-weight:700; display:block;
-  line-height:1.6;
-}
-.cv-row dd span{font-size:14.5px; color:var(--muted); line-height:1.9; display:block; margin-top:2px}
+.cv-row dd b{font-family:var(--serif); font-size:19px; font-weight:700; display:block; line-height:1.55}
+.cv-row dd span{font-size:15.5px; color:var(--soft); line-height:1.8; display:block; margin-top:4px}
 
 /* 联系 */
 .closing{text-align:center; padding:6px 0 10px}
 .closing p{
-  font-family:var(--serif); font-size:18px; line-height:2; margin:0 0 18px; color:var(--ink);
+  font-family:var(--serif); font-size:clamp(20px,2.4vw,24px); line-height:1.8; font-weight:500;
+  margin:0 0 24px; color:var(--ink); text-wrap:balance;
 }
-.closing .links{letter-spacing:3px}
+.closing .links{letter-spacing:.12em}
+.contact{
+  display:grid; grid-template-columns:1.55fr 1fr 1fr; gap:12px;
+  margin:4px 0 22px; text-align:left;
+}
+.c-item{
+  position:relative; padding:14px 16px 13px; border:1px solid var(--line); border-radius:6px;
+  display:flex; flex-direction:column; gap:2px; min-width:0;
+  transition:border-color .2s;
+}
+.c-item:hover{border-color:var(--green)}
+.c-item .k{font-size:13px; letter-spacing:.16em; color:var(--tan); font-weight:600}
+.c-item .v{
+  font-family:var(--mono); font-size:14.5px; color:var(--ink); border-bottom:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.c-item a.v:hover{color:var(--green)}
+.c-item .copy{
+  position:absolute; top:11px; right:10px; padding:1px 8px; border:1px solid var(--line); border-radius:4px;
+  background:none; color:var(--muted); font:12.5px/1.6 var(--sans); letter-spacing:.06em; cursor:pointer;
+  transition:color .2s, border-color .2s;
+}
+.c-item .copy:hover{color:var(--green); border-color:var(--green)}
+.c-item .copy.done{color:var(--green); border-color:var(--green)}
 
 /* 文章页 */
-.subtitle{font-family:var(--serif); font-style:italic; font-size:17px; color:var(--muted); margin:0 0 14px}
+h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bottom:14px}
+.subtitle{font-family:var(--serif); font-size:clamp(18px,2vw,20px); color:var(--muted); margin:0 0 18px; line-height:1.6}
 .meta{
-  font-family:var(--mono); font-size:12px; letter-spacing:1.6px; color:var(--muted);
-  margin-bottom:34px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline;
+  font-family:var(--mono); font-size:13.5px; letter-spacing:.04em; color:var(--muted);
+  margin-bottom:40px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline;
 }
 .meta .draft{color:var(--tan)}
 .notice{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:1.2px; color:var(--tan);
-  border-left:2px solid var(--tan); padding-left:14px; margin:0 0 24px; line-height:1.9;
+  font-size:14px; letter-spacing:.02em; color:var(--tan);
+  border-left:2px solid var(--tan); padding-left:14px; margin:0 0 28px; line-height:1.8;
 }
-.hero-img{margin:0 0 24px}
-.hero-img img{width:100%; display:block}
-.body{font-size:17px; line-height:1.95}
+.hero-img{margin:0 0 34px}
+.hero-img img{width:100%; display:block; border-radius:4px}
+.body{font-size:18px; line-height:1.9}
 .body h2{
-  font-family:var(--serif); font-size:22.5px; line-height:1.5; margin:46px 0 18px;
-  padding-top:14px; border-top:1px solid var(--line); letter-spacing:.3px;
+  font-family:var(--serif); font-size:clamp(22px,2.6vw,26px); line-height:1.45; margin:46px 0 18px;
+  padding-top:18px; border-top:1px solid var(--line); letter-spacing:.01em;
 }
-.body h3{font-size:18px; margin:30px 0 12px}
-.body p{margin:17px 0}
-.body ul,.body ol{padding-left:24px; margin:17px 0}
+.body h3{font-family:var(--serif); font-size:20px; line-height:1.5; margin:34px 0 12px}
+.body p{margin:18px 0}
+.body ul,.body ol{padding-left:26px; margin:18px 0}
 .body li{margin:10px 0}
+.body li::marker{color:var(--tan)}
 .body blockquote{
-  margin:22px 0; padding:0 0 0 20px; border-left:2px solid var(--tan);
-  color:var(--soft); font-family:var(--serif); font-size:17px;
+  margin:26px 0; padding:2px 0 2px 20px; border-left:2px solid var(--tan);
+  color:var(--soft); font-size:17px;
 }
 .body blockquote p{margin:10px 0}
-.body code{
-  background:var(--green-soft); padding:1px 6px; font-size:.86em; font-family:var(--mono);
-}
-.body pre{background:#141414; color:#DDE6DF; padding:16px 18px; overflow:auto; font-size:13.5px}
-.body pre code{background:none; padding:0}
-.body img{max-width:100%}
+.body code{background:var(--green-soft); padding:2px 6px; font-size:.86em; font-family:var(--mono); border-radius:3px}
+.body pre{background:#141413; color:#DDE6DF; padding:18px 20px; overflow:auto; font-size:14px; line-height:1.7; border-radius:4px}
+.body pre code{background:none; padding:0; border-radius:0}
+.body img{max-width:100%; border-radius:4px}
+.body table{border-collapse:collapse; width:100%; font-size:15.5px; line-height:1.7; margin:24px 0}
+.body th,.body td{border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+.body th{font-weight:600; color:var(--ink); border-bottom-color:var(--muted)}
+.body hr{border:0; border-top:1px solid var(--line); margin:44px 0}
+/* 正文里 --- 后面紧跟小标题时，小标题自带上线，别画两条 */
+.body hr:has(+ h2){display:none}
 .back{
-  display:block; text-align:center; margin-top:56px; padding-top:22px;
-  border-top:1px solid var(--line); font-family:var(--mono); font-size:12px;
-  letter-spacing:2.4px; color:var(--muted);
+  display:block; text-align:center; margin-top:60px; padding-top:24px;
+  border-top:1px solid var(--line); font-size:14px; letter-spacing:.16em; color:var(--muted);
 }
-.loading{color:var(--muted); padding:60px 0; text-align:center; letter-spacing:2px; font-size:12px}
+.back:hover{border-bottom-color:transparent}
+.loading{color:var(--muted); padding:80px 0; text-align:center; letter-spacing:.2em; font-size:14px}
 
 /* 文章翻页 */
 .pager{
-  display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:56px;
+  display:grid; grid-template-columns:1fr 1fr; margin-top:60px;
   border-top:1px solid var(--line); border-bottom:1px solid var(--line);
 }
-.pager a{padding:18px 4px; border-bottom:0; display:block}
+.pager a{padding:20px 6px; border-bottom:0; display:block}
 .pager a:hover{border-bottom:0}
 .pager a:hover b{color:var(--green)}
-.pager a + a{border-left:1px solid var(--line); padding-left:22px; text-align:right}
-.pager .lab{
-  display:block; font-family:var(--mono); font-size:11.5px; letter-spacing:1.8px;
-  color:var(--muted); margin-bottom:6px;
+.pager a + a{border-left:1px solid var(--line); padding-left:24px; text-align:right}
+.pager .lab{display:block; font-size:13px; letter-spacing:.12em; color:var(--muted); margin-bottom:8px}
+.pager b{font-family:var(--serif); font-size:17px; font-weight:700; line-height:1.55; display:block; transition:color .2s}
+.pager.one a{grid-column:1 / -1; text-align:left; padding-left:6px}
+
+/* 浮动目录（参考 Notion）：右侧一列细线，悬停展开成标题列表，当前位置高亮 */
+.toc{position:fixed; right:16px; top:50%; transform:translateY(-50%); z-index:40; padding:10px 0 10px 24px}
+.toc-bars{
+  display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  padding:12px 11px 14px; border:1px solid var(--line); border-radius:12px;
+  background:color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px -8px rgba(20,19,16,.18);
+  transition:opacity .18s;
 }
-.pager b{
-  font-family:var(--serif); font-size:15.5px; font-weight:700; line-height:1.6;
-  display:block; letter-spacing:.2px;
+.toc-bars .lab{
+  align-self:center; margin-bottom:2px;
+  font-size:11.5px; letter-spacing:.12em; line-height:1; color:var(--tan); font-weight:600;
 }
-.pager .one{grid-column:1 / -1; text-align:left; padding-left:4px}
+.toc .bar{
+  display:block; width:14px; height:2px; border-radius:1px;
+  background:var(--muted); opacity:.5;
+  transition:width .25s cubic-bezier(.16,1,.3,1), background .2s, opacity .2s;
+}
+.toc .bar.lv3{width:9px}
+.toc .bar.on{width:24px; background:var(--green); opacity:1}
+.toc-panel{
+  position:absolute; right:0; top:50%; width:264px; max-height:72vh; overflow-y:auto;
+  padding:8px; background:var(--paper); border:1px solid var(--line); border-radius:8px;
+  box-shadow:0 14px 36px -10px rgba(20,19,16,.22), 0 2px 6px rgba(20,19,16,.06);
+  opacity:0; visibility:hidden; transform:translate(6px,-50%);
+  transition:opacity .18s, transform .18s, visibility .18s;
+}
+.toc:hover .toc-panel,.toc:focus-within .toc-panel{opacity:1; visibility:visible; transform:translate(0,-50%)}
+.toc:hover .toc-bars,.toc:focus-within .toc-bars{opacity:0}
+.toc-panel a{
+  display:block; padding:6px 10px; border-radius:5px; border-bottom:0;
+  font-size:14px; line-height:1.5; color:var(--muted);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.toc-panel a.lv3{padding-left:24px; font-size:13.5px}
+.toc-panel a:hover{background:var(--green-soft); color:var(--ink); border-bottom:0}
+.toc-panel a.on{color:var(--green); font-weight:600}
+@media (max-width:1140px){.toc{display:none}}
 
 /* 版权页式页脚 */
 .foot{padding:10px 0 54px; text-align:center}
-.foot .ornament{color:var(--tan); font-size:13px; letter-spacing:8px; margin-bottom:16px}
-.foot .fm{font-family:var(--serif); font-size:14.5px; letter-spacing:1.8px; margin:0 0 6px}
-.foot .fs{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:1.6px; color:var(--muted);
-  line-height:2; margin:0;
-}
+.foot .ornament{color:var(--tan); font-size:18px; margin-bottom:16px}
+.foot .fm{font-family:var(--serif); font-size:16px; letter-spacing:.12em; margin:0 0 8px}
+.foot .fs{font-size:13px; letter-spacing:.08em; color:var(--muted); line-height:2; margin:0}
 .foot a{border-bottom:1px solid var(--line)}
+
 @media (max-width:640px){
-  .masthead{padding-top:26px}
-  .lang{position:static; justify-content:center; margin-top:12px}
-  .masthead nav{flex-wrap:wrap; gap:0; padding:8px 0}
-  .masthead nav a{padding:5px 9px; font-size:11.5px; letter-spacing:1.6px}
+  :root{--gutter:20px}
+  body{font-size:16.5px}
+  .masthead{padding-top:28px}
+  .lang{position:static; justify-content:center; margin-top:14px}
+  .masthead nav{flex-wrap:wrap; padding:10px 0; font-size:14px; letter-spacing:.08em}
+  .masthead nav a{padding:4px 12px}
+  .available{padding:11px 14px; font-size:15px}
   h1.hero{font-size:38px}
-  .statement{font-size:18px}
-  h2.sec{font-size:23px}
-  .entry .when{display:none}
-  .cv-row{grid-template-columns:1fr; gap:2px}
-  .cv-row dt{padding-top:0}
+  .statement{font-size:19px}
+  .hero-text{font-size:16.5px}
+  .entry .head{flex-wrap:wrap; column-gap:12px; row-gap:2px}
+  .entry .no{flex-basis:auto}
+  .entry .when{order:3; flex-basis:100%; font-size:12.5px}
   .entry .desc,.entry .more,.kind{margin-left:0}
+  .entry .desc{font-size:16px}
+  .cv-row{grid-template-columns:1fr; gap:4px}
+  .contact{grid-template-columns:1fr}
+  .repos ul{grid-template-columns:1fr}
+  .cv-row dt{padding-top:0}
+  .body{font-size:17px}
+  .body table{display:block; overflow-x:auto}
   .pager{grid-template-columns:1fr}
-  .pager a + a{border-left:0; border-top:1px solid var(--line); padding-left:4px; text-align:left}
+  .pager a + a{border-left:0; border-top:1px solid var(--line); padding-left:6px; text-align:left}
 }
 @media print{
-  .topline,.masthead nav,.foot,.back,.pager,.links,.lang{display:none}
+  .topline,.masthead nav,.foot,.back,.pager,.links,.lang,.dotfield,.progress,.toc{display:none}
   body{background:#fff; color:#000}
   main{padding-top:0}
   section{margin-bottom:32px}
   a{color:#000; border-bottom:0}
+  .available{background:none}
   .entry,.cv-row,.pager{border-color:#999}
 }
 </style>
@@ -357,6 +450,26 @@ const POSTS = [
   {file:"2026-03-24-notion-block-model", title:"Notion 为什么值 110 亿美元", title_en:"Why Notion Is Worth $11 Billion", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
   {file:"2026-03-24-vibe-design-moat", title:"Vibe Design 普及之后，护城河在哪", title_en:"After Vibe Design, Where Does the Moat Sit?", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
 ];
+POSTS.sort((a, b) => b.date.localeCompare(a.date));
+
+/* 其余公开仓库：首页只列一行简介 */
+const REPOS = [
+  {name:"research-topic-gate", zh:"研究动手前的选题判决：可行性、创新性、学科定位，输出一页《选题判决书》的 AI 技能包", en:"An AI skill that rules on a research topic's feasibility, novelty and discipline fit before work starts"},
+  {name:"literature-access-skills", zh:"文献与数据获取技能集：校内数据库访问、多引擎检索、DOI 批量下载全文、Zotero 归档", en:"Skills for literature access: campus databases, multi-engine search, DOI batch download, Zotero filing"},
+  {name:"github-profile-blocks", zh:"手绘风明暗双版 GitHub 主页区块、雷达图与时间线，一条命令发布", en:"Hand-drawn light/dark GitHub profile blocks, radar charts and timelines, published in one command"},
+  {name:"education-ecommerce-sql-analysis", zh:"教育管理与电商交易场景的 SQL 建模、复杂查询与性能优化练习", en:"SQL modelling, complex queries and tuning for education and e-commerce scenarios"},
+  {name:"steam-reviews-analysis", zh:"Steam 游戏评论情感分析：爬取、文本预处理、特征工程到模型评估", en:"Steam review sentiment analysis, from scraping and preprocessing to model evaluation"},
+  {name:"audio_review_analysis", zh:"亚马逊音频产品评论的方面级情感分析，附 Streamlit 可视化", en:"Aspect-level sentiment analysis of Amazon audio reviews, with a Streamlit dashboard"},
+  {name:"product-lifecycle-prediction", zh:"深度学习做产品生命周期与销售时序预测，M5 / WRMSSE 风格评估（课程项目）", en:"Deep-learning product lifecycle and sales forecasting with M5 / WRMSSE-style evaluation (course project)"}
+];
+const GH_ICON = '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+const isRepo = link => /^https:\/\/github\.com\/Eastr5\/[^/]+/.test(link);
+
+const CONTACT = {
+  email: ["2026212853", "email.cufe.edu.cn"].join("@"),
+  wechat: "eastr5",
+  github: "Eastr5"
+};
 
 const I18N = {
   en: {
@@ -371,21 +484,24 @@ const I18N = {
     nowLabel:"NOW", now:"Building out the eval set for skill-router-v3; next up is testing a retrieval-based v4.",
     focusLabel:"FOCUS", focus:["Text2SQL","Agent Systems","Evals","SQL · Python · n8n"],
     aboutLinks:'<a href="https://github.com/Eastr5">GitHub</a> &nbsp;·&nbsp; <a href="#writing">Writing</a>',
-    sec:[["ABOUT",""],["SELECTED WORK","Things I have built"],["WRITING","AI Notebook"],["BACKGROUND","The short version"],["CONTACT",""]],
+    sec:[["ABOUT",""],["WORK & INTERNSHIP","Projects and internship"],["WRITING","AI Notebook"],["BACKGROUND","The short version"],["CONTACT",""]],
     writingNote:"#N# essays, written in Chinese. Titles below are translated; articles open in the original language.",
     projects:[
       {name:"AVIA · AI platform internship", year:"2026 · APR–JUL", desc:"Algorithm product manager on overseas user acquisition. Shipped a creative Agent with 28 problem IDs and 17-dimension creative tags, moved the architecture from Dify to A2A, ran a payback attribution study across 9 products and 40 weeks, and designed an L1 to L3 user tagging system. Automated delivery stayed at payload preview.", more:"Profile ↗", link:"https://github.com/Eastr5"},
+      {name:"FinRoleRAG", year:"2026 · FINANCE RAG", desc:"RAG for high-risk finance Q&A: guarantees, factoring, letters of credit and regulation. Compared 15 retrieval and routing strategies, from vector RAG to GraphRAG / HyperGraphRAG and role-aware retrieval, across DeepSeek, Qwen and Gemma. Targets three failures: similar contracts bleeding into each other and reversing liabilities, heavy retrieval hurting simple questions, and string-match scoring missing high-risk errors.", more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
+      {name:"bond-default-financial-baseline", year:"2026 · CREDIT RISK", desc:"Bond issuer default early warning on 13 financial ratios, with a strict year-based split and no leakage from the training period. On the 2022–2024 test set (8,116 firm-years, 17 first defaults) a random forest reached ROC-AUC 0.866 and caught 58.8% of defaults in its top 5%; the financial-similarity GraphSAGE added nothing. Limits are written up in the README.", more:"GitHub ↗", link:"https://github.com/Eastr5/bond-default-financial-baseline"},
       {name:"skill-router-v3", year:"2026 · ACTIVE", desc:"A zero-install MCP-Skill-Tool router. One plain Markdown SKILL.md lets a model pick among skills, MCP servers and tools. I built a 38-case eval set; Top-1 is 86.7%, with methodology and variance documented in the README.", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
-      {name:"academic-tikz", year:"2025 · MAINTAINED", desc:"Merged three overlapping TikZ diagram skills into a single entry point, keeping every template, script and recipe, and redesigning only the routing.", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"},
-      {name:"AI Notebook", year:"2026 · THIS SITE", desc:"Notes from working with AI. One idea per piece, focused on what I accepted, what I rejected and why. Written in Chinese.", more:"Read ↗", link:"#writing"}
+      {name:"academic-tikz", year:"2025 · MAINTAINED", desc:"Merged three overlapping TikZ diagram skills into a single entry point, keeping every template, script and recipe, and redesigning only the routing.", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
     ],
+    moreRepos:"More on GitHub",
     cv:[
       {when:"APR – JUL 2026", what:"AVIA (AviaGames) · AI platform team", desc:"Algorithm product manager, overseas user acquisition"},
       {when:"MSC 2028", what:"Central University of Finance and Economics", desc:"Industrial Economics, Digital Economy track · recommended admission"},
       {when:"BSC", what:"Central University of Finance and Economics", desc:"E-Commerce, Business Intelligence track"}
     ],
     closing:"If you are hiring for an AI product internship in finance, economics or pure AI, or want to talk about skills governance, I would be glad to hear from you.",
-    contactLinks:'<a href="https://github.com/Eastr5">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/Eastr5/blog">Blog source</a>',
+    contactLinks:'<a href="https://github.com/Eastr5/blog">Blog source</a>',
+    contactLabels:{email:"Email", wechat:"WeChat", github:"GitHub", copy:"Copy", copied:"Copied"},
     count:"essays", back:"← BACK TO HOME", older:"← OLDER", newer:"NEWER →",
     minRead:"min read", draft:"Draft", chinese:"Chinese", chineseNotice:"This essay is written in Chinese.",
     footName:"SHAWN ZHANG · 张世昌", footSub:"Written in Markdown · Hosted on GitHub Pages · 2026",
@@ -393,7 +509,7 @@ const I18N = {
   },
   zh: {
     mastSub:"张世昌 · 个人主页",
-    nav:[["关于","#about"],["项目","#work"],["写作","#writing"],["经历","#experience"],["GitHub","https://github.com/Eastr5"]],
+    nav:[["关于","#about"],["项目与实习","#work"],["写作","#writing"],["经历","#experience"],["GitHub","https://github.com/Eastr5"]],
     heroName:"张世昌", heroAlt:"Shawn Zhang",
     statement:'AI 产品经理。比起模型能做什么，我更在意<span class="hl">一个功能该不该做，以及上线后用什么判断它有效</span>。',
     bio1:"中央财经大学电子商务本科（商务智能方向），校内推免至产业经济学硕士（数字经济方向），2028 届。2026 年 4 月到 7 月，在 AVIA（AviaGames，美资手游公司）AI 中台做算法产品经理，负责海外投放。",
@@ -403,21 +519,24 @@ const I18N = {
     nowLabel:"最近", now:"在 skill-router-v3 上补评测，接下来想做 v4 的检索化验证。",
     focusLabel:"关注", focus:["Text2SQL","Agent 系统设计","评测 · Evals","SQL · Python · n8n"],
     aboutLinks:'<a href="https://github.com/Eastr5">GitHub</a> &nbsp;·&nbsp; <a href="#writing">写作</a>',
-    sec:[["关于",""],["项目","做过的东西"],["写作","AI 笔记簿"],["经历","简短版本"],["联系",""]],
+    sec:[["关于",""],["项目与实习","项目以及实习经历"],["写作","AI 笔记簿"],["经历","简短版本"],["联系",""]],
     writingNote:"共 #N# 篇，正文与标题均为中文。",
     projects:[
       {name:"AVIA · AI 中台实习", year:"2026 · 4–7 月", desc:"算法产品经理，负责海外投放。一键创编 Agent 沉淀 28 个问题 ID 与 17 维素材标签，推动架构从 Dify 到 A2A；回本模型归因覆盖 9 款产品 40 周数据；用户画像标签体系做了 L1 到 L3 分层。自动下发停在 Payload 预览阶段。", more:"主页 ↗", link:"https://github.com/Eastr5"},
+      {name:"FinRoleRAG", year:"2026 · 金融 RAG", desc:"面向担保、保理、信用证与监管问答的金融 RAG 实践。对比向量 RAG、GraphRAG / HyperGraphRAG、业务角色检索等 15 套检索与路由策略，在 DeepSeek、Qwen、Gemma 上实测；重点解决相似合同串台导致权责说反、重型检索拖累简单问答、字面打分漏检高风险错误三类问题，并沉淀业务质检闭环。", more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
+      {name:"bond-default-financial-baseline", year:"2026 · 信用风险", desc:"债券发行人违约预警：基于 13 项财务指标，按年切分、训练期零泄漏。在 2022–2024 跨期测试集（8,116 个公司年，17 例首次违约）上，随机森林 ROC-AUC 0.866、Top 5% 捕获 58.8% 的违约；财务相似图 GraphSAGE 没有体现增量，结论与边界写在 README 里。", more:"GitHub ↗", link:"https://github.com/Eastr5/bond-default-financial-baseline"},
       {name:"skill-router-v3", year:"2026 · 进行中", desc:"零安装的 MCP-Skill-Tool 路由器。一个纯 Markdown 的 SKILL.md，让 AI 在自己的技能、MCP 和工具里选路。自建 38 条评测集，Top-1 86.7%，口径与波动都写在 README 里。", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
-      {name:"academic-tikz", year:"2025 · 维护", desc:"把三个互相抢触发的 TikZ 绘图技能合并成一个入口，模板、脚本与 recipes 全部保留，重新设计的是路由。", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"},
-      {name:"AI 笔记簿", year:"2026 · 本页", desc:"把和 AI 的讨论整理成可回看的想法笔记。一篇只讲一个想法，重点不是 AI 说了什么，而是我采纳了什么、没采纳什么、为什么。", more:"阅读 ↗", link:"#writing"}
+      {name:"academic-tikz", year:"2025 · 维护", desc:"把三个互相抢触发的 TikZ 绘图技能合并成一个入口，模板、脚本与 recipes 全部保留，重新设计的是路由。", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
     ],
+    moreRepos:"更多 GitHub 项目",
     cv:[
       {when:"2026.04 — 2026.07", what:"AVIA（AviaGames）· AI 中台", desc:"算法产品经理，负责海外投放"},
       {when:"2028 届 · 推免", what:"中央财经大学 · 产业经济学硕士", desc:"数字经济方向"},
       {when:"本科", what:"中央财经大学 · 电子商务", desc:"商务智能方向"}
     ],
     closing:"想聊金融经济场景或纯 AI 方向的 AI 产品，<br>或者 skills 治理，欢迎来信。",
-    contactLinks:'<a href="https://github.com/Eastr5">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/Eastr5/blog">博客源仓库</a>',
+    contactLinks:'<a href="https://github.com/Eastr5/blog">博客源仓库</a>',
+    contactLabels:{email:"邮箱", wechat:"微信", github:"GitHub", copy:"复制", copied:"已复制"},
     count:"篇", back:"← 返回主页", older:"← 上一篇", newer:"下一篇 →",
     minRead:"分钟", draft:"草稿", chinese:"中文", chineseNotice:"",
     footName:"张世昌 · Shawn Zhang", footSub:"用 Markdown 写作 · 由 GitHub Pages 托管 · 二〇二六",
@@ -477,12 +596,19 @@ function renderFoot(){
 
 function renderHome(){
   const t = T();
-  const projs = t.projects.map((p,i) => `
+  const projs = t.projects.map((p,i) => {
+    const repo = isRepo(p.link);
+    return `
     <article class="entry reveal">
-      <div class="head"><span class="no">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.name)}</h3><span class="when">${esc(p.year)}</span></div>
+      <div class="head"><span class="no">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.name)}${repo ? `<span class="repo-mark" title="GitHub">${GH_ICON}</span>` : ""}</h3><span class="when">${esc(p.year)}</span></div>
       <p class="desc">${esc(p.desc)}</p>
-      <div class="more"><a href="${p.link}">${esc(p.more)}</a></div>
-    </article>`).join("");
+      <div class="more"><a href="${p.link}"${repo ? ' target="_blank" rel="noopener"' : ""}>${repo ? GH_ICON : ""}${esc(p.more)}</a></div>
+    </article>`;
+  }).join("");
+  const repos = `<div class="repos reveal">
+      <div class="repos-head">${GH_ICON}<span>${esc(t.moreRepos)}</span><span class="line"></span></div>
+      <ul>${REPOS.map(r => `<li><a href="https://github.com/Eastr5/${r.name}" target="_blank" rel="noopener"><span class="n">${esc(r.name)} ↗</span><span class="d">${esc(LANG === "en" ? r.en : r.zh)}</span></a></li>`).join("")}</ul>
+    </div>`;
 
   const posts = POSTS.map((p,i) => {
     const no = String(POSTS.length - i).padStart(2,"0");
@@ -506,12 +632,12 @@ function renderHome(){
     <p class="facts">${t.facts.map((f,i)=>(i?'<span class="s">/</span>':'')+esc(f)).join("")}</p>
     <div class="hero-text"><p>${esc(t.bio1)}</p><p>${esc(t.bio2)}</p></div>
     <p class="now"><span class="k">${esc(t.nowLabel)}</span>${esc(t.now)}</p>
-    <div class="focus"><span class="k">${esc(t.focusLabel)}</span>${t.focus.map((f,i)=>(i?'<span class="s">/</span>':'')+`<span>${esc(f)}</span>`).join("")}</div>
+    <div class="focus"><span class="k">${esc(t.focusLabel)}</span>${t.focus.map(f=>`<span class="tag">${esc(f)}</span>`).join("")}</div>
     <div class="links">${t.aboutLinks}</div>
   </section>
 
   <section id="work" class="reveal">
-    ${sechead("02", t.sec[1][0])}<h2 class="sec">${esc(t.sec[1][1])}</h2>${projs}
+    ${sechead("02", t.sec[1][0])}<h2 class="sec">${esc(t.sec[1][1])}</h2>${projs}${repos}
   </section>
 
   <section id="writing" class="reveal">
@@ -524,8 +650,30 @@ function renderHome(){
   </section>
 
   <section id="contact" class="reveal">
-    ${sechead("05", t.sec[4][0])}<div class="closing"><p>${t.closing}</p>    <div class="links">${t.contactLinks}</div></div>
+    ${sechead("05", t.sec[4][0])}<div class="closing"><p>${t.closing}</p>
+      <div class="contact">
+        <div class="c-item">
+          <span class="k">${esc(t.contactLabels.email)}</span>
+          <a class="v" href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a>
+          <button class="copy" type="button" data-copy="${CONTACT.email}">${esc(t.contactLabels.copy)}</button>
+        </div>
+        <div class="c-item">
+          <span class="k">${esc(t.contactLabels.wechat)}</span>
+          <span class="v">${esc(CONTACT.wechat)}</span>
+          <button class="copy" type="button" data-copy="${CONTACT.wechat}">${esc(t.contactLabels.copy)}</button>
+        </div>
+        <div class="c-item">
+          <span class="k">${esc(t.contactLabels.github)}</span>
+          <a class="v" href="https://github.com/${CONTACT.github}" target="_blank" rel="noopener">github.com/${esc(CONTACT.github)}</a>
+        </div>
+      </div>
+      <div class="links">${t.contactLinks}</div></div>
   </section>`;
+  buildToc(["about","work","writing","experience","contact"].map((id,i) => {
+    const lab = t.sec[i][0];
+    return {el: document.getElementById(id), level: 2,
+            label: LANG === "en" ? lab.charAt(0) + lab.slice(1).toLowerCase() : lab};
+  }));
   scheduleMotion();
 }
 
@@ -533,8 +681,9 @@ async function renderPost(slug){
   const t = T();
   const idx = POSTS.findIndex(x => x.file === slug);
   const p = POSTS[idx];
-  if(!p){ app.innerHTML = `${sechead("00", t.sec[2][0])}<h2 class="sec">${esc(t.notFound)}</h2><a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`; return; }
+  if(!p){ buildToc([]); app.innerHTML = `${sechead("00", t.sec[2][0])}<h2 class="sec">${esc(t.notFound)}</h2><a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`; return; }
   const no = String(POSTS.length - idx).padStart(2,"0");
+  buildToc([]);
   app.innerHTML = `<p class="loading">${esc(LANG === "en" ? "Loading" : "加载中")}</p>`;
   let meta = {};
   try{
@@ -560,7 +709,7 @@ async function renderPost(slug){
   app.innerHTML = `
     ${sechead(no, esc(seriesOf(p)))}
     ${t.chineseNotice?`<p class="notice">${esc(t.chineseNotice)}</p>`:""}
-    <h2 class="sec" style="font-size:30px;margin-bottom:12px">${esc(meta.title || p.title)}</h2>
+    <h2 class="sec post-title">${esc(meta.title || p.title)}</h2>
     ${meta.subtitle?`<p class="subtitle">${esc(meta.subtitle)}</p>`:""}
     <div class="meta">
       <span>${fmtDate(p.date)}</span><span>·</span><span>${esc(seriesOf(p))}</span><span>·</span>
@@ -571,8 +720,64 @@ async function renderPost(slug){
     <div class="body">${body}</div>
     ${pager}
     <a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`;
+  buildToc([...app.querySelectorAll(".body h2, .body h3")].map(h =>
+    ({el: h, label: h.textContent.trim(), level: h.tagName === "H3" ? 3 : 2})));
   scheduleMotion();
 }
+
+/* 联系方式：点击复制 */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy");
+  if(!b) return;
+  const t = T();
+  try{
+    await navigator.clipboard.writeText(b.dataset.copy);
+  }catch(err){
+    const ta = document.createElement("textarea");
+    ta.value = b.dataset.copy; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  b.textContent = t.contactLabels.copied; b.classList.add("done");
+  clearTimeout(b._t);
+  b._t = setTimeout(() => { b.textContent = t.contactLabels.copy; b.classList.remove("done"); }, 1600);
+});
+
+/* 浮动目录：首页按五个分区，文章页按正文小标题 */
+let tocItems = [], tocTick = false;
+function buildToc(items){
+  const old = document.querySelector(".toc");
+  if(old) old.remove();
+  tocItems = items.filter(it => it.el);
+  if(tocItems.length < 2) return;
+  const nav = document.createElement("nav");
+  nav.className = "toc";
+  nav.setAttribute("aria-label", LANG === "en" ? "Contents" : "目录");
+  nav.innerHTML =
+    `<div class="toc-bars" aria-hidden="true"><span class="lab">${LANG === "en" ? "TOC" : "目录"}</span>${tocItems.map(it => `<span class="bar lv${it.level}"></span>`).join("")}</div>` +
+    `<div class="toc-panel">${tocItems.map((it,i) => `<a href="#" data-i="${i}" class="lv${it.level}" title="${esc(it.label)}">${esc(it.label)}</a>`).join("")}</div>`;
+  nav.addEventListener("click", e => {
+    const a = e.target.closest("a[data-i]");
+    if(!a) return;
+    e.preventDefault();
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    tocItems[+a.dataset.i].el.scrollIntoView({behavior: smooth ? "smooth" : "auto", block: "start"});
+  });
+  document.body.appendChild(nav);
+  updateToc();
+}
+function updateToc(){
+  const nav = document.querySelector(".toc");
+  if(!nav) return;
+  let cur = 0;
+  tocItems.forEach((it,i) => { if(it.el.getBoundingClientRect().top < innerHeight * 0.3) cur = i; });
+  nav.querySelectorAll(".bar").forEach((b,i) => b.classList.toggle("on", i === cur));
+  nav.querySelectorAll(".toc-panel a").forEach((a,i) => a.classList.toggle("on", i === cur));
+}
+addEventListener("scroll", () => {
+  if(tocTick) return;
+  tocTick = true;
+  requestAnimationFrame(() => { tocTick = false; updateToc(); });
+}, {passive:true});
 
 /* 动效：暗色方块、进度线、进入视口一次性淡入 */
 let motionObserver = null, motionBound = false;
@@ -589,76 +794,87 @@ function bindGlobalMotion(){
   addEventListener("resize", onScroll);
   onScroll();
 
+  /* 点阵背景：
+     - 网格规整、以屏幕中线对称，亮度只由一道缓慢的斜向波决定（不再随机，避免“灰尘感”）
+     - 越靠近正文版心越淡，版心内完全留白，过渡是平滑的而不是一刀切
+     - 鼠标附近的点变亮、带一点绿色，跟随有轻微拖尾 */
   const cv = document.querySelector(".dotfield");
   const ctx = cv.getContext("2d");
-  let dpr=1, W=0, H=0, dots=[], rafId=0;
-  const isDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
-  const inkCol = () => isDark() ? [233,230,222] : [27,26,23];
-  const accCol = () => isDark() ? [92,185,140] : [31,122,82];
+  const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+  const fine = matchMedia("(pointer: fine)").matches;
+  let dpr = 1, W = 0, H = 0, dots = [], rafId = 0, lastTick = 0;
+  const mouse = {x:0, y:0, tx:0, ty:0, on:0, ton:0, seen:false};
+  if(fine){
+    addEventListener("pointermove", e => {
+      mouse.tx = e.clientX; mouse.ty = e.clientY; mouse.ton = 1;
+      if(!mouse.seen){ mouse.x = mouse.tx; mouse.y = mouse.ty; mouse.seen = true; }
+    }, {passive:true});
+    document.documentElement.addEventListener("mouseleave", () => { mouse.ton = 0; });
+    addEventListener("blur", () => { mouse.ton = 0; });
+  }
+  const smoothstep = (a, b, v) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const SIG2 = 2 * 115 * 115;
 
   const paint = (t) => {
-    const I = inkCol(), A = accCol();
+    const dark = darkMQ.matches;
+    const I = dark ? [233,230,222] : [27,26,23];
+    const A = dark ? [98,190,145] : [31,122,82];
+    const base = dark ? 0.17 : 0.15;
+    mouse.x += (mouse.tx - mouse.x) * 0.14;
+    mouse.y += (mouse.ty - mouse.y) * 0.14;
+    mouse.on += (mouse.ton - mouse.on) * 0.06;
     ctx.clearRect(0, 0, W, H);
-    const groups = new Map();
+    ctx.fillStyle = `rgb(${I})`;
+    const glow = [];
     for(const p of dots){
-      const w1 = Math.sin(p.x*0.020 + p.y*0.013 - t*0.55);
-      const w2 = Math.sin(p.x*0.006 + p.y*0.005 - t*0.21 + 1.7);
-      let lift = (w1*0.55 + w2*0.45 + 1) * 0.5;
-      if(p.inLane) lift *= 0.35;
-      const lk = Math.min(5, Math.floor(lift*6));
-      const key = lk*3 + p.bk;
-      let g = groups.get(key);
-      if(!g){ g = { lv:(lk+0.5)/6, base:p.base, acc:lk>=5, list:[] }; groups.set(key, g); }
-      g.list.push(p);
-    }
-    for(const g of groups.values()){
-      const lv = g.lv;
-      const r = 0.82 + lv*0.78;
-      const dy = -lv*1.6;
-      ctx.beginPath();
-      for(const p of g.list){
-        ctx.moveTo(p.x + r, p.y + dy);
-        ctx.arc(p.x, p.y + dy, r, 0, 6.2832);
+      const w = Math.sin(p.x * 0.010 + p.y * 0.006 - t * 0.3) * 0.5 + 0.5;
+      let g = 0;
+      if(mouse.on > 0.01){
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if(d2 < 90000) g = mouse.on * Math.exp(-d2 / SIG2);
       }
-      const m = g.acc ? 0.2 : 0;
-      const cr = Math.round(I[0] + (A[0]-I[0]) * m);
-      const cg = Math.round(I[1] + (A[1]-I[1]) * m);
-      const cb = Math.round(I[2] + (A[2]-I[2]) * m);
-      const al = Math.min(1, g.base * (0.5 + lv*1.25));
-      ctx.fillStyle = "rgba(" + cr + "," + cg + "," + cb + "," + al + ")";
-      ctx.fill();
+      const a = p.m * base * (0.4 + 0.8 * w) * (1 + g * 3);
+      if(a < 0.008) continue;
+      const r = 0.8 + 0.35 * w + g * 1.2;
+      if(g > 0.04){ glow.push([p.x, p.y, a, r, g]); continue; }
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
     }
+    for(const [x, y, a, r, g] of glow){
+      const k = Math.min(1, g * 1.5);
+      ctx.fillStyle = `rgb(${I.map((c, n) => Math.round(c + (A[n] - c) * k))})`;
+      ctx.globalAlpha = Math.min(1, a);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   };
 
-  let lastTick = 0;
   const tick = () => {
     rafId = requestAnimationFrame(tick);
     const now = performance.now();
-    if(now - lastTick < 33) return;
+    // 鼠标在动时 60fps 跟手，静止时 30fps 省电
+    if(now - lastTick < (mouse.on > 0.02 ? 15 : 33)) return;
     lastTick = now;
     paint(now / 1000);
   };
 
-  let laneL = 0, laneR = 0;
   const buildDots = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
-    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-    cv.style.width = W+"px"; cv.style.height = H+"px";
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const gap = 34;
-    const pad = 24, lane = Math.min(720, W - 2*pad);
-    laneL = (W - lane)/2 - 10; laneR = (W + lane)/2 + 10;
+    const gap = 26;
+    const pad = W <= 640 ? 20 : 28, lane = Math.min(760, W - 2 * pad);
+    const cx = W / 2, half = lane / 2 + 40;   // 版心两侧再留 40px 纯净边
     dots = [];
-    for(let y = gap/2; y < H; y += gap){
-      for(let x = gap/2; x < W; x += gap){
-        const inLane = x > laneL && x < laneR;
-        const bk = Math.floor(Math.random()*3);
-        const base = (0.07 + bk*0.035) * (inLane ? 0.5 : 1);
-        dots.push({ x, y, base, bk, inLane });
+    for(let y = gap / 2; y < H; y += gap){
+      for(let x = cx % gap; x < W; x += gap){
+        const m = smoothstep(0, 160, Math.abs(x - cx) - half);  // 离开版心 160px 内渐显
+        if(m > 0.01) dots.push({x, y, m});
       }
     }
-    paint(performance.now()/1000);
+    paint(performance.now() / 1000);
     cv.classList.add("ready");
   };
   buildDots();
