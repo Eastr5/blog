@@ -19,6 +19,11 @@
 <style>
 /* 标题宋体：自托管的思源宋体子集（scripts/build_font_subset.py 生成），访客无需本机安装 */
 @font-face{
+  font-family:"SZ Hand";
+  src:url("assets/fonts/caveat-latin.woff2") format("woff2");
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
+@font-face{
   font-family:"SZ Serif";
   src:url("assets/fonts/noto-serif-sc-subset.woff2") format("woff2");
   font-weight:400 700; font-style:normal; font-display:swap;
@@ -30,6 +35,8 @@
   /* 子集缺字时，依次回落到本机的思源宋体、华文宋体 */
   --serif:"SZ Serif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
   --latin:Georgia,"Times New Roman",serif;
+  /* 手写体：拉丁字母取 Ink Free / Caveat，中文落到华文楷体 */
+  --hand:"Ink Free","SZ Hand","STKaiti","KaiTi","Kaiti SC",cursive;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   /* 等宽只管数字和英文；中文落到黑体，避免回落成新宋体 */
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
@@ -141,38 +148,82 @@ h2.sec{
   margin:0 0 26px; letter-spacing:.02em; text-wrap:balance;
 }
 
-/* 五维侧重图：像书页边的插图——无边框，用纸色晕开压住点阵；跟随“关于”分区滚动，放不下时隐藏 */
+/* 五维侧重图：书页边插图式，无边框，用纸色晕影压住点阵；跟随“关于”分区滚动，放不下时隐藏 */
 #about{position:relative}
 .radar{
   position:absolute; top:100px; right:calc(100% + 34px); z-index:-1;
-  width:min(320px, calc((100vw - var(--measure)) / 2 - 58px)); margin:0; padding:0;
+  width:min(330px, calc((100vw - var(--measure)) / 2 - 56px)); margin:0; padding:0;
   background:var(--paper); border-radius:50%/40%;
-  /* 一圈纸色晕影，让背后的点阵自然淡出，而不是被框住 */
   box-shadow:0 0 22px 18px var(--paper);
-  transform-origin:0 30%; cursor:zoom-in;
-  transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s, border-radius .35s;
 }
-.radar figcaption{display:flex; flex-direction:column; gap:2px; margin:0 0 8px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+.radar figcaption{display:flex; flex-direction:column; gap:2px; margin:0 0 6px; padding-bottom:8px; border-bottom:1px solid var(--line)}
 .radar figcaption .t{font-size:14px; letter-spacing:.06em; color:var(--tan); font-weight:600; line-height:1.5}
 .radar figcaption .n{font-size:12.5px; color:var(--muted); line-height:1.5}
-.radar .gloss{
-  margin:0; max-height:0; overflow:hidden; opacity:0;
-  font-size:11.5px; line-height:1.7; color:var(--soft);
-  transition:max-height .35s cubic-bezier(.16,1,.3,1), opacity .25s, margin .35s;
+.radar-svg{display:block; width:100%; height:auto; overflow:visible}
+.radar-svg .grid{fill:none; stroke:var(--line); stroke-width:1}
+.radar-svg .grid-outer{fill:none; stroke:var(--muted); stroke-opacity:.45; stroke-width:1.1; stroke-linecap:round}
+.radar-svg .axis{stroke:var(--line); stroke-width:1; transition:stroke .2s, stroke-width .2s}
+.radar-svg .axis.act{stroke:var(--green); stroke-width:1.8}
+.radar-svg .hatch{fill:none; stroke:var(--green); stroke-width:1.1; stroke-opacity:.5; stroke-linecap:round}
+.radar-svg .area-tint{fill:var(--green); fill-opacity:.06}
+.radar-svg .line-ai{fill:none; stroke:var(--green); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.radar-svg .line-gen{fill:none; stroke:var(--muted); stroke-width:1.5; stroke-dasharray:5 4}
+.radar-svg .pt-ai{fill:var(--green)}
+.radar-svg .pt-gen{fill:var(--paper); stroke:var(--muted); stroke-width:1.4}
+.radar-svg circle{transform-box:fill-box; transform-origin:center; transition:transform .2s}
+.radar-svg circle.act{transform:scale(1.6)}
+.radar-svg .lab{font-family:var(--hand); font-size:17px; fill:var(--soft); transition:fill .2s; cursor:default}
+html[lang="en"] .radar-svg .lab{font-size:18px}
+.radar-svg .lab.act{fill:var(--green); font-weight:700}
+.radar .legend{display:flex; justify-content:center; flex-wrap:wrap; gap:4px 16px; font-family:var(--hand); font-size:14.5px; color:var(--soft); margin-top:4px}
+.radar .legend .sw{display:inline-block; width:18px; vertical-align:middle; margin:-2px 6px 0 0; border-top:2px solid var(--green)}
+.radar .legend .sw.dash{border-top:1.5px dashed var(--muted)}
+.radar .hint{margin:6px 0 0; text-align:center; font-size:12px; color:var(--muted)}
+
+/* 维度气泡：出现在图的右侧，尾巴指向当前维度的高度 */
+.rd-bubble{
+  position:absolute; z-index:6; width:290px; padding:14px 16px 13px;
+  background:var(--paper); border:1px solid var(--line); border-radius:10px;
+  box-shadow:0 18px 44px -14px rgba(20,19,16,.32);
+  font-size:14px; line-height:1.75; color:var(--soft);
+  opacity:0; visibility:hidden; transform:translateX(-6px);
+  transition:opacity .18s, transform .18s, visibility .18s, top .22s cubic-bezier(.16,1,.3,1);
 }
-.radar .gloss b{color:var(--ink); font-weight:600}
-.radar:hover .gloss,.radar:focus-within .gloss{max-height:80px; opacity:1; margin-top:6px}
-@media (hover:none){.radar .gloss{max-height:none; opacity:1; margin-top:6px}}
-.radar img{display:block; width:100%; height:auto}
-/* 悬停放大到约 1.6 倍，图里的小字才看得清；放大时浮到正文之上，加一层很淡的投影 */
-@media (hover:hover){
-  .radar:hover{
-    z-index:5; transform:scale(1.6); border-radius:14px;
-    box-shadow:0 0 0 14px var(--paper), 0 26px 60px -10px rgba(20,19,16,.28);
-  }
+.rd-bubble.show{opacity:1; visibility:visible; transform:none}
+.rd-bubble::before{
+  content:""; position:absolute; left:-7px; top:var(--tail, 20px); width:12px; height:12px;
+  background:var(--paper); border-left:1px solid var(--line); border-bottom:1px solid var(--line);
+  transform:rotate(45deg); transition:top .22s cubic-bezier(.16,1,.3,1);
 }
-@media (max-width:1300px){.radar{display:none}}
-@media (prefers-reduced-motion:reduce){.radar{transition:none}}
+.rd-bubble b{display:block; font-family:var(--serif); font-size:16px; color:var(--green); margin-bottom:4px}
+.rd-bubble p{margin:0}
+.rd-bubble .lk{margin-top:9px; padding-top:8px; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:3px}
+.rd-bubble .lk a{font-size:13.5px; color:var(--green); border-bottom:0}
+.rd-bubble .lk a:hover{border-bottom:1px solid var(--green)}
+@media (max-width:1300px){.radar,.rd-bubble{display:none}}
+
+/* 回到顶部 */
+.totop{
+  position:fixed; right:18px; bottom:22px; z-index:45; width:44px; height:44px; padding:0;
+  border:0; border-radius:50%; cursor:pointer; color:var(--soft);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px -8px rgba(20,19,16,.25);
+  opacity:0; visibility:hidden; transform:translateY(10px);
+  transition:opacity .25s, transform .25s cubic-bezier(.16,1,.3,1), visibility .25s, color .2s;
+}
+.totop.show{opacity:1; visibility:visible; transform:none}
+.totop:hover{color:var(--green); transform:translateY(-2px)}
+.totop:active{transform:translateY(0) scale(.96)}
+.totop svg{display:block; width:100%; height:100%}
+.totop .trk{fill:none; stroke:var(--line); stroke-width:1.5}
+.totop .bar{
+  fill:none; stroke:var(--green); stroke-width:2; stroke-linecap:round;
+  stroke-dasharray:100; stroke-dashoffset:calc(100 - var(--p, 0) * 100);
+  transform:rotate(-90deg); transform-origin:center;
+}
+.totop .arr{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+@media (max-width:640px){.totop{right:14px; bottom:16px; width:40px; height:40px}}
 
 /* 求职意向：整站最该被一眼看到的一行 */
 .available{
@@ -446,7 +497,7 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
   .pager a + a{border-left:0; border-top:1px solid var(--line); padding-left:6px; text-align:left}
 }
 @media print{
-  .topline,.masthead nav,.foot,.back,.pager,.links,.lang,.dotfield,.progress,.toc,.radar{display:none}
+  .topline,.masthead nav,.foot,.back,.pager,.links,.lang,.dotfield,.progress,.toc,.radar,.rd-bubble,.totop{display:none}
   body{background:#fff; color:#000}
   main{padding-top:0}
   section{margin-bottom:32px}
@@ -536,8 +587,17 @@ const I18N = {
     contactLinks:'<a href="https://github.com/Eastr5/blog">Blog source</a>',
     radarLabel:"Where an AI PM's focus shifts",
     radarNote:"A shift of emphasis by role, not a capability score",
-    radarGloss:"<b>Harness</b>: eval sets and engineering guardrails<br><b>Boundaries</b>: delivery scope and risk limits",
-    radarAlt:"Hand-drawn radar comparing the relative emphasis of a general PM and an AI PM across five dimensions: true needs, resourcing, systems, harness and boundaries. It shows a shift of emphasis, not a capability score.",
+    radarAlt:"Radar comparing the relative emphasis of a general PM and an AI PM across five dimensions: true needs, resourcing, systems, harness and boundaries. It shows a shift of emphasis, not a capability score.",
+    radarLegend:["General PM","AI PM (hatched)"],
+    radarHint:"Hover near an axis to see what I mean by it",
+    radarAxes:[
+      {k:"True needs", d:"Strip a surface request down to the problem that actually needs solving. This is core product work, and general PMs are already strong here."},
+      {k:"Resourcing", d:"Line up algorithms, data and the business, and sequence who does what. AI products add one more call: what goes to the model and what stays with rules and people. Still core product work."},
+      {k:"Systems", d:"Know how data flows, how interfaces are called and where the system breaks. Digging deeper does not buy authority; it makes a plan hold up in engineering and lets you talk with engineers on equal terms. Equally important for general and AI PMs.", links:[{post:"2026-11-18-knowledge-leverage", title:"Does Deeper Knowledge Buy More Leverage? (in Chinese)"}]},
+      {k:"Harness", d:"Most of the extra weight sits here: write prompts as specs, build an eval set to tell whether a change helped or hurt, keep rules and validation in code, and leave only open generation and routing to the model.", links:[{post:"2026-03-26-verifier-burden", title:"Why Stronger AI Leaves You More Tired (in Chinese)"}]},
+      {k:"Boundaries", d:"Write down the delivery boundary first, and never imply a mock demo is ready to scale. In the AI era security has to be a product requirement from day one: attackers already use AI to shrink the gap from disclosure to exploit to hours, and the AI tools wired into your own systems can become the way in, so grant them permissions as you would an untrusted insider.", links:[{post:"2026-11-12-ai-security", title:"AI Has Compressed the Attack and Defence Gap to Hours (in Chinese)"},{post:"2026-11-14-ai-sentinel", title:"Where Should an AI Sentinel Stand (in Chinese)"}]}
+    ],
+    toTop:"Back to top",
     contactLabels:{email:"Email", wechat:"WeChat", github:"GitHub", copy:"Copy", copied:"Copied"},
     count:"essays", back:"← BACK TO HOME", older:"← OLDER", newer:"NEWER →",
     minRead:"min read", draft:"Draft", chinese:"Chinese", chineseNotice:"This essay is written in Chinese.",
@@ -575,8 +635,17 @@ const I18N = {
     contactLinks:'<a href="https://github.com/Eastr5/blog">博客源仓库</a>',
     radarLabel:"做 AI 产品，重心往哪移",
     radarNote:"画的是岗位重心的迁移，不是能力打分",
-    radarGloss:"<b>Harness</b>：评测集与工程兜底<br><b>边界安全</b>：交付范围与风险边界",
-    radarAlt:"手绘五维雷达图：比较通用 PM 与 AI PM 在需求穿透、资源编排、系统底层、Harness、边界安全五个维度上的相对侧重，画的是重心迁移，不是能力打分。",
+    radarAlt:"五维雷达图：比较通用 PM 与 AI PM 在需求穿透、资源编排、系统底层、Harness、边界安全五个维度上的相对侧重，画的是重心迁移，不是能力打分。",
+    radarLegend:["通用 PM","AI PM（斜线区域）"],
+    radarHint:"鼠标靠近某一维，看看我怎么理解它",
+    radarAxes:[
+      {k:"需求穿透", d:"把表面需求剥成真实需求：用户说要什么，和真正要解决什么，往往不是一回事。这是产品的基本功，传统 PM 在这一维本来就强。"},
+      {k:"资源编排", d:"拉通算法、数据和业务，排清楚谁先做、谁来做。做 AI 产品时还要多判断一层：哪些交给模型，哪些留给规则和人。同样是产品的基本功。"},
+      {k:"系统底层", d:"懂数据怎么流、接口怎么调、系统会在哪里坏。往下挖换来的不是调动权，而是方案在工程上站得住、能和工程师对上话。这一维传统 PM 和 AI PM 同样关键。", links:[{post:"2026-11-18-knowledge-leverage", title:"《懂到底层，就能撬动更多资源吗》"}]},
+      {k:"Harness", d:"AI PM 多出来的主要是这块：Prompt 当需求文档写，建测试集判断改好还是改坏；规则和校验留给代码，只把开放生成和路由交给模型。", links:[{post:"2026-03-26-verifier-burden", title:"《AI 越强，你反而越累》"}]},
+      {k:"边界安全", d:"先把交付边界写清楚，不拿 mock 演示暗示一键上量。AI 时代更要把安全当成需求前置：攻击侧已经用 AI 把披露到利用的窗口压到小时级，接进系统的 AI 工具本身也可能成为入口，权限要按“不可信的内部成员”来给。", links:[{post:"2026-11-12-ai-security", title:"《AI 把攻防的时间差压到了小时级》"},{post:"2026-11-14-ai-sentinel", title:"《AI 哨兵该站在哪》"}]}
+    ],
+    toTop:"回到顶部",
     contactLabels:{email:"邮箱", wechat:"微信", github:"GitHub", copy:"复制", copied:"已复制"},
     count:"篇", back:"← 返回主页", older:"← 上一篇", newer:"下一篇 →",
     minRead:"分钟", draft:"草稿", chinese:"中文", chineseNotice:"",
@@ -621,6 +690,7 @@ function renderChrome(){
       q.set("lang", LANG);
       history.replaceState(null, "", "?" + q.toString());
       renderChrome();
+      renderToTop();
       const slug = q.get("post");
       slug ? renderPost(slug) : renderHome();
       renderFoot();
@@ -667,11 +737,9 @@ function renderHome(){
   <section id="about" class="reveal">
     <figure class="radar">
       <figcaption><span class="t">${esc(t.radarLabel)}</span><span class="n">${esc(t.radarNote)}</span></figcaption>
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/profile/radar-${LANG}-dark.webp">
-        <img src="assets/profile/radar-${LANG}-light.webp" alt="${esc(t.radarAlt)}" width="${LANG === "en" ? 663 : 638}" height="${LANG === "en" ? 555 : 562}" decoding="async">
-      </picture>
-      <p class="gloss">${t.radarGloss}</p>
+      ${radarSVG(t)}
+      <div class="legend"><span><i class="sw dash"></i>${esc(t.radarLegend[0])}</span><span><i class="sw"></i>${esc(t.radarLegend[1])}</span></div>
+      <p class="hint">${esc(t.radarHint)}</p>
     </figure>
     ${sechead("01", t.sec[0][0])}
     <div class="available"><span class="k">${esc(t.availabilityLabel)}</span><span>${t.availability}</span></div>
@@ -718,6 +786,7 @@ function renderHome(){
       </div>
       <div class="links">${t.contactLinks}</div></div>
   </section>`;
+  bindRadar(t);
   buildToc(["about","work","writing","experience","contact"].map((id,i) => {
     const lab = t.sec[i][0];
     return {el: document.getElementById(id), level: 2,
@@ -790,6 +859,153 @@ document.addEventListener("click", async e => {
   clearTimeout(b._t);
   b._t = setTimeout(() => { b.textContent = t.contactLabels.copy; b.classList.remove("done"); }, 1600);
 });
+
+/* 五维雷达：数值是“侧重”，不是打分。顺序：需求穿透、资源编排、系统底层、Harness、边界安全 */
+const RADAR = {ai:[.86,.77,.78,.91,.95], gen:[.96,.92,.78,.30,.65]};
+const RV = {w:360, h:282, cx:180, cy:150, r:108};
+function rpt(i, k){
+  const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+  return [RV.cx + Math.cos(a) * RV.r * k, RV.cy + Math.sin(a) * RV.r * k];
+}
+/* 手绘笔触（rough.js 式）：固定随机种子，每次渲染一模一样 */
+function seeded(seed){ let v = seed; return () => (v = v * 16807 % 2147483647) / 2147483647; }
+function sketchLine(a, b, rand, bow){
+  // 一笔略带弧度的线：控制点在中点沿法线方向随机偏一点，两端也轻微抖动
+  const j = () => (rand() - .5) * 1.1;
+  const x1 = a[0] + j(), y1 = a[1] + j(), x2 = b[0] + j(), y2 = b[1] + j();
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  const off = (rand() - .5) * bow * Math.min(1, len / 60);
+  const cx = (x1 + x2) / 2 - dy / len * off, cy = (y1 + y2) / 2 + dx / len * off;
+  const f = v => v.toFixed(1);
+  return `M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}`;
+}
+function hachure(pts, gap, deg, rand){
+  // 在多边形内按固定角度铺平行线：先把多边形转到水平，逐行求与边的交点，再转回去
+  const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  const rp = pts.map(([x, y]) => [x * ca + y * sa, -x * sa + y * ca]);
+  const back = ([x, y]) => [x * ca - y * sa, x * sa + y * ca];
+  const ys = rp.map(q => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  let d = "";
+  for(let y = y0 + gap * .6; y < y1; y += gap){
+    const xs = [];
+    rp.forEach(([ax, ay], i) => {
+      const [bx, by] = rp[(i + 1) % rp.length];
+      if((ay <= y && by > y) || (by <= y && ay > y)) xs.push(ax + (y - ay) * (bx - ax) / (by - ay));
+    });
+    xs.sort((m, n) => m - n);
+    for(let k = 0; k + 1 < xs.length; k += 2){
+      const xa = xs[k] + 2, xb = xs[k + 1] - 2;
+      if(xb - xa < 3) continue;
+      d += sketchLine(back([xa, y]), back([xb, y]), rand, 1.6);
+    }
+  }
+  return d;
+}
+function radarSVG(t){
+  const f = v => v.toFixed(1);
+  const ptsOf = ks => ks.map((k, i) => rpt(i, k));
+  const poly = ks => ptsOf(ks).map(q => q.map(f).join(",")).join(" ");
+  const ring = k => poly([k, k, k, k, k]);
+  const rand = seeded(20261201);
+  const ai = ptsOf(RADAR.ai);
+  // 外框和 AI PM 轮廓各描两遍，像铅笔来回勾了一下
+  const outline = (P, bow) => [0, 1].map(() => P.map((q, i) => sketchLine(q, P[(i + 1) % P.length], rand, bow)).join("")).join("");
+  const axes = [0,1,2,3,4].map(i => { const [x, y] = rpt(i, 1);
+    return `<line class="axis" data-i="${i}" x1="${RV.cx}" y1="${RV.cy}" x2="${f(x)}" y2="${f(y)}"/>`; }).join("");
+  const labs = t.radarAxes.map((ax, i) => {
+    let [x, y] = rpt(i, 1.2), anchor = "middle";
+    if(i === 1 || i === 4){ [x, y] = rpt(i, 1.1); y += 5; anchor = i === 1 ? "start" : "end"; }
+    if(i === 0) y -= 2;
+    if(i === 2 || i === 3) y += 14;
+    return `<text class="lab" data-i="${i}" x="${f(x)}" y="${f(y)}" text-anchor="${anchor}">${esc(ax.k)}</text>`;
+  }).join("");
+  const dots = (ks, cls, r) => ks.map((k, i) => { const [x, y] = rpt(i, k);
+    return `<circle class="${cls}" data-i="${i}" cx="${f(x)}" cy="${f(y)}" r="${r}"/>`; }).join("");
+  return `<svg class="radar-svg" viewBox="0 0 ${RV.w} ${RV.h}" role="img" aria-label="${esc(t.radarAlt)}">
+    <polygon class="grid" points="${ring(.66)}"/>
+    <polygon class="grid" points="${ring(.33)}"/>
+    ${axes}
+    <path class="grid-outer" d="${outline(ptsOf([1,1,1,1,1]), 1.2)}"/>
+    <polygon class="area-tint" points="${poly(RADAR.ai)}"/>
+    <path class="hatch" d="${hachure(ai, 6.5, -42, rand)}"/>
+    <polygon class="line-gen" points="${poly(RADAR.gen)}"/>
+    <path class="line-ai" d="${outline(ai, 2.2)}"/>
+    ${dots(RADAR.gen, "pt-gen", 3.4)}${dots(RADAR.ai, "pt-ai", 3.8)}
+    ${labs}
+  </svg>`;
+}
+/* 鼠标靠近哪一维（按角度取最近的轴），就高亮那一维并在图右侧弹出气泡 */
+function bindRadar(t){
+  const fig = document.querySelector(".radar");
+  const about = document.getElementById("about");
+  const old = document.querySelector(".rd-bubble");
+  if(old) old.remove();
+  if(!fig || !about) return;
+  const svg = fig.querySelector("svg");
+  const bub = document.createElement("div");
+  bub.className = "rd-bubble";
+  bub.setAttribute("role", "tooltip");
+  about.appendChild(bub);
+  let cur = -1, hideT = 0;
+  const set = i => {
+    if(i === cur) return;
+    cur = i;
+    fig.querySelectorAll("[data-i]").forEach(el => el.classList.toggle("act", +el.dataset.i === i));
+    if(i < 0){ bub.classList.remove("show"); return; }
+    const ax = t.radarAxes[i];
+    bub.innerHTML = `<b>${esc(ax.k)}</b><p>${esc(ax.d)}</p>` + (ax.links ? `<div class="lk">${ax.links.map(l =>
+      `<a href="?post=${l.post}&lang=${LANG}">${esc(l.title)} →</a>`).join("")}</div>` : "");
+    const sr = svg.getBoundingClientRect(), ar = about.getBoundingClientRect();
+    const sc = sr.width / RV.w, vy = rpt(i, 1)[1];
+    const anchorY = sr.top - ar.top + vy * sc;
+    const top = Math.max(sr.top - ar.top - 10, anchorY - 26);
+    bub.style.left = (sr.right - ar.left + 16) + "px";
+    bub.style.top = top + "px";
+    bub.style.setProperty("--tail", (anchorY - top - 6) + "px");
+    bub.classList.add("show");
+  };
+  const pick = e => {
+    const r = svg.getBoundingClientRect(), k = RV.w / r.width;
+    const x = (e.clientX - r.left) * k - RV.cx, y = (e.clientY - r.top) * k - RV.cy;
+    if(Math.hypot(x, y) > RV.r * 1.7) return;
+    let a = Math.atan2(y, x) + Math.PI / 2;
+    if(a < 0) a += 2 * Math.PI;
+    set(Math.round(a / (2 * Math.PI / 5)) % 5);
+  };
+  const later = () => { clearTimeout(hideT); hideT = setTimeout(() => set(-1), 260); };
+  fig.addEventListener("pointermove", e => { clearTimeout(hideT); pick(e); });
+  fig.addEventListener("pointerdown", e => { clearTimeout(hideT); pick(e); });
+  fig.addEventListener("pointerleave", later);
+  bub.addEventListener("pointerenter", () => clearTimeout(hideT));
+  bub.addEventListener("pointerleave", later);
+}
+
+/* 回到顶部：滚过一屏后出现，外圈是阅读进度 */
+function renderToTop(){
+  let b = document.querySelector(".totop");
+  if(!b){
+    b = document.createElement("button");
+    b.className = "totop";
+    b.type = "button";
+    b.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="20"/><circle class="bar" cx="22" cy="22" r="20" pathLength="100"/><path class="arr" d="M22 29V15M16 21l6-6 6 6"/></svg>';
+    b.addEventListener("click", () => {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({top:0, behavior: smooth ? "smooth" : "auto"});
+    });
+    document.body.appendChild(b);
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      b.classList.toggle("show", scrollY > Math.min(700, innerHeight * 0.8));
+      b.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max) : 0);
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if(tick) return; tick = true; requestAnimationFrame(() => { tick = false; upd(); }); }, {passive:true});
+    addEventListener("resize", upd);
+    upd();
+  }
+  b.title = T().toTop;
+  b.setAttribute("aria-label", T().toTop);
+}
 
 /* 浮动目录：首页按五个分区，文章页按正文小标题 */
 let tocItems = [], tocTick = false;
@@ -986,6 +1202,7 @@ function scheduleMotion(){ requestAnimationFrame(() => {
 
 renderChrome();
 renderFoot();
+renderToTop();
 const slug = params.get("post");
 slug ? renderPost(slug) : renderHome();
 </script>
