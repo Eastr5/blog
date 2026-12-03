@@ -1,0 +1,13 @@
+title: 金融垂域 Agent 的强化：Harness、RAG 与知识图谱的角色化属性
+palette: warm
+subtitle: 从补上下文的两条路出发，拆解角色化为何关键以及未来范式
+date: 2026-12-03
+tags: [AI产品, 金融Agent, Harness, 知识图谱, RAG]
+source: 开源金融图谱生态调研 + FinRoleRAG 实测对照
+status: draft
+series: AI 产品
+kicker: 金融 Agent 架构
+questions:
+  - 现在给金融 Agent 强化上下文，已经走到哪一步了？
+  - 角色化为什么重要？业界走到哪一步了？
+  - 在可见的未来会是怎样的范式？
