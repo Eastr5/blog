@@ -141,6 +141,22 @@ a:hover{color:var(--green); border-bottom-color:var(--green); text-decoration:no
   margin:20px 0 0; padding:12px 0; border-top:1px solid var(--line);
   display:flex; justify-content:center; font-size:15px; letter-spacing:.14em; line-height:1.6;
 }
+/* 报头分隔线：欧式中心花饰。两侧细横线，中间一组对称卷草加一道竖笔。
+   形状在 assets/rule-fleuron.svg，颜色由下面的 background 决定（--line），
+   所以深浅两套主题自动跟随；SVG 本身只当 mask 用，描边颜色无所谓。
+   760px 宽正好等于版心宽度，导航不会超过它，repeat-x 只是兜底。
+   不支持 mask 时保留上面的 1px 实线作为兜底。 */
+@supports ((mask-image:url("")) or (-webkit-mask-image:url(""))){
+  .masthead nav{border-top:0; position:relative; padding-top:28px}
+  .masthead nav::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:24px; pointer-events:none;
+    background:var(--line);
+    -webkit-mask-image:url("assets/rule-fleuron.svg"); mask-image:url("assets/rule-fleuron.svg");
+    -webkit-mask-repeat:repeat-x;  mask-repeat:repeat-x;
+    -webkit-mask-position:center;   mask-position:center;
+    -webkit-mask-size:760px 24px;   mask-size:760px 24px;
+  }
+}
 .masthead nav a{padding:0 22px; color:var(--soft); border-bottom:0}
 .masthead nav a + a{border-left:1px solid var(--line)}
 .masthead nav a:hover{color:var(--green); border-bottom:0}
