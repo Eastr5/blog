@@ -141,7 +141,8 @@ a:hover{color:var(--green); border-bottom-color:var(--green); text-decoration:no
   margin:20px 0 0; padding:12px 0; border-top:1px solid var(--line);
   display:flex; justify-content:center; font-size:15px; letter-spacing:.14em; line-height:1.6;
 }
-/* 报头分隔线：欧式中心花饰。两侧细横线，中间一组对称卷草加一道竖笔。
+/* 报头分隔线：欧式花饰置于两端，中间一条细横线。
+   每组花饰自身左右对称（主卷螺旋 1.5 圈、副卷 1.3 圈），两组互为镜像。
    形状在 assets/rule-fleuron.svg，颜色由下面的 background 决定（--line），
    所以深浅两套主题自动跟随；SVG 本身只当 mask 用，描边颜色无所谓。
    760px 宽正好等于版心宽度，导航不会超过它，repeat-x 只是兜底。
