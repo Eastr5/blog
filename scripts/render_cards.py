@@ -62,25 +62,32 @@ def card_html(meta, mode):
     t = pal[mode]
     acc = pal["acc"][mode]
     e = lambda s: html.escape(str(s))
+    num_font = ROOT / "assets" / "fonts" / "bodoni-num-italic.woff2"
+    num_face = (
+        f'@font-face{{font-family:"SZ Num";src:url("{num_font.as_uri()}") format("woff2");'
+        f'font-weight:500 700;font-style:normal;unicode-range:U+0030-0039;}}'
+        if num_font.exists() else ""
+    )
     qs = "".join(
         f'<li><span class="n">{"01 02 03 04".split()[i]}</span>{e(q)}</li>'
         for i, q in enumerate(meta.get("questions", [])[:4])
     )
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{num_face}
 *{{box-sizing:border-box;margin:0}}
 html,body{{width:{W}px;height:{H}px;background:{t['bg']}}}
-.card{{width:{W}px;height:{H}px;padding:40px 52px 36px;background:{t['bg']};
+.card{{width:{W}px;height:{H}px;padding:34px 52px 30px;background:{t['bg']};
  border:1px solid {t['border']};border-radius:10px;font-family:"Noto Serif SC","Source Han Serif SC",SimSun,serif;color:{t['text']};
  display:flex;flex-direction:column}}
-h1{{font-size:36px;line-height:1.5;font-weight:700;letter-spacing:.01em}}
-.rulerow{{display:flex;align-items:center;gap:18px;margin:24px 0 22px}}
+h1{{font-size:36px;line-height:1.46;font-weight:700;letter-spacing:.01em}}
+.rulerow{{display:flex;align-items:center;gap:18px;margin:18px 0 18px}}
 .rule{{width:64px;height:3px;border:0;border-radius:2px;background:{acc}}}
-.date{{font-size:16px;color:{t['muted']};font-family:"Microsoft YaHei",sans-serif;letter-spacing:.08em}}
-.sub{{font-size:17px;color:{t["muted"]};margin-top:10px;font-family:"Noto Serif SC",serif}}
+.date{{font-size:18px;line-height:1;color:{t['muted']};font-family:"SZ Num","Bodoni Moda",Georgia,"Microsoft YaHei",sans-serif;font-weight:600;letter-spacing:.08em}}
+.sub{{font-size:17px;color:{t["muted"]};margin-top:8px;font-family:"Noto Serif SC",serif}}
 .lab{{font-size:15px;letter-spacing:.2em;color:{t['muted']};font-family:"Microsoft YaHei",sans-serif}}
-ul{{list-style:none;padding:0;margin-top:12px}}
-li{{font-size:19px;line-height:1.95;color:{t['text']}}}
-.n{{font-size:15px;background:{acc};-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.1em;margin-right:16px;font-family:"Microsoft YaHei",sans-serif}}
+ul{{list-style:none;padding:0;margin-top:10px}}
+li{{font-size:19px;line-height:1.85;color:{t['text']}}}
+.n{{display:inline-block;font-size:20px;line-height:1;font-weight:600;background:{acc};-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.06em;padding-right:4px;margin-right:14px;font-family:"SZ Num","Bodoni Moda",Georgia,serif}}
 </style></head><body><div class="card">
 <h1>{e(meta.get('title',''))}</h1>
 {('<p class="sub">' + e(meta.get('subtitle','')) + '</p>') if meta.get('subtitle') else ''}

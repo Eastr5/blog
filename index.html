@@ -16,6 +16,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <script src="assets/js/marked.min.js"></script>
 <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-num-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* 标题宋体：自托管的思源宋体子集（scripts/build_font_subset.py 生成），访客无需本机安装 */
 @font-face{
@@ -28,6 +29,13 @@
   src:url("assets/fonts/noto-serif-sc-subset.woff2") format("woff2");
   font-weight:400 700; font-style:normal; font-display:swap;
 }
+/* 装饰性衬线数字：自托管 Bodoni Moda Italic 数字子集（仅含 0-9，避免拉斜相邻中文） */
+@font-face{
+  font-family:"SZ Num";
+  src:url("assets/fonts/bodoni-num-italic.woff2") format("woff2");
+  font-weight:500 700; font-style:normal; font-display:swap;
+  unicode-range:U+0030-0039;
+}
 :root{
   --paper:#F6F5F1; --ink:#1B1A17; --soft:#45433D; --muted:#6F6B62; --line:#DFDCD2;
   --green:#1F7A52; --green-deep:#0F4B32; --green-soft:#E5EEE7;
@@ -35,6 +43,7 @@
   /* 子集缺字时，依次回落到本机的思源宋体、华文宋体 */
   --serif:"SZ Serif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
   --latin:Georgia,"Times New Roman",serif;
+  --num:"SZ Num","Bodoni Moda",Georgia,serif;
   /* 手写体：拉丁字母取 Ink Free / Caveat，中文落到华文楷体 */
   --hand:"Ink Free","SZ Hand","STKaiti","KaiTi","Kaiti SC",cursive;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -140,6 +149,10 @@ section{margin-bottom:66px}
 .sechead{
   display:flex; align-items:center; gap:12px; margin:0 0 8px;
   font-family:var(--mono); font-size:13.5px; letter-spacing:.1em; color:var(--tan);
+}
+.sechead > span:first-child{
+  font-family:var(--num); font-weight:600; font-size:23px; line-height:1;
+  letter-spacing:.04em; padding-right:2px; transform:translateY(-1px);
 }
 .sechead .label{letter-spacing:.16em; color:var(--muted)}
 .sechead .line{flex:1; height:1px; background:var(--line)}
@@ -264,7 +277,7 @@ html[lang="en"] .masthead nav{letter-spacing:.08em}
   font-size:16px; color:var(--soft); line-height:1.85;
 }
 .now .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; margin-right:12px}
-.focus{margin:26px 0 30px; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.focus{margin:26px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
 .focus .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; margin-right:6px}
 .focus .tag{
   font-family:var(--mono); font-size:13.5px; line-height:1.5; letter-spacing:.02em; color:var(--soft);
@@ -278,24 +291,25 @@ html[lang="en"] .masthead nav{letter-spacing:.08em}
 .entry{border-top:1px solid var(--line); padding:24px 0 22px}
 .entry .head{display:flex; align-items:baseline; gap:16px}
 .entry .no{
-  font-family:var(--mono); font-size:13px; color:var(--tan); letter-spacing:.04em;
-  flex:0 0 28px; transition:color .2s;
+  font-family:var(--num); font-size:21px; font-weight:600; line-height:1;
+  color:var(--tan); letter-spacing:.03em; padding-right:2px;
+  flex:0 0 34px; transition:color .2s;
 }
 .entry h3{
   font-family:var(--serif); font-size:clamp(19px,2.1vw,22px); font-weight:700; line-height:1.45;
   margin:0; flex:1; letter-spacing:.01em; text-wrap:balance; transition:color .2s;
 }
 .entry .when{
-  font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:var(--muted); white-space:nowrap;
+  font-family:var(--num),var(--mono); font-size:15.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap;
 }
-.entry .desc{margin:8px 0 0 44px; font-size:16.5px; line-height:1.85; color:var(--soft)}
-.entry .more{margin:10px 0 0 44px; font-size:14px; letter-spacing:.08em; color:var(--muted)}
+.entry .desc{margin:8px 0 0 50px; font-size:16.5px; line-height:1.85; color:var(--soft)}
+.entry .more{margin:10px 0 0 50px; font-size:14px; letter-spacing:.08em; color:var(--muted)}
 .entry .more a{border-bottom:1px solid var(--line)}
 .entry .more a:hover{border-bottom-color:var(--green)}
 a.rowlink{display:block; border-bottom:0}
 a.rowlink:hover{border-bottom:0; color:inherit}
 a.rowlink:hover h3{color:var(--green)}
-.kind{font-size:13.5px; letter-spacing:.04em; color:var(--muted); display:block; margin:8px 0 0 44px}
+.kind{font-size:13.5px; letter-spacing:.04em; color:var(--muted); display:block; margin:8px 0 0 50px}
 .kind .draft{color:var(--tan)}
 .section-note{font-size:14px; letter-spacing:.02em; color:var(--muted); margin:-14px 0 22px; line-height:1.8}
 
@@ -329,7 +343,7 @@ svg.gh{width:1em; height:1em; fill:currentColor; flex:0 0 auto}
   display:grid; grid-template-columns:180px 1fr; gap:6px 28px;
   padding:18px 0; border-bottom:1px solid var(--line);
 }
-.cv-row dt{font-family:var(--mono); font-size:13.5px; letter-spacing:.04em; color:var(--tan); padding-top:4px}
+.cv-row dt{font-family:var(--num),var(--mono); font-size:15px; letter-spacing:.04em; color:var(--tan); padding-top:4px}
 .cv-row dd{margin:0}
 .cv-row dd b{font-family:var(--serif); font-size:19px; font-weight:700; display:block; line-height:1.55}
 .cv-row dd span{font-size:15.5px; color:var(--soft); line-height:1.8; display:block; margin-top:4px}
@@ -369,7 +383,7 @@ svg.gh{width:1em; height:1em; fill:currentColor; flex:0 0 auto}
 h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bottom:14px}
 .subtitle{font-family:var(--serif); font-size:clamp(18px,2vw,20px); color:var(--muted); margin:0 0 18px; line-height:1.6}
 .meta{
-  font-family:var(--mono); font-size:13.5px; letter-spacing:.04em; color:var(--muted);
+  font-family:var(--num),var(--mono); font-size:14.5px; letter-spacing:.04em; color:var(--muted);
   margin-bottom:40px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline;
 }
 .meta .draft{color:var(--tan)}
@@ -389,6 +403,7 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
 .body ul,.body ol{padding-left:26px; margin:18px 0}
 .body li{margin:10px 0}
 .body li::marker{color:var(--tan)}
+.body ol > li::marker{font-family:var(--num),Georgia,serif; font-size:1.18em; font-weight:600; color:var(--tan)}
 .body blockquote{
   margin:26px 0; padding:2px 0 2px 20px; border-left:2px solid var(--tan);
   color:var(--soft); font-size:17px;
@@ -484,7 +499,7 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
   .hero-text{font-size:16.5px}
   .entry .head{flex-wrap:wrap; column-gap:12px; row-gap:2px}
   .entry .no{flex-basis:auto}
-  .entry .when{order:3; flex-basis:100%; font-size:12.5px}
+  .entry .when{order:3; flex-basis:100%; font-size:14px}
   .entry .desc,.entry .more,.kind{margin-left:0}
   .entry .desc{font-size:16px}
   .cv-row{grid-template-columns:1fr; gap:4px}
@@ -568,7 +583,6 @@ const I18N = {
     facts:["BEIJING, CHINA","CUFE · MSc 2028","AI PM · FINANCE / ECONOMY OR PURE AI"],
     nowLabel:"NOW", now:"Building out the eval set for skill-router-v3; next up is testing a retrieval-based v4.",
     focusLabel:"FOCUS", focus:["Text2SQL","Agent Systems","Evals","SQL · Python · n8n"],
-    aboutLinks:'<a href="https://github.com/Eastr5">GitHub</a> &nbsp;·&nbsp; <a href="#writing">Writing</a>',
     sec:[["ABOUT",""],["WORK & INTERNSHIP","Projects and internship"],["WRITING","AI Notebook"],["BACKGROUND","The short version"],["CONTACT",""]],
     writingNote:"#N# essays, written in Chinese. Titles below are translated; articles open in the original language.",
     projects:[
@@ -616,7 +630,6 @@ const I18N = {
     facts:["北京","中央财经大学 · 2028 届硕士","AI 产品经理 · 金融经济 / 纯 AI"],
     nowLabel:"最近", now:"在 skill-router-v3 上补评测，接下来想做 v4 的检索化验证。",
     focusLabel:"关注", focus:["Text2SQL","Agent 系统设计","评测 · Evals","SQL · Python · n8n"],
-    aboutLinks:'<a href="https://github.com/Eastr5">GitHub</a> &nbsp;·&nbsp; <a href="#writing">写作</a>',
     sec:[["关于",""],["项目与实习","项目以及实习经历"],["写作","AI 笔记簿"],["经历","简短版本"],["联系",""]],
     writingNote:"共 #N# 篇，正文与标题均为中文。",
     projects:[
@@ -751,7 +764,6 @@ function renderHome(){
     <div class="hero-text"><p>${esc(t.bio1)}</p><p>${esc(t.bio2)}</p></div>
     <p class="now"><span class="k">${esc(t.nowLabel)}</span>${esc(t.now)}</p>
     <div class="focus"><span class="k">${esc(t.focusLabel)}</span>${t.focus.map(f=>`<span class="tag">${esc(f)}</span>`).join("")}</div>
-    <div class="links">${t.aboutLinks}</div>
   </section>
 
   <section id="work" class="reveal">
