@@ -616,7 +616,7 @@ const I18N = {
     contactLabels:{email:"Email", wechat:"WeChat", github:"GitHub", copy:"Copy", copied:"Copied"},
     count:"essays", back:"← BACK TO HOME", older:"← OLDER", newer:"NEWER →",
     minRead:"min read", draft:"Draft", chinese:"Chinese", chineseNotice:"This essay is written in Chinese.",
-    footName:"SHAWN ZHANG · 张世昌", footSub:"Written in Markdown · Hosted on GitHub Pages · 2026",
+    footName:"SHAWN ZHANG · 张世昌",
     notFound:"Essay not found", loadFail:"Could not load the essay."
   },
   zh: {
@@ -663,7 +663,7 @@ const I18N = {
     contactLabels:{email:"邮箱", wechat:"微信", github:"GitHub", copy:"复制", copied:"已复制"},
     count:"篇", back:"← 返回主页", older:"← 上一篇", newer:"下一篇 →",
     minRead:"分钟", draft:"草稿", chinese:"中文", chineseNotice:"",
-    footName:"张世昌 · Shawn Zhang", footSub:"用 Markdown 写作 · 由 GitHub Pages 托管 · 二〇二六",
+    footName:"张世昌 · Shawn Zhang",
     notFound:"文章不存在", loadFail:"正文加载失败。"
   }
 };
@@ -715,8 +715,7 @@ function renderChrome(){
 function renderFoot(){
   const t = T();
   foot.innerHTML = `<div class="ornament">❦</div>
-    <p class="fm">${esc(t.footName)}</p>
-    <p class="fs">${esc(t.footSub)}</p>`;
+    <p class="fm">${esc(t.footName)}</p>`;
 }
 
 function renderHome(){
