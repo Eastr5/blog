@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -527,7 +527,7 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
 <div class="topline"></div>
 <header class="masthead">
   <div class="wrap">
-    <a class="wordmark" href="./"><span class="mono-mark">S ／ Z</span><em id="mast-sub">SHAWN ZHANG · PERSONAL SITE</em></a>
+    <a class="wordmark" href="./"><span class="mono-mark">S ／ Z</span></a>
     <div class="lang" id="lang"></div>
     <nav id="nav"></nav>
   </div>
@@ -573,7 +573,6 @@ const CONTACT = {
 
 const I18N = {
   en: {
-    mastSub:"SHAWN ZHANG · PERSONAL SITE",
     nav:[["About","#about"],["Work","#work"],["Writing","#writing"],["Background","#experience"],["GitHub","https://github.com/Eastr5"]],
     heroName:"Shawn Zhang", heroAlt:"张世昌",
     statement:'AI product manager. I care more about <span class="hl">what a feature should do, and how we would know it worked</span>, than about what a model can do.',
@@ -621,7 +620,6 @@ const I18N = {
     notFound:"Essay not found", loadFail:"Could not load the essay."
   },
   zh: {
-    mastSub:"张世昌 · 个人主页",
     nav:[["关于","#about"],["项目与实习","#work"],["写作","#writing"],["经历","#experience"],["GitHub","https://github.com/Eastr5"]],
     heroName:"张世昌", heroAlt:"Shawn Zhang",
     statement:'AI 产品经理。比起模型能做什么，我更在意<span class="hl">一个功能该不该做，以及上线后用什么判断它有效</span>。',
@@ -679,8 +677,8 @@ const fmtDate = d => d.replaceAll("-",".");
 const app = document.getElementById("app");
 const foot = document.getElementById("colophon");
 const params = new URLSearchParams(location.search);
-let LANG = params.get("lang") || localStorage.getItem("site-lang") || "en";
-if(!["en","zh"].includes(LANG)) LANG = "en";
+let LANG = params.get("lang") || localStorage.getItem("site-lang") || "zh";
+if(!["en","zh"].includes(LANG)) LANG = "zh";
 const T = () => I18N[LANG];
 
 function sechead(no, label){
@@ -692,7 +690,6 @@ function seriesOf(p){ return LANG === "en" ? p.series_en : p.series; }
 function renderChrome(){
   const t = T();
   document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
-  document.getElementById("mast-sub").textContent = t.mastSub;
   document.getElementById("nav").innerHTML = t.nav.map(([label,href]) =>
     `<a href="${href}"${href.startsWith("http")?' target="_blank" rel="noopener"':''}>${label}</a>`).join("");
   document.getElementById("lang").innerHTML = LANG === "en"
