@@ -162,6 +162,7 @@ a:hover{color:var(--green); border-bottom-color:var(--green); text-decoration:no
 .masthead nav a + a{border-left:1px solid var(--line)}
 .masthead nav a:hover{color:var(--green); border-bottom:0}
 
+#app{padding-top:26px}
 section{margin-bottom:66px}
 .sechead{
   display:flex; align-items:center; gap:12px; margin:0 0 8px;
@@ -264,6 +265,13 @@ html[lang="en"] .radar-svg .lab{font-size:18px}
 }
 .available .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; white-space:nowrap}
 .available .flag{color:var(--green); font-weight:700}
+.available{position:relative}
+.available .cv-dl{
+  position:absolute; top:10px; right:14px; padding:0 10px; white-space:nowrap;
+  font-size:13.5px; letter-spacing:.06em; line-height:1.9; color:var(--green);
+  border:1px solid var(--green); border-radius:3px;
+}
+.available .cv-dl:hover{background:var(--green); color:var(--paper); border-bottom-color:var(--green)}
 
 /* Hero */
 h1.hero{
@@ -320,6 +328,17 @@ html[lang="en"] .masthead nav{letter-spacing:.08em}
   font-family:var(--num),var(--mono); font-size:15.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap;
 }
 .entry .desc{margin:8px 0 0 50px; font-size:16.5px; line-height:1.85; color:var(--soft)}
+/* 项目：一句背景（左侧竖条 + 极浅底色，和简历一致）+ 要点 */
+.entry .lead{
+  margin:10px 0 0 50px; padding:6px 14px; border-left:2px solid var(--tan);
+  background:color-mix(in srgb, var(--tan) 7%, transparent);
+  font-size:16.5px; line-height:1.8; color:var(--ink);
+}
+.entry .points{margin:10px 0 0 50px; padding:0 0 0 1.15em; font-size:16px; line-height:1.85; color:var(--soft)}
+.entry .points li{margin:3px 0; padding-left:2px}
+.entry .points li::marker{color:var(--tan)}
+.entry .points b{color:var(--ink); font-weight:700}
+.entry .points b.nw{white-space:nowrap}
 .entry .more{margin:10px 0 0 50px; font-size:14px; letter-spacing:.08em; color:var(--muted)}
 .entry .more a{border-bottom:1px solid var(--line)}
 .entry .more a:hover{border-bottom-color:var(--green)}
@@ -517,7 +536,7 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
   .entry .head{flex-wrap:wrap; column-gap:12px; row-gap:2px}
   .entry .no{flex-basis:auto}
   .entry .when{order:3; flex-basis:100%; font-size:14px}
-  .entry .desc,.entry .more,.kind{margin-left:0}
+  .entry .desc,.entry .more,.kind,.entry .lead,.entry .points{margin-left:0}
   .entry .desc{font-size:16px}
   .cv-row{grid-template-columns:1fr; gap:4px}
   .contact{grid-template-columns:1fr}
@@ -533,6 +552,7 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
   body{background:#fff; color:#000}
   main{padding-top:0}
   section{margin-bottom:32px}
+  #app{padding-top:16px}
   a{color:#000; border-bottom:0}
   .available{background:none}
   .entry,.cv-row,.pager{border-color:#999}
@@ -556,18 +576,20 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
 
 <script>
 const POSTS = [
-  {file:"2026-11-09-academic-tikz-merge", title:"Skills 花样众多，损耗的是注意力，边际效益会下降", title_en:"Too Many Skills, Less Attention: Why Marginal Returns Fall", date:"2026-11-09", series:"AI 产品", series_en:"AI Products", draft:true},
-  {file:"2026-11-10-context-budget", title:"溢出的上下文，会损坏模型的智力吗", title_en:"Does Overflowing Context Damage a Model's Intelligence?", date:"2026-11-10", series:"AI 产品", series_en:"AI Products", draft:true},
-  {file:"2026-11-12-ai-security", title:"AI 把攻防的时间差压到了小时级", title_en:"AI Has Compressed the Attack and Defence Gap to Hours", date:"2026-11-12", series:"AI 产品", series_en:"AI Products", draft:true},
-  {file:"2026-11-14-ai-sentinel", title:"AI 哨兵该站在哪：安全正在从一次付费变成按次付费", title_en:"Where Should an AI Sentinel Stand: Security Moves to Per-Request Cost", date:"2026-11-14", series:"AI 产品", series_en:"AI Products", draft:true},
-  {file:"2026-11-18-knowledge-leverage", title:"懂到底层，就能撬动更多资源吗", title_en:"Does Deeper Knowledge Buy More Leverage?", date:"2026-11-18", series:"AI 产品", series_en:"AI Products", draft:true},
-  {file:"2026-12-03-fin-role-harness", title:"金融垂域 Agent 的强化：Harness、RAG 与知识图谱的角色化属性", title_en:"Strengthening Financial Agents: The Role-Centric Layer Across Harness, RAG and Knowledge Graphs", date:"2026-12-03", series:"AI 产品", series_en:"AI Products", draft:true},
+  {file:"2026-11-09-academic-tikz-merge", title:"Skills 花样众多，损耗的是注意力，边际效益会下降", title_en:"Too Many Skills, Less Attention: Why Marginal Returns Fall", date:"2026-11-09", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-10-context-budget", title:"溢出的上下文，会损坏模型的智力吗", title_en:"Does Overflowing Context Damage a Model's Intelligence?", date:"2026-11-10", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-12-ai-security", title:"AI 把攻防的时间差压到了小时级", title_en:"AI Has Compressed the Attack and Defence Gap to Hours", date:"2026-11-12", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-14-ai-sentinel", title:"AI 哨兵该站在哪：安全正在从一次付费变成按次付费", title_en:"Where Should an AI Sentinel Stand: Security Moves to Per-Request Cost", date:"2026-11-14", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-18-knowledge-leverage", title:"懂到底层，就能撬动更多资源吗", title_en:"Does Deeper Knowledge Buy More Leverage?", date:"2026-11-18", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-12-03-fin-role-harness", title:"金融垂域 Agent 的强化：Harness、RAG 与知识图谱的角色化属性", title_en:"Strengthening Financial Agents: The Role-Centric Layer Across Harness, RAG and Knowledge Graphs", date:"2026-12-03", series:"AI 产品", series_en:"AI Products"},
   {file:"2026-03-26-verifier-burden", title:"AI 越强，你反而越累", title_en:"Why Stronger AI Leaves You More Tired", date:"2026-03-26", series:"和 AI 协作的方式", series_en:"Working with AI", draft:false},
   {file:"2026-03-24-n8n-chatbi-firewall", title:"让 AI 查数据库，它却先改写了我的指令", title_en:"I Asked AI to Query a Database and It Rewrote My Instruction First", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
   {file:"2026-03-24-notion-block-model", title:"Notion 为什么值 110 亿美元", title_en:"Why Notion Is Worth $11 Billion", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
   {file:"2026-03-24-vibe-design-moat", title:"Vibe Design 普及之后，护城河在哪", title_en:"After Vibe Design, Where Does the Moat Sit?", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
 ];
 POSTS.sort((a, b) => b.date.localeCompare(a.date));
+/* 草稿不在首页露出：列表、篇数、上下篇翻页、雷达图链接都只用已发布的 */
+const PUB = POSTS.filter(p => !p.draft);
 
 /* 其余公开仓库：首页只列一行简介 */
 const REPOS = [
@@ -595,19 +617,19 @@ const I18N = {
     statement:'AI product manager. I care more about <span class="hl">what a feature should do, and how we would know it worked</span>, than about what a model can do.',
     bio1:"I am a master's student in Industrial Economics at the Central University of Finance and Economics, on the Digital Finance track, graduating in 2028. My undergraduate degree was in E-Commerce with a focus on business intelligence. From April to July 2026 I was an algorithm product manager on the AI platform team at AVIA (AviaGames), a US-funded mobile games company, working on overseas user acquisition.",
     bio2:"Most of my work sits between a business question and a working system. I try to strip a surface request down to the real one, decide which parts belong to the model and which do not, and set up a way to tell whether the result is any good. I write about those decisions and build small, zero-install tools on the side.",
-    availabilityLabel:"AVAILABILITY", availability:'<span class="flag">OPEN TO INTERNSHIPS</span> as an AI product manager, on finance and economics related products or on pure AI products · MSc graduating 2028',
+    availabilityLabel:"AVAILABILITY", availability:'<span class="flag">OPEN TO INTERNSHIPS</span> as an AI product manager, on finance and economics related products or on pure AI products · MSc graduating 2028<a class="cv-dl" href="assets/resume-zhangshichang.pdf" target="_blank" rel="noopener">Résumé PDF (Chinese)</a>',
     facts:["BEIJING, CHINA","CUFE · MSc 2028","AI PM · FINANCE / ECONOMY OR PURE AI"],
     nowLabel:"NOW", now:"Just finished a 90-sample evaluation of three live financial customer-service agents; the report and redesign proposal are public (project 01 below).",
-    focusLabel:"FOCUS", focus:["Text2SQL","Agent Systems","Evals","SQL · Python"],
+    focusLabel:"FOCUS", focus:["Financial Agents","RAG","Evals","Agent Systems","SQL · Python"],
     sec:[["ABOUT",""],["WORK & INTERNSHIP","Projects and internship"],["WRITING","AI Notebook"],["BACKGROUND","The short version"],["CONTACT",""]],
     writingNote:"#N# essays, written in Chinese. Titles below are translated; articles open in the original language.",
     projects:[
-      {name:"fin-cs-agent-eval", year:"2026 · FEATURED", desc:"Thirty real customer-service questions put to three live financial service agents (Du Xiaoman, Douyin Finance, Alipay): how many can they resolve end to end, and do they fail safely? Self-service resolution was 3.3%, 10.0% and 83.3%. The report traces each request flow (static FAQ, rule cards with partial AI, a unified-tool agent), compares the trade-off each architecture makes between control and coverage, and examines fraud-call escalation, LLM interest arithmetic and the risk of ever-wider data access, and proposes tiered escalation, deterministic tools for numbers, least-privilege tool access and release metrics. Report in Chinese.", more:"Read the report →", link:"reports/fin-cs-agent-eval/"},
-      {name:"AVIA · AI platform internship", year:"2026 · APR–JUL", desc:"Algorithm product manager on overseas user acquisition. Broke VIP customer-service recall needs into three tags (best contact time, declining activity, churn risk), wrote the PRD and aligned business, algorithm and data teams; the contact-time tag shipped across millions of user records. Found that 88.5% of users missing from the first VIP tag release (63% coverage) had been inactive for over a year, so the population was redefined rather than patched, and replaced a uniform churn threshold with per-user activity baselines, since quiet spells differ about 8.5x between high and low VIP tiers. Built the creative Agent from a Dify prototype into an A2A dispatcher plus expert agents on FastAPI, with 28 problem IDs and 17-dimension creative tags; automated delivery stays at payload preview. Also ran a payback attribution study across 9 products and 40 weeks and designed an L1 to L3 user tagging system.", more:"Profile ↗", link:"https://github.com/Eastr5"},
-      {name:"qwen4max-context-evals", year:"2026 · MODEL EVALS", desc:"Context is a budget, not a container: does a model that reads more and thinks more lose focus and pick the wrong tool? Using tool selection from a capability list as the measure, I built 38 questions and varied history length (up to 900K tokens), thinking mode and a conflicting announcement across 14 runs and about 300M tokens. Length alone did not hurt: accuracy stayed at 84–95% up to 900K tokens. One 74-token stale announcement that contradicted the tool list cut accuracy from about 90% to 24–37%, and turning thinking on cut another 10–13 points. The report passed Qwen's official review; written in Chinese.", more:"GitHub ↗", link:"https://github.com/Eastr5/qwen4max-context-evals"},
-      {name:"FinRoleRAG", year:"2026 · FINANCE RAG", desc:"RAG for long financial documents where the wrong company or the wrong day is the real risk. On 400 real A-share pledge, freeze and buyback announcements (150 questions), a standard hybrid retrieval + reranker baseline put the target announcement first only 65.3% of the time: chunks lose the company name and disclosure date, and near-identical filings from the same company days apart confuse the reranker. Back-filling document metadata into every chunk lifts this to 90.7%; a dual-channel rerank (3 slots scoped to the same company and date, 2 from the full index) reaches 99.3%, with the same prompt and Top-5 budget. Also found an LLM dropping zeros when copying large unformatted share counts.", more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
-      {name:"skill-router-v3", year:"2026 · ACTIVE", desc:"A zero-install MCP-Skill-Tool router. One plain Markdown SKILL.md lets a model pick among skills, MCP servers and tools. I built a 38-case eval set; Top-1 is 86.7%, with methodology and variance documented in the README.", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
-      {name:"academic-tikz", year:"2025 · MAINTAINED", desc:"Merged three overlapping TikZ diagram skills into a single entry point, keeping every template, script and recipe, and redesigning only the routing.", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
+      {name:"Financial customer-service agents, tested", year:"2026.12 · FINANCE AGENTS", lead:"Can the live customer-service agents of Du Xiaoman, Douyin Finance and Alipay resolve users' problems on their own? I tested them, traced the gaps and proposed a redesign.", points:["Used **self-service resolution** as the core metric; 30 questions covered card follow-ups, free-form questions, long-tail and high-risk cases, with 90 labelled samples.","Resolution rates were **3.3% / 10.0% / 83.3%**. The gap came from architecture, not wording: FAQ and rule cards are stable but miss compound questions, while the unified agent covers the most and fails mainly in generation.","Redesign: rules intercept high-risk requests, interest and fees always go through a calculator tool, and hand-offs carry the user's words and intent, with 8 release metrics. Report in Chinese."], more:"Read the report →", link:"reports/fin-cs-agent-eval/"},
+      {name:"AVIA · AI platform internship", year:"2026.04–07 · INTERNSHIP", lead:"Algorithm product manager on overseas user acquisition.", points:["VIP user tags: split recall needs into best contact time, declining activity and churn risk, wrote the PRD and aligned business, algorithm and data teams; the contact-time tag shipped across **millions of user records**.","Data-driven scoping: the first release covered only 63%, and 88.5% of the missing users had been inactive for over a year, so the population was redefined; quiet spells differ **about 8.5x** between VIP tiers, so per-user baselines replaced a uniform threshold.","Creative Agent: from a Dify prototype to an **A2A dispatcher plus business expert agents** on FastAPI, working end to end up to ad-creation preview; real delivery has not shipped.","Also ran a payback attribution study across 9 products and 40 weeks, and designed an L1–L3 user tagging system."]},
+      {name:"Qwen4-Max long-context evaluation", year:"2026.11 · MODEL EVALS", lead:"Context is a budget, not a container: does a model that reads more and thinks more lose focus and pick the wrong tool?", points:["Built a 38-question tool-selection task and varied history length (up to 900K tokens), thinking mode and a conflicting announcement: 14 runs, about 300M tokens.","Length alone did not hurt, with 84–95% accuracy up to 900K tokens, but one 74-token stale announcement that contradicted the tool list cut accuracy from about 90% to **24–37%**; turning thinking on cut another 10–13 points.","Takeaway for financial agents: current configuration should override history, with a hand-off on conflict. The report passed Qwen's official review."], more:"GitHub ↗", link:"https://github.com/Eastr5/qwen4max-context-evals"},
+      {name:"FinRoleRAG · financial knowledge-base QA", year:"2026.10–11 · FINANCE RAG", lead:"Stopping a finance RAG system from answering with the wrong company's or the wrong day's announcement.", points:["On 400 real A-share pledge, freeze and buyback announcements, a standard hybrid retrieval + reranker baseline ranked the target first only 65.3% of the time, because chunks lose the company name and date.","Back-filling that metadata lifted it to 90.7%; a dual-channel rerank scoped to the same company and date reached **99.3%**, with the same prompt and Top-5 budget.","Held up on a 1,000-chunk bilingual contract set; also found the model dropping zeros when copying large unformatted share counts."], more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
+      {name:"skill-router-v3", year:"2026 · OPEN SOURCE", desc:"A zero-install MCP-Skill-Tool router. One plain Markdown SKILL.md lets a model pick among skills, MCP servers and tools. I built a 38-case eval set; Top-1 is 86.7%, with methodology and variance documented in the README.", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
+      {name:"academic-tikz", year:"2025 · OPEN SOURCE", desc:"Merged three overlapping TikZ diagram skills into a single entry point, keeping every template, script and recipe, and redesigning only the routing.", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
     ],
     moreRepos:"More on GitHub",
     cv:[
@@ -642,19 +664,19 @@ const I18N = {
     statement:'AI 产品经理。比起模型能做什么，我更在意<span class="hl">一个功能该不该做，以及上线后用什么判断它有效</span>。',
     bio1:"中央财经大学电子商务本科（商务智能方向），校内推免至产业经济学硕士（数字金融方向），2028 届。2026 年 4 月到 7 月，在 AVIA（AviaGames，美资手游公司）AI 中台做算法产品经理，负责海外投放。",
     bio2:"做产品时我更在意两件事：把表面需求剥成真实需求，判断哪些交给模型、哪些不交；以及一个功能该不该做，上线后用什么判断它有效。业余时间把和 AI 的讨论整理成笔记，顺手做几个零安装的小工具。",
-    availabilityLabel:"求职意向", availability:'<span class="flag">寻找实习机会</span>，目标岗位 AI 产品经理，业务方向为金融经济相关或纯 AI 产品 · 2028 年硕士毕业',
+    availabilityLabel:"求职意向", availability:'<span class="flag">寻找实习机会</span>，目标岗位 AI 产品经理，业务方向为金融经济相关或纯 AI 产品 · 2028 年硕士毕业<a class="cv-dl" href="assets/resume-zhangshichang.pdf" target="_blank" rel="noopener">下载简历 PDF</a>',
     facts:["北京","中央财经大学 · 2028 届硕士","AI 产品经理 · 金融经济 / 纯 AI"],
     nowLabel:"最近", now:"刚完成三款线上金融客服 Agent 的 90 条样本实测，报告与改造方案已公开（见下方项目 01）。",
-    focusLabel:"关注", focus:["Text2SQL","Agent 系统设计","评测 · Evals","SQL · Python"],
+    focusLabel:"关注", focus:["金融 Agent","RAG","评测 · Evals","Agent 系统设计","SQL · Python"],
     sec:[["关于",""],["项目与实习","项目以及实习经历"],["写作","AI 笔记簿"],["经历","简短版本"],["联系",""]],
     writingNote:"共 #N# 篇，正文与标题均为中文。",
     projects:[
-      {name:"金融客服 Agent 实测", year:"2026 · 代表作", desc:"用 30 个真实客服问题，测度小满、抖音金融、支付宝三款线上金融客服能自助闭环多少、会不会出事：自助闭环率分别为 3.3% / 10.0% / 83.3%。从请求流转拆解三种架构（静态 FAQ、规则卡片 + 局部 AI、统一工具层的 Agent），分析各自在稳定可控与覆盖面之间的取舍，以及高危求助识别、大模型利息计算、数据权限扩大等风险点，提出分级熔断、计算走确定性工具、最小权限的改造方案和上线验收指标。", more:"阅读报告 →", link:"reports/fin-cs-agent-eval/"},
-      {name:"AVIA · AI 中台实习", year:"2026 · 4–7 月", desc:"算法产品经理，负责海外投放。把美、德市场 VIP 客服的召回需求拆成触达时段、活跃度下降、流失风险三类标签，写 PRD 并组织业务、算法、数据三方对齐，触达时段标签已交付，覆盖百万级用户记录；首版 VIP 覆盖率仅 63%，查明未覆盖者 88.5% 是一年以上未登录账号，推动重定人群池而不是补数据；高低等级 VIP 平均沉默天数相差约 8.5 倍，改用个人历史基线替代统一阈值。一键创编 Agent 从 Dify 原型起步，定为基于 A2A 的调度 Agent + 业务专家 Agent 架构并迁移到 FastAPI，沉淀 28 个问题 ID 与 17 维素材标签，自动下发停在 Payload 预览阶段。另做过覆盖 9 款产品、40 周数据的回本模型归因，以及 L1 到 L3 的用户行为标签分层。", more:"主页 ↗", link:"https://github.com/Eastr5"},
-      {name:"qwen4max-context-evals", year:"2026 · 模型评测", desc:"上下文是预算，不是容器：模型读得越多、想得越多，会不会“失焦”选错工具？以“从能力清单里选一个工具”为测度，自建 38 题，控制历史长度（最长 90 万 token）、思考开关、冲突公告等四个变量，共 14 组实验、约 3 亿 token。长度不致失焦，90 万 token 内准确率保持在 84%–95%；但历史里一条与工具清单矛盾的 74 token 过时公告，就让准确率从约 90% 跌到 24%–37%，开启思考后再降 10–13 个点。报告通过千问官方评审。", more:"GitHub ↗", link:"https://github.com/Eastr5/qwen4max-context-evals"},
-      {name:"FinRoleRAG", year:"2026 · 金融 RAG", desc:"金融长文档 RAG 实践，聚焦“张冠李戴”：把别家公司或前几天的公告当成目标公告。在 400 份真实 A 股质押、冻结、回购公告（150 题）上，业界常用的混合检索 + 重排基线让目标公告排在首位的比例仅 65.3%，原因是切块后正文丢失公司名与披露日期，且同公司隔日公告措辞几乎一样。入库回填文档元数据后升至 90.7%，再用双通道重排（3 条限定同公司同日期 + 2 条全库补位）达到 99.3%，提示词与 Top-5 预算不变。另发现模型抄写无千分位的大额股数时常漏零。", more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
-      {name:"skill-router-v3", year:"2026 · 进行中", desc:"零安装的 MCP-Skill-Tool 路由器。一个纯 Markdown 的 SKILL.md，让 AI 在自己的技能、MCP 和工具里选路。自建 38 条评测集，Top-1 86.7%，口径与波动都写在 README 里。", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
-      {name:"academic-tikz", year:"2025 · 维护", desc:"把三个互相抢触发的 TikZ 绘图技能合并成一个入口，模板、脚本与 recipes 全部保留，重新设计的是路由。", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
+      {name:"金融客服 Agent 实测", year:"2026.12 · 金融 Agent", lead:"实测度小满、抖音金融、支付宝三款线上客服能否让用户自助解决问题，分析差距成因并提出改造方案。", points:["以**自助闭环率**为核心指标，30 道题覆盖卡片追问、口语直问、长尾与高危场景，标注 90 条样本。","三家闭环率为 **3.3% / 10.0% / 83.3%**，差距来自架构而非话术：FAQ 与规则卡片稳定但接不住复合问题，统一 Agent 覆盖最广，错误集中在生成环节。","改造方案：高危问题先由规则拦截，利息费用一律走计算工具，转人工时带上原话与意图，配套 8 项上线验收指标。"], more:"阅读报告 →", link:"reports/fin-cs-agent-eval/"},
+      {name:"AVIA · AI 中台实习", year:"2026.04–07 · 实习", lead:"算法产品经理，负责海外投放。", points:["VIP 人群标签：把召回需求拆成触达时段、活跃度下降、流失风险三类，写 PRD 并组织业务、算法、数据三方对齐；触达时段标签已交付，覆盖**百万级用户记录**。","用数据定口径：首版覆盖率仅 63%，查明未覆盖者 88.5% 是一年以上未登录账号，推动重定人群池；高低等级 VIP 沉默天数相差**约 8.5 倍**，改用个人历史基线替代统一阈值。","一键创编 Agent：从 Dify 原型起步，定为**基于 A2A 的调度 Agent + 业务专家 Agent** 架构并迁移到 FastAPI，打通到广告创建预览，真实下发尚未上线。","另做过 9 款产品、40 周数据的回本模型归因，以及 L1–L3 用户行为标签分层。"]},
+      {name:"Qwen4-Max 长上下文评测", year:"2026.11 · 模型评测", lead:"上下文是预算，不是容器：模型读得越多、想得越多，会不会“失焦”选错工具？", points:["自建 38 题选工具任务，控制历史长度（最长 90 万 token）、思考开关、冲突公告等 4 个变量，共 14 组实验、约 3 亿 token。","长度不致失焦，90 万 token 内准确率保持在 84%–95%；但一条与工具清单矛盾的 74 token 过时公告，就让准确率从约 90% 跌到 **24%–37%**，开启思考后再降 10–13 个点。","金融 Agent 启示：让当前配置优先于历史记忆，冲突时转人工。报告通过千问官方评审。"], more:"GitHub ↗", link:"https://github.com/Eastr5/qwen4max-context-evals"},
+      {name:"金融知识库问答 FinRoleRAG", year:"2026.10–11 · 金融 RAG", lead:"解决银行与投研查公告时“张冠李戴”的问题：把别家公司或前几天的公告当成目标公告。", points:["在 400 份 A 股质押、冻结、回购公告上实测“混合检索 + 重排”基线，目标公告排首位的比例仅 65.3%，原因是切块后丢失公司名与日期。","入库回填公司名与日期后升至 90.7%，再改用同公司同日期优先的双通道重排，首位命中率达 **99.3%**，提示词与 Top-5 预算不变。","在 1,000 条中英合同库上复验同样有效；另发现模型抄写无千分位的大额股数时常漏零。"], more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
+      {name:"skill-router-v3", year:"2026 · 开源工具", desc:"零安装的 MCP-Skill-Tool 路由器。一个纯 Markdown 的 SKILL.md，让 AI 在自己的技能、MCP 和工具里选路。自建 38 条评测集，Top-1 86.7%，口径与波动都写在 README 里。", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
+      {name:"academic-tikz", year:"2025 · 开源工具", desc:"把三个互相抢触发的 TikZ 绘图技能合并成一个入口，模板、脚本与 recipes 全部保留，重新设计的是路由。", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
     ],
     moreRepos:"更多 GitHub 项目",
     cv:[
@@ -701,6 +723,7 @@ const T = () => I18N[LANG];
 function sechead(no, label){
   return `<div class="sechead"><span>${no}</span><span class="label">${label}</span><span class="line"></span></div>`;
 }
+function bold(x){ return esc(x).replace(/\*\*(.+?)\*\*/g, (m, w) => `<b${w.length <= 14 ? ' class="nw"' : ""}>${w}</b>`); }
 function postTitle(p){ return LANG === "en" ? p.title_en : p.title; }
 function seriesOf(p){ return LANG === "en" ? p.series_en : p.series; }
 
@@ -722,7 +745,11 @@ function renderChrome(){
       renderChrome();
       renderToTop();
       const slug = q.get("post");
-      slug ? renderPost(slug) : renderHome();
+      if(slug){
+        renderPost(slug);
+      } else {
+        renderHome(true);
+      }
       renderFoot();
     });
   });
@@ -734,15 +761,18 @@ function renderFoot(){
     <p class="fm">${esc(t.footName)}</p>`;
 }
 
-function renderHome(){
+function renderHome(instantReveal){
   const t = T();
+  document.title = LANG === "zh" ? "张世昌 · AI 产品经理 | 实习" : "Shawn Zhang · AI Product Manager | Internship";
   const projs = t.projects.map((p,i) => {
     const repo = isRepo(p.link);
     return `
     <article class="entry reveal">
       <div class="head"><span class="no">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.name)}${repo ? `<span class="repo-mark" title="GitHub">${GH_ICON}</span>` : ""}</h3><span class="when">${esc(p.year)}</span></div>
-      <p class="desc">${esc(p.desc)}</p>
-      <div class="more"><a href="${p.link}"${repo ? ' target="_blank" rel="noopener"' : ""}>${repo ? GH_ICON : ""}${esc(p.more)}</a></div>
+      ${p.points
+        ? `${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ""}<ul class="points">${p.points.map(x => `<li>${bold(x)}</li>`).join("")}</ul>`
+        : `<p class="desc">${esc(p.desc)}</p>`}
+      ${p.link ? `<div class="more"><a href="${p.link}"${repo ? ' target="_blank" rel="noopener"' : ""}>${repo ? GH_ICON : ""}${esc(p.more)}</a></div>` : ""}
     </article>`;
   }).join("");
   const repos = `<div class="repos reveal">
@@ -750,8 +780,8 @@ function renderHome(){
       <ul>${REPOS.map(r => `<li><a href="https://github.com/Eastr5/${r.name}" target="_blank" rel="noopener"><span class="n">${esc(r.name)} ↗</span><span class="d">${esc(LANG === "en" ? r.en : r.zh)}</span></a></li>`).join("")}</ul>
     </div>`;
 
-  const posts = POSTS.map((p,i) => {
-    const no = String(POSTS.length - i).padStart(2,"0");
+  const posts = PUB.map((p,i) => {
+    const no = String(PUB.length - i).padStart(2,"0");
     return `<article class="entry reveal">
       <a class="rowlink" href="?post=${p.file}&lang=${LANG}">
         <div class="head"><span class="no">${no}</span><h3>${esc(postTitle(p))}</h3><span class="when">${fmtDate(p.date)}</span></div>
@@ -787,7 +817,7 @@ function renderHome(){
 
   <section id="writing" class="reveal">
     ${sechead("03", t.sec[2][0])}<h2 class="sec">${esc(t.sec[2][1])}</h2>
-    <p class="section-note">${esc(t.writingNote.replace("#N#", POSTS.length))}</p>${posts}
+    <p class="section-note">${esc(t.writingNote.replace("#N#", PUB.length))}</p>${posts}
   </section>
 
   <section id="experience" class="reveal">
@@ -820,15 +850,17 @@ function renderHome(){
     return {el: document.getElementById(id), level: 2,
             label: LANG === "en" ? lab.charAt(0) + lab.slice(1).toLowerCase() : lab};
   }));
-  scheduleMotion();
+  scheduleMotion(instantReveal);
 }
 
 async function renderPost(slug){
   const t = T();
   const idx = POSTS.findIndex(x => x.file === slug);
   const p = POSTS[idx];
-  if(!p){ buildToc([]); app.innerHTML = `${sechead("00", t.sec[2][0])}<h2 class="sec">${esc(t.notFound)}</h2><a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`; return; }
-  const no = String(POSTS.length - idx).padStart(2,"0");
+  if(!p){ document.title = LANG === "zh" ? "未找到 · 张世昌" : "Not Found · Shawn Zhang"; buildToc([]); app.innerHTML = `${sechead("00", t.sec[2][0])}<h2 class="sec">${esc(t.notFound)}</h2><a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`; return; }
+  document.title = `${postTitle(p)} · ${LANG === "zh" ? "张世昌" : "Shawn Zhang"}`;
+  const pidx = PUB.indexOf(p);
+  const no = pidx >= 0 ? String(PUB.length - pidx).padStart(2,"0") : "··";
   buildToc([]);
   app.innerHTML = `<p class="loading">${esc(LANG === "en" ? "Loading" : "加载中")}</p>`;
   let meta = {};
@@ -847,7 +879,7 @@ async function renderPost(slug){
   md = md.replace(/<picture>[\s\S]*?<\/picture>\s*/,"");
   const body = marked.parse(md);
   const mins = Math.max(1, Math.round(md.replace(/<[^>]+>/g,"").length/500));
-  const older = POSTS[idx+1], newer = POSTS[idx-1];
+  const older = pidx >= 0 ? PUB[pidx+1] : null, newer = pidx >= 0 ? PUB[pidx-1] : null;
   const plinks = [];
   if(older) plinks.push(`<a href="?post=${older.file}&lang=${LANG}"><span class="lab">${esc(t.older)}</span><b>${esc(postTitle(older))}</b></a>`);
   if(newer) plinks.push(`<a href="?post=${newer.file}&lang=${LANG}"><span class="lab">${esc(t.newer)}</span><b>${esc(postTitle(newer))}</b></a>`);
@@ -981,7 +1013,8 @@ function bindRadar(t){
     fig.querySelectorAll("[data-i]").forEach(el => el.classList.toggle("act", +el.dataset.i === i));
     if(i < 0){ bub.classList.remove("show"); return; }
     const ax = t.radarAxes[i];
-    bub.innerHTML = `<b>${esc(ax.k)}</b><p>${esc(ax.d)}</p>` + (ax.links ? `<div class="lk">${ax.links.map(l =>
+    const lks = (ax.links || []).filter(l => PUB.some(p => p.file === l.post));
+    bub.innerHTML = `<b>${esc(ax.k)}</b><p>${esc(ax.d)}</p>` + (lks.length ? `<div class="lk">${lks.map(l =>
       `<a href="?post=${l.post}&lang=${LANG}">${esc(l.title)} →</a>`).join("")}</div>` : "");
     const sr = svg.getBoundingClientRect(), ar = about.getBoundingClientRect();
     const sc = sr.width / RV.w, vy = rpt(i, 1)[1];
@@ -1199,10 +1232,14 @@ function bindGlobalMotion(){
     mast.addEventListener("pointerleave", () => { mark.style.transform=""; });
   }
 }
-function scheduleMotion(){ requestAnimationFrame(() => {
+function scheduleMotion(instant){ requestAnimationFrame(() => {
   bindGlobalMotion();
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if(motionObserver) motionObserver.disconnect();
+  if(instant){
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+    return;
+  }
   motionObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if(e.isIntersecting){
@@ -1211,7 +1248,14 @@ function scheduleMotion(){ requestAnimationFrame(() => {
       }
     });
   },{rootMargin:"0px 0px 240px 0px", threshold:.01});
-  document.querySelectorAll(".reveal:not(.in)").forEach(el => motionObserver.observe(el));
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if(r.top < innerHeight + 180){
+      el.classList.add("in");
+    } else {
+      motionObserver.observe(el);
+    }
+  });
   clearTimeout(window.__revealFallback);
   window.__revealFallback = setTimeout(() => {
     document.querySelectorAll(".reveal").forEach(el => {
