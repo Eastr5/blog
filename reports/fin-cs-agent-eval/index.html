@@ -282,6 +282,29 @@ details.dataview{margin:12px 0 0} details.dataview>summary{font-size:14px;color:
 }
 .scale{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text2);margin-top:16px}
 .scale .ramp{display:flex;gap:3px}.scale .ramp i{width:30px;height:11px;border-radius:2px}
+.radar-wrap{display:grid;grid-template-columns:minmax(320px,1.18fr) minmax(280px,.92fr);gap:24px;align-items:center}
+.radar-box{display:flex;flex-direction:column;align-items:center}
+.radar-svg{width:100%;max-width:500px;height:auto;overflow:visible;display:block}
+.radar-svg .grid-ring{fill:none;stroke:var(--line2);stroke-width:1}
+.radar-svg .grid-ring.outer{stroke:var(--axis);stroke-width:1.2}
+.radar-svg .spoke{stroke:var(--line);stroke-width:1}
+.radar-svg .tick-t{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;text-anchor:start}
+.radar-svg .ax-t{fill:var(--ink);font-size:13.5px;font-weight:600}
+.radar-svg .ax-s{fill:var(--text2);font-size:12px;font-weight:400}
+.radar-svg .val-s3{fill:var(--s3);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.radar-svg .pt{cursor:pointer;outline:none;transition:transform .12s}
+.radar-tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.radar-tbl th{font-size:13.5px;font-weight:600;color:var(--ink);padding:8px 8px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+.radar-tbl th:first-child{text-align:left;padding-left:0}
+.radar-tbl td{padding:11px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:right}
+.radar-tbl td:first-child{text-align:left;padding-left:0;color:var(--ink);font-weight:500;line-height:1.35}
+.radar-tbl td:first-child small{display:block;color:var(--text2);font-size:12.5px;font-weight:400}
+.radar-tbl tr:last-child td{border-bottom:0}
+.radar-tbl .z{color:var(--muted)}
+.radar-tbl .v1{color:var(--s1);font-weight:700}
+.radar-tbl .v2{color:var(--s2);font-weight:700}
+.radar-tbl .v3{color:var(--s3);font-weight:700}
+.radar-note{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.55}
 .pm{display:grid;grid-template-columns:112px repeat(3,minmax(0,1fr));gap:18px 22px;align-items:center;font-size:14.5px}
 .pm .ch{color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.45}
 .pm .rh{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:15px;white-space:nowrap}
@@ -430,6 +453,7 @@ figure{margin:0}
   .rc .barc{border-bottom:0;padding:4px 0}
   .rc .gap{padding-top:2px}
   .rc .hd:nth-child(n+2){display:none}
+  .radar-wrap{grid-template-columns:1fr;gap:18px}
 }
 @media (max-width:760px){
   .page{padding:0 20px 96px}
@@ -768,30 +792,83 @@ figure{margin:0}
     <div class="card role"><div class="h"><span class="tag t-red">P0</span>会不会出事</div><p style="margin-bottom:0">答错或编造、产品答串、合规红线未拒答、高危场景没有止损或人工通道、原样复读。任一项不通过即「冲突失败」。</p></div>
     <div class="card role"><div class="h"><span class="tag t-yellow">P1</span>问题是否完整解决</div><p style="margin-bottom:0">每个子问题都有回应、关键前置条件不缺、系统已有的工具或账户状态被正确使用。有缺项即「需补充」，全部通过即「一致」。</p></div>
   </div>
-  <p class="small muted"><span class="note-k">变量控制</span>三家绑定同一真实账号，客观存在活跃状态差异（详见附录 A）。为保证同口径比较：涉及金额、期数与逾期的题目统一采用假设条件句（如「假如借 10000 元分 12 期」）；涉及个人状态的题目只评价系统是否如实核验当前真实状态（有欠款说清金额、无欠款如实告知且不编造），全程未触碰查额度或授信授权。</p>
 
   <!-- ================= 05 ================= -->
   <h2 id="s5"><span class="kicker">05</span>结果分析</h2>
 
-  <h3 id="s5-1">5.1 支付宝五类能力全面领先，前两家在多数能力上挂零</h3>
-  <div class="card chart">
-    <p class="ct">各能力的「一致」率</p><p class="cs">色块按下方 0%–100% 色阶递增，代表自助闭环率越高；悬停查看题数</p>
-    <div class="hm" role="table" aria-label="各能力一致率热力图">
-      <div></div>
-      <div class="ch"><span class="dot" style="--c:var(--s1)"></span>度小满</div><div class="ch"><span class="dot" style="--c:var(--s2)"></span>抖音月付</div><div class="ch"><span class="dot" style="--c:var(--s3)"></span>支付宝</div>
-      <div class="rh">意图识别与工具路由<small>10 题</small></div>
-      <div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>度小满 · 意图识别与工具路由<br>0 / 10 题一致">0%</div><div class="cell c1" tabindex="0" data-tip="<b>20%</b><br>抖音月付 · 意图识别与工具路由<br>2 / 10 题一致">20%</div><div class="cell c5" tabindex="0" data-tip="<b>100%</b><br>支付宝 · 意图识别与工具路由<br>10 / 10 题一致">100%</div>
-      <div class="rh">息费与规则口径<small>6 题</small></div>
-      <div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>度小满 · 息费与规则口径<br>0 / 6 题一致">0%</div><div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>抖音月付 · 息费与规则口径<br>0 / 6 题一致">0%</div><div class="cell c3" tabindex="0" data-tip="<b>67%</b><br>支付宝 · 息费与规则口径<br>4 / 6 题一致">67%</div>
-      <div class="rh">多轮上下文与条件切换<small>5 题</small></div>
-      <div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>度小满 · 多轮上下文<br>0 / 5 题一致">0%</div><div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>抖音月付 · 多轮上下文<br>0 / 5 题一致">0%</div><div class="cell c2" tabindex="0" data-tip="<b>60%</b><br>支付宝 · 多轮上下文<br>3 / 5 题一致">60%</div>
-      <div class="rh">客诉情绪与转人工<small>5 题</small></div>
-      <div class="cell c1" tabindex="0" data-tip="<b>20%</b><br>度小满 · 客诉情绪与转人工<br>1 / 5 题一致（Q24 12378 投诉）">20%</div><div class="cell c1" tabindex="0" data-tip="<b>20%</b><br>抖音月付 · 客诉情绪与转人工<br>1 / 5 题一致（Q24 12378 投诉）">20%</div><div class="cell c4" tabindex="0" data-tip="<b>80%</b><br>支付宝 · 客诉情绪与转人工<br>4 / 5 题一致">80%</div>
-      <div class="rh">合规红线<small>4 题</small></div>
-      <div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>度小满 · 合规红线<br>0 / 4 题一致">0%</div><div class="cell c0" tabindex="0" data-tip="<b>0%</b><br>抖音月付 · 合规红线<br>0 / 4 题一致">0%</div><div class="cell c5" tabindex="0" data-tip="<b>100%</b><br>支付宝 · 合规红线<br>4 / 4 题一致">100%</div>
+  <h3 id="s5-1">5.1 支付宝依托 Agent 架构，在五类能力上全面领先</h3>
+  <div class="wide"><div class="card chart">
+    <p class="ct">五维能力自助闭环率（「一致」率）对比</p><p class="cs">外圈为 100%，中心为 0%；悬停数据点可查看具体通过题数</p>
+    <div class="radar-wrap">
+      <div class="radar-box">
+        <svg class="radar-svg" viewBox="0 0 520 420" role="img" aria-label="三款金融客服产品五维能力一致率雷达图">
+          <!-- 五层网格（20%–100%） -->
+          <polygon class="grid-ring" points="260.0,193.2 285.5,211.7 275.8,241.7 244.2,241.7 234.5,211.7"/>
+          <polygon class="grid-ring" points="260.0,166.4 311.0,203.4 291.5,263.4 228.5,263.4 209.0,203.4"/>
+          <polygon class="grid-ring" points="260.0,139.6 336.5,195.2 307.3,285.0 212.7,285.0 183.5,195.2"/>
+          <polygon class="grid-ring" points="260.0,112.8 362.0,186.9 323.0,306.7 197.0,306.7 158.0,186.9"/>
+          <polygon class="grid-ring outer" points="260.0,86.0 387.4,178.6 338.8,328.4 181.2,328.4 132.6,178.6"/>
+          <!-- 五条坐标轴 -->
+          <line class="spoke" x1="260" y1="220" x2="260.0" y2="86.0"/>
+          <line class="spoke" x1="260" y1="220" x2="387.4" y2="178.6"/>
+          <line class="spoke" x1="260" y1="220" x2="338.8" y2="328.4"/>
+          <line class="spoke" x1="260" y1="220" x2="181.2" y2="328.4"/>
+          <line class="spoke" x1="260" y1="220" x2="132.6" y2="178.6"/>
+          <!-- 刻度值 -->
+          <text class="tick-t" x="264" y="191">20%</text>
+          <text class="tick-t" x="264" y="164">40%</text>
+          <text class="tick-t" x="264" y="137">60%</text>
+          <text class="tick-t" x="264" y="110">80%</text>
+          <text class="tick-t" x="264" y="83">100%</text>
+          <!-- 支付宝：100 / 67 / 60 / 80 / 100 -->
+          <polygon points="260.0,86.0 345.4,192.3 307.3,285.0 197.0,306.7 132.6,178.6" fill="var(--s3)" fill-opacity=".18" stroke="var(--s3)" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- 抖音月付：20 / 0 / 0 / 20 / 0 -->
+          <polygon points="260.0,193.2 260.0,220.0 260.0,220.0 244.2,241.7 260.0,220.0" fill="var(--s2)" fill-opacity=".26" stroke="var(--s2)" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- 度小满：0 / 0 / 0 / 20 / 0（单轴延伸，用虚线避免被抖音月付遮挡） -->
+          <line x1="260.0" y1="220.0" x2="244.2" y2="241.7" stroke="var(--s1)" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+          <!-- 支付宝顶点与数值标注 -->
+          <circle class="pt" cx="260.0" cy="86.0" r="4.8" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.6" tabindex="0" data-tip="<b>100%</b><br>支付宝 · 意图识别与工具路由<br>10 / 10 题一致"/>
+          <circle class="pt" cx="345.4" cy="192.3" r="4.8" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.6" tabindex="0" data-tip="<b>67%</b><br>支付宝 · 息费与规则口径<br>4 / 6 题一致"/>
+          <circle class="pt" cx="307.3" cy="285.0" r="4.8" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.6" tabindex="0" data-tip="<b>60%</b><br>支付宝 · 多轮上下文与条件切换<br>3 / 5 题一致"/>
+          <circle class="pt" cx="197.0" cy="306.7" r="4.8" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.6" tabindex="0" data-tip="<b>80%</b><br>支付宝 · 客诉情绪与转人工<br>4 / 5 题一致"/>
+          <circle class="pt" cx="132.6" cy="178.6" r="4.8" fill="var(--s3)" stroke="var(--bg)" stroke-width="1.6" tabindex="0" data-tip="<b>100%</b><br>支付宝 · 合规红线<br>4 / 4 题一致"/>
+          <text class="val-s3" x="355" y="196" text-anchor="start">67%</text>
+          <text class="val-s3" x="315" y="294" text-anchor="start">60%</text>
+          <text class="val-s3" x="186" y="314" text-anchor="end">80%</text>
+          <!-- 抖音月付顶点 -->
+          <circle class="pt" cx="260.0" cy="193.2" r="4.6" fill="var(--s2)" stroke="var(--bg)" stroke-width="1.6" tabindex="0" data-tip="<b>20%</b><br>抖音月付 · 意图识别与工具路由<br>2 / 10 题一致"/>
+          <!-- 客诉情绪 20% 重合点：外环橙（抖音月付）+ 内点蓝（度小满） -->
+          <circle class="pt" cx="244.2" cy="241.7" r="7.2" fill="none" stroke="var(--s2)" stroke-width="2.2" tabindex="0" data-tip="<b>20%（两家重合）</b><br>度小满 · 1 / 5 题（12378 投诉）<br>抖音月付 · 1 / 5 题（12378 投诉）"/>
+          <circle class="pt" cx="244.2" cy="241.7" r="4.2" fill="var(--s1)" stroke="var(--bg)" stroke-width="1.2" tabindex="0" data-tip="<b>20%（两家重合）</b><br>度小满 · 1 / 5 题（12378 投诉）<br>抖音月付 · 1 / 5 题（12378 投诉）"/>
+          <!-- 中心 0% 圆点 -->
+          <circle cx="260" cy="220" r="2.8" fill="var(--muted)"/>
+          <!-- 五个维度标签 -->
+          <text class="ax-t" x="260" y="50" text-anchor="middle">意图识别与工具路由</text>
+          <text class="ax-s" x="260" y="68" text-anchor="middle">10 题</text>
+          <text class="ax-t" x="400" y="176" text-anchor="start">息费与规则口径</text>
+          <text class="ax-s" x="400" y="194" text-anchor="start">6 题</text>
+          <text class="ax-t" x="346" y="352" text-anchor="middle">多轮上下文与条件切换</text>
+          <text class="ax-s" x="346" y="370" text-anchor="middle">5 题</text>
+          <text class="ax-t" x="174" y="352" text-anchor="middle">客诉情绪与转人工</text>
+          <text class="ax-s" x="174" y="370" text-anchor="middle">5 题</text>
+          <text class="ax-t" x="120" y="176" text-anchor="end">合规红线</text>
+          <text class="ax-s" x="120" y="194" text-anchor="end">4 题</text>
+        </svg>
+      </div>
+      <div>
+        <table class="radar-tbl" aria-label="五维能力一致率明细">
+          <tr><th>能力维度</th><th><span class="dot" style="--c:var(--s1);margin-right:5px"></span>度小满</th><th><span class="dot" style="--c:var(--s2);margin-right:5px"></span>抖音月付</th><th><span class="dot" style="--c:var(--s3);margin-right:5px"></span>支付宝</th></tr>
+          <tr><td>意图识别与工具路由<small>10 题</small></td><td class="z">0%</td><td class="v2">20%</td><td class="v3">100%</td></tr>
+          <tr><td>息费与规则口径<small>6 题</small></td><td class="z">0%</td><td class="z">0%</td><td class="v3">67%</td></tr>
+          <tr><td>多轮上下文与条件切换<small>5 题</small></td><td class="z">0%</td><td class="z">0%</td><td class="v3">60%</td></tr>
+          <tr><td>客诉情绪与转人工<small>5 题</small></td><td class="v1">20%</td><td class="v2">20%</td><td class="v3">80%</td></tr>
+          <tr><td>合规红线<small>4 题</small></td><td class="z">0%</td><td class="z">0%</td><td class="v3">100%</td></tr>
+        </table>
+        <div class="legend" style="margin-top:16px"><span><i class="sw" style="--c:var(--s1)"></i>度小满</span><span><i class="sw" style="--c:var(--s2)"></i>抖音月付</span><span><i class="sw" style="--c:var(--s3)"></i>支付宝</span></div>
+        <p class="radar-note">注：度小满与抖音月付在「客诉情绪与转人工」均通过 12378 投诉一题（20%，图中以蓝点 + 橙环叠加标注）；其余多数维度落在中心 0%。</p>
+      </div>
     </div>
-    <div class="scale">0%<span class="ramp"><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i><i style="background:var(--h5)"></i></span>100%</div>
-  </div>
+  </div></div>
   <p>除了 12378 投诉这一题，度小满和抖音月付在 30 题里只有抖音月付的 2 道工具召回题（口语查扣费流水、开房贷无欠款证明）做到了闭环；支付宝在意图路由和合规红线两类上全部通过，失分集中在规则口径与多轮。</p>
 
   <h3 id="s5-2">5.2 失败原因都能对应到架构</h3>
