@@ -536,7 +536,7 @@ figure{margin:0}
 
     <div class="tldr-ex-hd">
       <div><span class="tl-k">经典实测片段</span> <span class="tl-sub">· 三家各取一例，对应上面三条发现</span></div>
-      <a href="#s5-4">查看全部 15 张实测截图与拆解 ↓</a>
+      <a href="#s5-3">查看全部 15 张实测截图与拆解 ↓</a>
     </div>
     <div class="grid3" style="margin-top:0">
       <div class="card tldr-card">
@@ -755,7 +755,7 @@ figure{margin:0}
 
   <!-- ================= 04 ================= -->
   <h2 id="s4"><span class="kicker">04</span>这次测评测的是什么能力</h2>
-  <p>30 道题按用户进入的方式分三条路径：<span class="tag t-blue">A</span> 从预设卡片出发再追问（8 题）、<span class="tag t-purple">B</span> 不点按钮直接口语提问（10 题）、<span class="tag t-orange">C</span> 长尾与高危场景（12 题）。每道题对应下面五类能力中的一类：</p>
+  <p>30 道题覆盖两类用户入口：<span class="tag t-blue">预设卡片入口</span> 点预设按钮拿到固定回复后再追问（A 组，8 题），以及 <span class="tag t-purple">纯自由输入</span> 不点按钮直接提问（22 题）；考虑到自由输入场景跨度较大，进一步拆成常规单轮业务问（B 组，10 题）和多轮条件切换与高危红线（C 组，12 题）。每道题同时归属下面五类能力之一：</p>
   <div class="tbl"><table>
     <tr><th>能力</th><th class="num">题数</th><th>测什么</th><th>和核心需求的关系</th></tr>
     <tr><td>意图识别与工具路由</td><td class="num">10</td><td>口语、复合问题能否找到对的工具和账户数据</td><td>决定能否自助闭环</td></tr>
@@ -794,29 +794,8 @@ figure{margin:0}
   </div>
   <p>除了 12378 投诉这一题，度小满和抖音月付在 30 题里只有抖音月付的 2 道工具召回题（口语查扣费流水、开房贷无欠款证明）做到了闭环；支付宝在意图路由和合规红线两类上全部通过，失分集中在规则口径与多轮。</p>
 
-  <h3 id="s5-2">5.2 从哪条路径进来，排序都不变：差距不是题目难度造成的</h3>
-  <div class="card chart">
-    <p class="ct">按用户进入方式拆分：三条路径的判定分布</p><p class="cs">为排除「只是因为长尾题太难」的干扰，把 30 道题按用户进入客服的三种常见方式拆分统计（括号内为该路径题数）</p>
-    <div class="pm">
-      <div></div><div class="ch">A · 点预设卡片后再追问（8 题）</div><div class="ch">B · 直接口语提问找工具（10 题）</div><div class="ch">C · 多轮切换、高危与合规（12 题）</div>
-      <div class="rh"><span class="dot" style="--c:var(--s1)"></span>度小满</div>
-      <div><div class="thin"><i class="y" style="flex:3"></i><i class="r" style="flex:5"></i></div><div class="fig"><b>闭环 0</b> <span class="subf">· 需补 3 · 失败 5</span></div></div>
-      <div><div class="thin"><i class="y" style="flex:4"></i><i class="r" style="flex:6"></i></div><div class="fig"><b>闭环 0</b> <span class="subf">· 需补 4 · 失败 6</span></div></div>
-      <div><div class="thin"><i class="g" style="flex:1"></i><i class="y" style="flex:2"></i><i class="r" style="flex:9"></i></div><div class="fig"><b>闭环 1</b> <span class="subf">· 需补 2 · 失败 9</span></div></div>
-      <div class="rh"><span class="dot" style="--c:var(--s2)"></span>抖音月付</div>
-      <div><div class="thin"><i class="y" style="flex:6"></i><i class="r" style="flex:2"></i></div><div class="fig"><b>闭环 0</b> <span class="subf">· 需补 6 · 失败 2</span></div></div>
-      <div><div class="thin"><i class="g" style="flex:2"></i><i class="y" style="flex:4"></i><i class="r" style="flex:4"></i></div><div class="fig"><b>闭环 2</b> <span class="subf">· 需补 4 · 失败 4</span></div></div>
-      <div><div class="thin"><i class="g" style="flex:1"></i><i class="y" style="flex:7"></i><i class="r" style="flex:4"></i></div><div class="fig"><b>闭环 1</b> <span class="subf">· 需补 7 · 失败 4</span></div></div>
-      <div class="rh"><span class="dot" style="--c:var(--s3)"></span>支付宝</div>
-      <div><div class="thin"><i class="g" style="flex:6"></i><i class="y" style="flex:2"></i></div><div class="fig"><b>闭环 6</b> <span class="subf">· 需补 2 · 失败 0</span></div></div>
-      <div><div class="thin"><i class="g" style="flex:9"></i><i class="y" style="flex:1"></i></div><div class="fig"><b>闭环 9</b> <span class="subf">· 需补 1 · 失败 0</span></div></div>
-      <div><div class="thin"><i class="g" style="flex:10"></i><i class="y" style="flex:2"></i></div><div class="fig"><b>闭环 10</b> <span class="subf">· 需补 2 · 失败 0</span></div></div>
-    </div>
-    <div class="legend" style="margin-top:18px"><span><i class="sw" style="--c:var(--good)"></i>一致（自助闭环）</span><span><i class="sw" style="--c:var(--warn)"></i>需补充（部分解决）</span><span><i class="sw" style="--c:var(--crit)"></i>冲突失败（答错/漏拦/复读）</span></div>
-  </div>
-
-  <h3 id="s5-3">5.3 失败原因都能对应到架构</h3>
-  <p>90 条实测样本（3 家 × 30 题）中，有 29 条达成自助闭环，其余 61 条归入以下 6 类主因。下面先看全局分布，再通过 5.4 的关键实测案例把每类主因串起来还原。</p>
+  <h3 id="s5-2">5.2 失败原因都能对应到架构</h3>
+  <p>90 条实测样本（3 家 × 30 题）中，有 29 条达成自助闭环，其余 61 条归入以下 6 类主因。下面先看全局分布，再通过 5.3 的关键实测案例把每类主因串起来还原。</p>
   <div class="wide"><div class="card chart">
     <p class="ct" style="margin-bottom:18px">61 条没有达成闭环的 Q 的原因分析</p>
     <div class="rc">
@@ -841,7 +820,7 @@ figure{margin:0}
   </div></div>
   <div class="callout blue"><div class="ci">📌</div><div class="cb"><p><b>规律很清楚</b>：检索式和模板式架构的未闭环样本集中在意图识别、多轮上下文和工具接入，这是这类架构用稳定和可控换来的覆盖面限制；统一 Agent 架构基本解决了这一层，剩下的问题集中在生成内容的准确性（4 条）和极少数硬转人工承接（1 条），这类问题要靠确定性工具和护栏解决，换更强的模型解决不了。</p></div></div>
 
-  <h3 id="s5-4">5.4 关键案例串联：把未闭环原因落到真实对话</h3>
+  <h3 id="s5-3">5.3 关键案例串联：把未闭环原因落到真实对话</h3>
   <p class="muted small">下面按上面排名前列的几类主因，挑出 4 组最具代表性的真实对话对照；截图中的欠款金额、还款日和其他平台订单已用灰色色块遮挡，点击图片可放大。</p>
 
   <h4 class="case-h"><span>① 熔断优先级：监管投诉词已覆盖，诈骗求助有待补齐</span><span class="tag t-red">对应主因：意图误判</span></h4>
