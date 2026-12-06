@@ -175,8 +175,19 @@ details.dataview{margin:12px 0 0} details.dataview>summary{font-size:14px;color:
 .find .n{font-family:var(--num),ui-sans-serif,sans-serif;font-size:17px;font-weight:700;color:var(--warm);letter-spacing:.06em;display:inline-flex;align-items:baseline;gap:6px}
 .find h5{font-size:17.5px;line-height:1.5;margin:10px 0 10px;color:var(--ink);font-weight:600}
 .find p{font-size:15px;line-height:1.78;color:var(--text);margin:0}
-.verdict{margin:20px 0 0;padding:22px 26px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:16.5px;line-height:1.85}
-.verdict b{color:inherit;margin-right:12px;opacity:.78;font-size:14px;letter-spacing:.08em}
+.verdict{
+  margin:22px 0 0;padding:22px 26px 22px 24px;border-radius:12px;
+  border:1px solid color-mix(in srgb, var(--warm) 36%, var(--line2));
+  border-left:4px solid var(--warm);
+  background:color-mix(in srgb, var(--warm) 8%, var(--bg));
+  color:var(--ink);font-size:17px;font-weight:500;line-height:1.85;
+}
+.verdict b{
+  display:inline-flex;align-items:center;padding:3px 11px;border-radius:6px;
+  background:var(--warm);color:#ffffff;
+  font-size:14.5px;font-weight:700;letter-spacing:.12em;line-height:1.4;
+  margin-right:12px;vertical-align:1px;opacity:1;
+}
 
 /* cards */
 .role{padding:22px}
@@ -262,7 +273,10 @@ details.dataview{margin:12px 0 0} details.dataview>summary{font-size:14px;color:
 .hm .cell:hover,.hm .cell:focus{box-shadow:0 0 0 2px var(--ink) inset}
 .c0{background:var(--h0);color:var(--text2);font-weight:500!important} .c1{background:var(--h1);color:#0b0b0b} .c2{background:var(--h2);color:#0b0b0b} .c3{background:var(--h3);color:#fff} .c4{background:var(--h4);color:#fff} .c5{background:var(--h5);color:#fff}
 @media (prefers-color-scheme: dark){.c1,.c2,.c3,.c4{color:#fff}.c5{color:#0b0b0b}}
-@media (prefers-color-scheme: dark){.verdict{background:#262626;color:var(--ink);border:1px solid var(--line2)}}
+@media (prefers-color-scheme: dark){
+  .verdict{background:color-mix(in srgb, var(--warm) 11%, var(--plane));border-color:color-mix(in srgb, var(--warm) 38%, var(--line2));border-left-color:var(--warm);color:var(--ink)}
+  .verdict b{color:#191917}
+}
 .scale{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text2);margin-top:16px}
 .scale .ramp{display:flex;gap:3px}.scale .ramp i{width:30px;height:11px;border-radius:2px}
 .pm{display:grid;grid-template-columns:116px repeat(3,minmax(0,1fr));gap:18px 26px;align-items:center;font-size:14.5px}
@@ -307,7 +321,8 @@ figure{margin:0}
 .trade p{font-size:15.5px;margin:.5em 0 .6em;line-height:1.8}
 .trade .ev{margin:14px 0 8px;padding:15px 18px;border-radius:9px;background:var(--plane);font-size:15px;line-height:1.78}
 .trade .ev .h{font-weight:600;color:var(--ink);display:block;margin-bottom:5px}
-.trade .so{font-size:15.5px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.trade .so{font-size:16px;font-weight:500;color:var(--ink);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.trade .so b{display:inline-flex;align-items:center;padding:2px 9px;border-radius:5px;background:color-mix(in srgb, var(--c) 18%, transparent);color:var(--c);font-size:14px;font-weight:700;letter-spacing:.06em;margin-right:8px}
 
 .met{padding:20px 20px 18px}
 .met .v{font-size:32px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:12px}
