@@ -772,7 +772,7 @@ document.addEventListener("click", async e => {
 });
 
 /* 评论：先审后显。COMMENT_API 留空时，按钮退回“复制到微信 / 发邮件” */
-const COMMENT_API = location.hostname === "127.0.0.1" ? "http://127.0.0.1:8766/comments" : "";
+const COMMENT_API = location.hostname === "127.0.0.1" ? "http://127.0.0.1:8766/comments" : "https://blog-comments-d2gxtzrym0ec7d937-1418900079.ap-shanghai.app.tcloudbase.com/comments";
 let CM = {};
 const MINE = "site-comments-pending";
 const mine = () => { try{ return JSON.parse(localStorage.getItem(MINE)) || []; }catch(e){ return []; } };
