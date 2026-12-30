@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一笔算力贷款，靠什么还 · 算力冷热不均 · 张世昌</title>
+<meta name="description" content="用一张机制图讲清算力贷款的还款来源：谁在付钱、合同能付多久、担保和设备能不能接住。附研究报告全文。">
+<meta name="theme-color" content="#0d2138">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一笔算力贷款，靠什么还">
+<meta property="og:description" content="一张机制图：谁在付钱、合同能付多久、担保和设备能不能接住。研究报告《算力冷热不均》，张世昌，2026 年 12 月。">
+<meta property="og:image" content="https://eastr5.github.io/blog/reports/compute-credit/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"CC Serif";src:url("assets/serif.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#fbfaf7; --ink:#1c1f24; --text:#33373d; --muted:#666a70; --line:#dcd9d1; --rule:#8b8f95;
+  --navy:#1e538d; --red:#b02a30; --grid:#e8e5de; --wash:#f2efe8; --hatch:#c9d3de; --on:#fff;
+  --serif:"CC Serif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#14181d; --ink:#eceae4; --text:#cfcdc7; --muted:#9a9c9f; --line:#2f353c; --rule:#737981;
+  --navy:#4f8fd0; --red:#e0676b; --grid:#262c33; --wash:#1b2026; --hatch:#33485e; --on:#0d1217;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{color:var(--navy);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.in{max-width:1216px;margin:0 auto;padding:0 28px}
+
+.top{background:#0d2138 url("assets/cover.jpg") right 42%/auto 330% no-repeat;color:#e3e9ef}
+.top .in{padding-top:16px;padding-bottom:24px}
+.crumb{font-size:14px;color:#c3cedb;margin-bottom:16px}
+.crumb a{text-decoration:none}.crumb a:hover{color:#fff;text-decoration:underline}
+h1{font:700 clamp(28px,4vw,40px)/1.3 var(--serif);color:#fff;margin:0}
+.top p{margin:8px 0 0;font-size:16px;max-width:640px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
+.cb,.cr{font-weight:600}.cb{color:#8fc0f0}.cr{color:#f2938f}
+.pdf{flex:none;display:inline-block;background:#b02a30;color:#fff;text-decoration:none;font-size:17px;font-weight:600;line-height:1.4;padding:13px 26px}
+.pdf small{display:inline-block;font-size:13px;font-weight:400;margin-left:10px;opacity:.9}
+.pdf:hover{background:#8f1f25;color:#fff}
+
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:20px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--rule);flex:none}
+.seg button{font:inherit;font-size:15px;background:none;border:0;color:var(--text);padding:5px 20px;cursor:pointer}
+.seg button + button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--on)}
+.seg button[data-s=turn][aria-pressed=true]{background:var(--red)}
+.ctrl p{margin:0;flex:1;min-width:260px}
+#say{font:700 clamp(20px,2.4vw,26px)/1.45 var(--serif);color:var(--ink)}
+#say small{display:block;font:400 14px/1.7 var(--sans);color:var(--muted)}
+.hint{font-size:14px;color:var(--muted)}
+.three{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;border-top:1.5px solid var(--navy)}
+.three li{padding:16px 0 8px;font-size:15.5px;line-height:1.8}
+.three b{display:block;font:700 18.5px/1.5 var(--serif);color:var(--ink);margin-bottom:4px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:26px 0 38px;font-size:15px;color:var(--muted)}
+.more{border-top:1px solid var(--line);padding:14px 0}
+.more[open]{padding-bottom:26px}
+.more summary{cursor:pointer;font:700 17px/1.6 var(--serif);color:var(--ink)}
+.more summary small{font:400 14px var(--sans);color:var(--muted);margin-left:12px}
+.more summary:hover{color:var(--navy)}
+
+#core svg,#map svg{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible}
+svg text{fill:var(--text);font-size:13px}
+svg .mu{fill:var(--muted);font-size:12.5px}
+svg .st{fill:var(--ink);font-weight:600;font-size:13.5px}
+svg .hd{fill:var(--ink);font:700 16px var(--serif)}
+svg .big{fill:var(--ink);font:700 19px var(--serif)}
+svg .on{fill:var(--on);font-weight:600;font-size:12.5px}
+svg .rd{fill:var(--red);font-weight:600;font-size:13.5px}
+svg .in{font-size:12px}
+svg .nm{fill:var(--ink);font:700 20px var(--serif)}
+svg .vd{font:700 23px var(--serif);fill:var(--ink)}
+svg .vb{fill:var(--navy)}svg .vr{fill:var(--red)}
+svg .bar{font-size:13.5px;font-weight:600;fill:var(--on)}
+svg .cp{font-size:15px;font-weight:600;fill:var(--ink)}
+svg .sm{font-size:13.5px;fill:var(--muted)}
+svg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+svg .haloW{paint-order:stroke;stroke:var(--wash);stroke-width:6px;stroke-linejoin:round}
+svg g,svg path,svg rect,svg text{transition:opacity .45s}
+.flow{fill:none;stroke:var(--navy);stroke-width:2.2}
+.coin{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-dasharray:3 13;animation:run 1.1s linear infinite}
+.slip{fill:none;stroke:var(--red);stroke-width:2.6}
+.loop{fill:none;stroke:var(--red);stroke-width:1.8}
+.thin{fill:none;stroke:var(--rule);stroke-width:1.2}
+.dash{stroke-dasharray:5 5}
+@keyframes run{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.coin{animation:none}svg g,svg path,svg rect,svg text{transition:none}}
+/* 两个状态：calm 平稳，turn 转向 */
+[data-state=calm] .t-only,[data-state=turn] .c-only{opacity:0}
+[data-state=turn] .fade{opacity:.26}
+[data-state=calm] .quiet{opacity:.34}
+[data-state=turn] .coin.fade{animation:none;opacity:0}
+/* 鼠标停在某条解说上，其余部分变淡 */
+[data-hot] .z{opacity:.2}
+[data-hot="1"] .z1,[data-hot="2"] .z2,[data-hot="3"] .z3,[data-hot="4"] .z4,[data-hot="5"] .z5{opacity:1}
+
+.notes{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0 26px;border-top:1.5px solid var(--navy)}
+.notes li{padding:14px 0 10px;font-size:14.5px;line-height:1.75}
+.notes b{display:block;font:700 16.5px/1.5 var(--serif);color:var(--ink);margin-bottom:4px}
+.notes b i{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--on);font:600 12.5px/20px var(--sans);text-align:center;margin-right:8px;vertical-align:2px}
+.after{border-top:1px solid var(--line);padding-top:4px;max-width:none}
+.after p{max-width:860px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65;border-top:1.5px solid var(--navy);border-bottom:1px solid var(--rule)}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-top:1px solid var(--line)}
+thead th{border-top:0;border-bottom:1px solid var(--rule);color:var(--ink);font-weight:600}
+td:last-child{white-space:nowrap}
+.after p{margin:14px 0 0;font-size:15px}
+.small{font-size:13.5px;color:var(--muted)}
+footer{margin:30px 0 0;border-top:1px solid var(--line);padding:22px 0 56px;font-size:14px;color:var(--muted)}
+@media (max-width:1080px){.notes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.head{flex-direction:column;align-items:flex-start}.three{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .in{padding:0 20px}.notes{grid-template-columns:1fr}.top{background-size:auto 200%}
+  .more summary small{display:block;margin:0 0 0 18px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="crumb"><a href="../../?lang=zh">← 张世昌的主页</a></div>
+  <div class="head"><div><h1>一笔算力贷款，靠什么还</h1>
+  <p>研究报告《算力冷热不均》的一张图。<span class="cb">蓝色</span>是客户按合同付的钱，<span class="cr">红色</span>是合同付不完、要靠担保来接的部分。</p></div>
+  <a class="pdf" href="assets/compute-credit-report.pdf" target="_blank" rel="noopener">阅读报告全文<small>PDF，29 页</small></a></div>
+</div></header>
+
+<main class="in">
+  <div class="ctrl"><span class="seg" role="group" aria-label="情景"><button type="button" data-s="calm">市场平稳</button><button type="button" data-s="turn">市场转向</button></span><p id="say" aria-live="polite"></p></div>
+  <div id="core"></div>
+
+  <ol class="three">
+    <li><b>先看谁付款、付多久</b>Meta 的六年合同盖住了整笔贷款。换成较分散的客户，合同平均约三年，贷款约五年，后两年只能靠续约。付款方更弱、合同更短，利差就高出 325 个基点。</li>
+    <li><b>担保为什么接不住</b>应收账款、股权、设备和上市公司担保，价值都来自同一门生意，会一起变弱。设备也不够抵：融资九成时，第三年末还欠原价的 36%，残值最多约 35%。</li>
+    <li><b>所以银行该怎么放</b>先核实付款方，再看合同够不够长，额度跟着合同现金流走。残值打折后只作兜底，Token 调用量只用来核对合同。</li>
+  </ol>
+  <div class="cta"><a class="pdf" href="assets/compute-credit-report.pdf" target="_blank" rel="noopener">阅读报告全文<small>PDF，29 页</small></a><span>论证过程、同业比较和 98 条脚注都在报告里。</span></div>
+
+  <details class="more"><summary>展开完整机制图<small>加入付费规模、利差拆分、设备残值和贬值循环</small></summary>
+    <div class="ctrl"><span class="seg" role="group" aria-label="情景"><button type="button" data-s="calm">市场平稳</button><button type="button" data-s="turn">市场转向</button></span><p class="hint">鼠标停在下面某条解说上，图中对应的部分会亮起来。</p></div>
+    <div id="map"></div>
+
+  <ol class="notes" id="notes">
+    <li data-n="1" tabindex="0"><b><i>1</i>谁在付钱</b>2025 年底全国日均调用约 100 万亿词元，企业通过公有云付费的约 9.6 万亿。调用量说明有人用，还款要看有没有人付钱，签得起大额合同的主要是少数平台企业。</li>
+    <li data-n="2" tabindex="0"><b><i>2</i>合同能付多久</b>Meta 的六年合同盖住了整笔贷款。换成较分散的客户，合同平均约三年，贷款约五年，后面要靠续约。高乐股份的合同年限看着够，但两份主要合同的客户都成立不久，其中一家社保缴纳人数为 3 人，无实缴资本。</li>
+    <li data-n="3" tabindex="0"><b><i>3</i>价格与现金</b>同一个借款人，付款方变弱，利差多出约 225 个基点；合同更短、客户更分散，再多约 100 个。高乐股份那边，累计放款 41.59 亿元时，算力业务的回款及预收只有 2.24 亿元。</li>
+    <li data-n="4" tabindex="0"><b><i>4</i>担保和设备</b>四层担保名目不同，价值都来自同一门生意，会同时变弱。设备也不够：融资九成时，第三年末还欠原价的 36%，残值最多约 35%。要在最不利时仍能覆盖，融资比例须降到四成多。</li>
+    <li data-n="5" tabindex="0"><b><i>5</i>银行怎么放</b>先核实付款方，再看合同够不够长，额度跟着合同现金流走。调用量数据可以核对合同是否真的在履行，但不能当成还款来源。</li>
+  </ol>
+  </details>
+
+  <details class="more"><summary>图上的数字从哪里来<small>来源与报告页码</small></summary>
+    <div class="tw"><table><thead><tr><th>数字</th><th>来源</th><th>报告</th></tr></thead><tbody id="src"></tbody></table></div>
+  </details>
+  <div class="after">
+    <p>报告整理了约 20 个国内算力贷与 Token 贷案例、18 笔海外 GPU 融资和 8 家跨界算力公司。检索和整理资料时使用了大模型工具；98 条脚注逐条对照过原文，发现的 16 处出入已更正，字节跳动资本开支一条只核到媒体转述。</p>
+    <p class="small">“市场转向”是假设情景，用来说明机制，不是对个别企业的预测。本报告为作者独立完成的研究习作，不构成投资、授信或法律意见，也不代表任何机构的观点。</p>
+  </div>
+  <footer>张世昌 · <a href="../../?lang=zh">个人主页</a> · <a href="mailto:2026212853@email.cufe.edu.cn">2026212853@email.cufe.edu.cn</a></footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg", map = $("#map");
+let root;                                         // 当前绘制的分组
+const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; root.append(e); return e; };
+const T = (x, y, s, c = "", a = "start") => el("text", {x, y, class:c, "text-anchor":a}, s);
+const P = (d, c, m) => el("path", m ? {d, class:c, "marker-end":`url(#${m})`} : {d, class:c});
+const B = (x, y, w, h, f, c = "") => el("rect", {x, y, width:w, height:h, fill:f, class:c});
+const O = (x, y, w, h, s, c = "", d = "") => el("rect", {x:x+.8, y:y+.8, width:w-1.6, height:h-1.6, fill:"var(--bg)", stroke:s, "stroke-width":1.6, "stroke-dasharray":d, class:c});
+const G = (c, f) => { const p = root, g = document.createElementNS(NS, "g"); g.setAttribute("class", c); p.append(g); root = g; f(); root = p; };
+const N = (x, y, n, c = "var(--navy)") => { el("circle", {cx:x+10, cy:y-5, r:10, fill:c}); T(x+10, y-.5, n, "on", "middle"); };
+function start(w, h, label, box = map){
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.setAttribute("role", "img"); s.setAttribute("aria-label", label); box.replaceChildren(s); root = s;
+  s.innerHTML = ["navy","red","rule"].map(c => `<marker id="a-${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--${c})"/></marker>`).join("") + '<pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--bg)"/><path d="M0 0V7" stroke="var(--hatch)" stroke-width="3"/></pattern>';
+}
+const ALT = "机制图。客户按合同付的钱是第一还款来源：Meta 六年合同覆盖六年贷款，利差 225 个基点；较分散客户合同约三年、贷款约五年，利差 550 个基点；高乐股份两家新成立客户的合同约五年，放款是已收现金的 18.6 倍。合同付不完的部分落到担保和设备上，四层担保的价值都取决于同一门算力生意，设备残值也低于剩余本金。";
+const ROWS = [["Meta 付款","CoreWeave DDTL 4.0",6,6],["较分散的客户付款","CoreWeave DDTL 5.5",3,5],["两家新成立的公司付款","高乐股份售后回租",5,5.25]];
+const TIER = [["积极参与","按合同期内的现金流","定额度"],["有条件参与","续约收入打折，信用和","续约分开加价"],["严格控制","收到多少回款放多少，","担保必须独立"]];
+const HOLD = [["应收账款质押","客户将来要付的服务费"],["子公司股权质押","子公司手里的设备和合同"],["设备所有权","租金水平和二手价格"],["上市公司担保","偿付能力越来越绑定算力业务"]];
+
+/* 一笔交易：合同条在上，贷款条在下，同一把年份尺 */
+function deal(i, x, y, k){
+  const [p, n, c, l] = ROWS[i], X = v => x + v * k;
+  const t = T(x, y - 9, p, "st halo"); const s = document.createElementNS(NS, "tspan"); s.textContent = "　" + n; s.setAttribute("class", "mu"); s.setAttribute("font-weight", "400"); t.append(s);
+  if (i < 2) { B(X(0), y, c * k, 17, "var(--navy)"); T(X(0) + 8, y + 13, i ? "合同约 3 年" : "合同 6 年", "on"); }
+  else { O(X(0), y, c * k, 17, "var(--navy)", "", "5 4"); T(X(0) + 8, y + 12.8, "合同 5 年，但付款方信用难核实", "in c-only"); T(X(0) + 8, y + 12.8, "若客户停付，合同就落空", "in rd t-only"); }
+  B(X(0), y + 20, (i === 1 ? c : l) * k, 17, "var(--rule)"); T(X(0) + 8, y + 33, i === 2 ? "贷款 5.25 年" : i ? "贷款约 5 年" : "贷款 6 年", "on");
+  if (i === 1) { O(X(c) + 2, y + 20, (l - c) * k - 2, 17, "var(--red)"); T(X(4), y + 33, "靠续约", "c-only", "middle"); T(X(4), y + 33, "续约落空", "rd t-only", "middle"); }
+}
+function money(i, x, y, k){                       // 利差，或放款与已收现金；k 为每基点像素
+  if (i === 0) { T(x, y - 9, "SOFR 加 225 个基点", "st"); B(x, y, 225 * k, 17, "var(--navy)"); }
+  if (i === 1) { T(x, y - 9, "SOFR 加 550 个基点", "st"); B(x, y, 225 * k - 1, 17, "var(--navy)"); B(x + 225 * k + 1, y, 225 * k - 2, 17, "var(--red)"); B(x + 450 * k + 1, y, 100 * k - 1, 17, "var(--red)");
+    [["约 +225","付款方更弱",225],["约 +100","合同更短",450]].forEach(([a, b, v]) => { T(x + v * k + 1, y + 32, a, "st"); T(x + v * k + 1, y + 48, b, "mu"); }); }
+  if (i === 2) { T(x, y - 9, "放款是已收现金的 18.6 倍", "st"); B(x, y, 550 * k, 17, "var(--rule)"); T(x + 8, y + 13, "已放款 41.59 亿元", "on"); const w = 550 * k * 2.24 / 41.59; B(x, y + 20, w, 17, "var(--navy)"); T(x + w + 7, y + 33, "已收 2.24 亿元"); }
+}
+const tier = (i, x, y) => { T(x, y + 2, TIER[i][0], "hd"); T(x, y + 22, TIER[i][1]); T(x, y + 40, TIER[i][2]); };
+const usage = (x, y, s) => { const q = s * Math.sqrt(.096); B(x, y, s, s, "url(#ht)"); el("rect", {x, y, width:s, height:s, fill:"none", stroke:"var(--rule)"}); B(x + s - q, y + s - q, q, q, "var(--navy)"); return [x + s, y + s - q / 2]; };
+/* 第三年末：剩余本金与残值 */
+function residual(x, y, k){
+  const X = v => x + v * k;
+  T(x, y, "设备残值：第三年末值多少，还欠多少", "st"); T(x, y + 18, "占设备原价的比例；融资九成，五年期等额还本", "mu");
+  [0,10,20,30,40].forEach(v => { el("line", {x1:X(v), x2:X(v), y1:y + 44, y2:y + 118, stroke:"var(--line)"}); T(X(v), y + 134, v + "%", "mu", v ? "middle" : "start"); });
+  G("fade", () => { B(X(25), y + 52, 10 * k, 22, "var(--navy)"); T(X(30), y + 67.5, k > 7 ? "25%—35%" : "25—35", "on", "middle"); }); T(x, y + 67, "平稳时", "haloW");
+  G("quiet", () => { B(X(17.5), y + 86, 7 * k, 22, "var(--red)"); T(X(24.5) + 6, y + 101, k > 7.6 ? "17.5%—24.5%" : "17.5—24.5", "haloW"); }); T(x, y + 101, k > 7 ? "新卡提前上市" : "新卡上市", "haloW");
+  el("line", {x1:X(36), x2:X(36), y1:y + 40, y2:y + 118, stroke:"var(--ink)", "stroke-width":2}); T(X(36), y + 35, "还欠 36%", "st", "middle");
+  T(x, y + 160, "差 1—11 个百分点，平稳时也没有全兜住", "rd c-only"); T(x, y + 160, "缺口扩大到 11.5—18.5 个百分点", "rd t-only");
+}
+function spiral(x, y, w){                         // 贬值与收紧的循环
+  const L = ["设备贬值","贷款人收紧","被迫出售","价格再跌"], W = [54,68,54,54], gap = (w - 230) / 3; let p = x; const c = [];
+  G("quiet", () => { L.forEach((t, i) => { T(p + W[i] / 2, y, t, "st", "middle"); c.push(p + W[i] / 2); if (i < 3) P(`M${p + W[i] + 5} ${y - 5}H${p + W[i] + gap - 6}`, "loop", "a-red"); p += W[i] + gap; }); P(`M${c[3]} ${y + 9}V${y + 24}H${c[0]}V${y + 10}`, "loop", "a-red"); });
+}
+function hold(x, y, w, pitch){ HOLD.forEach(([a, b], i) => { const v = y + i * pitch; G("fade", () => { el("rect", {x, y:v, width:w, height:pitch - 9, fill:"var(--bg)", stroke:"var(--rule)"}); T(x + 12, v + 18, a, "st"); T(x + 12, v + 35, b, "mu"); }); }); }
+
+function wide(){
+  const H = 772, k = 68, x = 268, ry = [98, 206, 314], px = 748, tx = 976; start(1160, H, ALT);
+  B(-14, 436, 1188, H - 436, "var(--wash)");
+  G("z z2", () => { [0,1,2,3,4,5,6].forEach(v => { el("line", {x1:x + v * k, x2:x + v * k, y1:76, y2:362, stroke:"var(--grid)"}); T(x + v * k, 378, v ? v : "0 年", "mu", v ? "middle" : "start"); }); });
+  G("z z1 z5", () => { P("M66 58V40H1066V58", "thin dash", "a-rule"); T(520, 44, "调用量数据只能核对合同有没有履行，本身不带来还款", "mu halo", "middle"); });
+  G("z z1", () => { N(0, 16, 1); T(28, 16, "谁在付钱", "hd"); usage(0, 58, 132); T(9, 80, "全国日均调用", "st halo"); T(9, 98, "100 万亿词元", "st halo"); T(0, 212, "企业付费约 9.6 万亿", "st"); T(0, 230, "2025 年底，面积按比例", "mu"); });
+  G("z z1 z2", () => ry.forEach((y, i) => { const d = `M132 169.5C200 169.5 196 ${y + 8} ${x - 8} ${y + 8}`; P(d, "flow" + (i ? " fade" : ""), "a-navy"); P(d, "coin" + (i ? " fade" : "")); }));
+  G("z z2", () => { N(x, 16, 2); T(x + 28, 16, "合同能付多久", "hd"); T(x + 130, 16, "第一还款来源", "mu"); ry.forEach((y, i) => deal(i, x, y, k)); });
+  G("z z3", () => { N(px, 16, 3); T(px + 28, 16, "价格与现金", "hd"); ry.forEach((y, i) => money(i, px, y, .345)); });
+  G("z z5", () => { N(tx, 16, 5); T(tx + 28, 16, "银行怎么放", "hd"); ry.forEach((y, i) => tier(i, tx, y)); });
+  G("z z2 z4", () => { P(`M${x + 5 * k + 2} ${ry[1] + 28}H706V${ry[2] + 28}`, "slip"); P(`M${x + 5.25 * k + 2} ${ry[2] + 28}H706V588`, "slip"); P("M706 588H686", "slip", "a-red"); P("M706 588H734", "slip", "a-red"); T(720, 408, "合同付不完的部分，往下找保障", "rd halo"); });
+  G("z z4", () => { N(428, 468, 4, "var(--red)"); T(456, 468, "担保和设备", "hd"); T(544, 468, "第二还款来源", "mu");
+    hold(428, 486, 250, 51); HOLD.forEach((_, i) => P(`M426 ${507 + i * 51}C366 ${507 + i * 51} 372 588 306 588`, "loop fade")); el("circle", {cx:302, cy:588, r:4.5, fill:"var(--red)"});
+    T(290, 584, "这门算力生意能否赚钱", "big haloW", "end"); T(290, 606, "四层担保，最后都看这一件事", "mu haloW c-only", "end"); T(290, 606, "客户一停付，四层同时变弱", "rd haloW t-only", "end");
+    residual(px, 476, 8.9); spiral(px, 690, 400); T(px, 738, "目前几乎没有公开的处置成交价，最先出现的几笔可能成为全市场的参照", "mu quiet"); });
+  G("z z1 z4", () => { P("M100 579H40V246", "loop dash", "a-red"); T(50, 416, "绕了一圈，还是同一批客户", "rd halo"); });
+}
+function tall(){
+  const W = Math.max(320, Math.min(560, map.clientWidth)), x = 34, k = (W - x - 34) / 6, ry = [246, 420, 594], bk = (W - x - 60) / 550; start(W, 1440, ALT);
+  B(-20, 730, W + 40, 710, "var(--wash)");
+  G("z z1", () => { N(x, 18, 1); T(x + 28, 18, "谁在付钱", "hd"); usage(x, 36, 116); T(x + 8, 57, "全国日均调用", "st halo"); T(x + 8, 75, "100 万亿词元", "st halo"); T(x + 130, 116, "企业付费", "st"); T(x + 130, 134, "约 9.6 万亿", "st"); T(x + 130, 152, "2025 年底", "mu"); });
+  G("z z2", () => { N(x, 202, 2); T(x + 28, 202, "合同能付多久", "hd"); T(x + 134, 202, "第一还款来源", "mu"); });
+  G("z z1 z2", () => ry.forEach((y, i) => { const d = `M${x + 98} 152V168H16V${y + 8}H${x - 6}`; P(d, "flow" + (i ? " fade" : ""), "a-navy"); if (!i) P(d, "coin"); }));
+  ry.forEach((y, i) => { G("z z2", () => deal(i, x, y, k)); G("z z3", () => money(i, x, y + 64, bk)); G("z z5", () => T(W - 20, y + 55, TIER[i][0], "hd", "end")); });
+  const R = W - 8;
+  G("z z2 z4", () => { P(`M${x + 5 * k + 2} ${ry[1] + 28}H${R}V${ry[2] + 28}`, "slip"); P(`M${x + 5.25 * k + 2} ${ry[2] + 28}H${R}V896H${R - 12}`, "slip", "a-red"); T(R - 12, 716, "合同付不完的部分，往下找保障", "rd halo", "end"); });
+  G("z z4", () => { N(x, 764, 4, "var(--red)"); T(x + 28, 764, "担保和设备", "hd"); T(x + 116, 764, "第二还款来源", "mu"); hold(x + 34, 784, R - x - 50, 51);
+    HOLD.forEach((_, i) => P(`M${x + 33} ${805 + i * 51}H${x + 10}V1000`, "loop fade")); el("circle", {cx:x + 10, cy:1004, r:4.5, fill:"var(--red)"});
+    T(x + 24, 1010, "这门算力生意能否赚钱", "big haloW"); T(x + 24, 1031, "四层担保，最后都看这一件事", "mu c-only"); T(x + 24, 1031, "客户一停付，四层同时变弱", "rd t-only");
+    residual(x, 1100, (W - x - 14) / 45); spiral(x, 1308, W - x - 6);
+    T(x, 1366, "目前几乎没有公开的处置成交价，", "mu quiet"); T(x, 1384, "最先出现的几笔可能成为全市场的参照", "mu quiet"); });
+  G("z z1 z4", () => { P(`M${x + 6} 1004H4V94H${x - 4}`, "loop dash", "a-red"); T(x + 24, 1052, "绕了一圈，还是同一批客户", "rd"); });
+}
+
+/* 核心图：谁付款 → 合同够不够长 → 不够时担保能不能接住 */
+const CASES = [
+  {who:"Meta", loan:"CoreWeave DDTL 4.0", c:6, l:6, calm:"合同盖得住", turn:"仍有合同覆盖", sub:"利差 225 个基点"},
+  {who:"较分散的客户", loan:"CoreWeave DDTL 5.5", c:3, l:5, calm:"差约两年，靠续约", turn:"续约落空", sub:"利差 550 个基点"},
+  {who:"两家新成立的公司", loan:"高乐股份售后回租", c:5, l:5.25, calm:"付款方难核实", turn:"若停付，合同落空", sub:"放款是已收现金的 18.6 倍"}];
+const CHIP = ["应收账款","子公司股权","设备","上市公司担保"];
+const COREALT = "核心机制图。Meta 的六年合同覆盖六年贷款；较分散客户的合同约三年、贷款约五年，差的部分靠续约；高乐股份的两家客户新成立、难以核实。合同付不完的部分落到四层担保上，而四层担保都取决于这门算力生意能否赚钱，又回到这些客户身上。";
+function bars(d, i, x, y, k){
+  if (i < 2) B(x, y, d.c * k, 24, "var(--navy)"); else { O(x, y, d.c * k, 24, "var(--navy)", "c-only", "6 5"); O(x, y, d.c * k, 24, "var(--red)", "t-only", "6 5"); }
+  T(x + 10, y + 17, i === 1 ? "合同约 3 年" : `合同 ${d.c} 年`, i < 2 ? "bar" : "cp");
+  B(x, y + 28, Math.min(d.c, d.l) * k, 24, "var(--rule)"); T(x + 10, y + 45, i === 1 ? "贷款约 5 年" : i ? "贷款 5 年 3 个月" : "贷款 6 年", "bar");
+  if (d.l > d.c) B(x + d.c * k + 2, y + 28, (d.l - d.c) * k - 2, 24, "var(--red)");
+  if (i === 1) { T(x + 4 * k, y + 45, "靠续约", "bar c-only", "middle"); T(x + 4 * k, y + 45, "落空", "bar t-only", "middle"); }
+}
+function verdict(d, i, x, y, a = "start"){ T(x, y, d.calm, "vd c-only", a); T(x, y, d.turn, "vd t-only " + (i ? "vr" : "vb"), a); T(x, y + 23, d.sub, "sm", a); }
+function coreWide(){
+  const x = 276, k = 76, sx = 796, ys = [22, 126, 230]; start(1160, 520, COREALT, $("#core"));
+  B(-14, 356, 1188, 164, "var(--wash)");
+  CASES.forEach((d, i) => { const y = ys[i], f = i ? " fade" : "";
+    T(0, y + 20, d.who, "nm"); T(0, y + 43, d.loan, "sm");
+    const p = `M196 ${y + 12}H${x - 10}`; P(p, "flow" + f, "a-navy"); P(p, "coin" + f); bars(d, i, x, y, k); verdict(d, i, 846, y + 24);
+    if (i) P(`M${x + d.l * k + 4} ${y + 40}H${sx}V${i === 2 ? 384 : ys[2] + 40}`, "slip", i === 2 ? "a-red" : ""); });
+  T(sx + 14, 342, "付不完的部分，找担保", "rd halo");
+  CHIP.forEach((t, i) => { const cx = 444 + i * 180; G("fade", () => { el("rect", {x:cx, y:392, width:164, height:42, fill:"var(--bg)", stroke:"var(--rule)"}); T(cx + 82, 418, t, "cp", "middle"); }); P(`M${cx + 82} 438V462`, "loop"); });
+  P("M1066 462H404", "loop", "a-red"); T(796, 494, "看上去有四层保障", "sm c-only", "middle"); T(796, 494, "客户一停付，四层同时变弱", "rd t-only", "middle");
+  T(390, 459, "都看这门算力生意能否赚钱", "nm haloW", "end"); T(390, 484, "四层担保，价值来自同一处", "sm haloW", "end");
+  P("M142 452H62V298", "loop dash", "a-red"); T(76, 398, "又回到这些客户身上", "rd haloW");
+}
+function coreTall(){
+  const W = Math.max(280, Math.min(560, $("#core").clientWidth)), x = 24, k = (W - x - 30) / 6, sx = W - 8, ys = [44, 206, 368], cw = (W - x - 34) / 2; start(W, 860, COREALT, $("#core"));
+  B(-20, 530, W + 40, 330, "var(--wash)");
+  CASES.forEach((d, i) => { const y = ys[i]; T(x, y - 13, d.who, "nm"); T(x + d.who.length * 20.5 * (i ? 1 : .62) + 10, y - 13, i === 2 ? "高乐股份" : d.loan.replace("CoreWeave ", ""), "sm"); bars(d, i, x, y, k); verdict(d, i, x, y + 80);
+    if (i) P(`M${x + d.l * k + 4} ${y + 40}H${sx}V${i === 2 ? 584 : ys[2] + 40}${i === 2 ? "H" + (sx - 12) : ""}`, "slip", i === 2 ? "a-red" : ""); });
+  T(sx - 10, 516, "付不完的部分，找担保", "rd halo", "end");
+  CHIP.forEach((t, i) => { const cx = x + (i % 2) * (cw + 10), cy = 562 + (i >> 1) * 54; G("fade", () => { el("rect", {x:cx, y:cy, width:cw, height:44, fill:"var(--bg)", stroke:"var(--rule)"}); T(cx + cw / 2, cy + 27, t, "cp", "middle"); }); });
+  T(x, 690, "看上去有四层保障", "sm c-only"); T(x, 690, "客户一停付，四层同时变弱", "rd t-only"); P(`M${x + 90} 702V726`, "loop", "a-red");
+  T(x, 754, "都看这门算力生意能否赚钱", "nm"); T(x, 778, "四层担保，价值来自同一处", "sm"); P(`M${x} 804H6V38H${x - 6}`, "loop dash", "a-red"); T(x + 8, 809, "又回到这些客户身上", "rd");
+}
+
+const SAY = {calm:["市场平稳时，三笔贷款看上去都还得上","假设客户都按合同付款"], turn:["市场转向时，只有第一笔还有合同撑着","假设需求回落、续约落空，新一代产品又压低设备价格"]};
+function set(s){ document.body.dataset.state = s; const m = document.createElement("small"); m.textContent = SAY[s][1]; $("#say").replaceChildren(SAY[s][0], m); document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s)); }
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => set(b.dataset.s))); set("calm");
+document.querySelectorAll("#notes li").forEach(li => { const on = () => map.dataset.hot = li.dataset.n, off = () => delete map.dataset.hot; if (matchMedia("(hover:hover)").matches) { li.addEventListener("pointerenter", on); li.addEventListener("pointerleave", off); } li.addEventListener("focus", on); li.addEventListener("blur", off); });
+const fit = (box, a, b) => { let last = ""; new ResizeObserver(() => { const n = box.clientWidth, m = !n ? last : n < 860 ? "t" + n : "w"; if (m !== last) { last = m; n < 860 ? b() : a(); } }).observe(box); };
+fit($("#core"), coreWide, coreTall); fit(map, wide, tall);
+
+[["调用 100 万亿、付费 9.6 万亿词元","国家数据局；IDC，2026 年 5 月。两项统计范围不同",4],["DDTL 4.0：225 个基点，六年合同","CoreWeave 新闻稿；穆迪评级公告，2026 年 3 月",14],["DDTL 5.0：450 个基点（拆分利差用）","CoreWeave 8-K 及新闻稿，2026 年 5 月；未披露合同期",14],["DDTL 5.5：550 个基点，合同约三年","CoreWeave 新闻稿，2026 年 8 月；合同期为平均值",14],["放款 41.59 亿元、已收 2.24 亿元；客户情况","高乐股份 2026 年三季报及公告；每日经济新闻",15],["四层担保的价值来源","作者根据高乐股份公告归纳",17],["残值 25%—35%，再降约三成","经济观察报业内访谈，2026 年 8 月；剩余本金为作者测算",26],["三层授信","作者的建议框架，不代表任何银行的现行政策",25]].forEach(([a, b, p]) => {
+  const tr = document.createElement("tr"); [a, b].forEach(t => { const d = document.createElement("td"); d.textContent = t; tr.append(d); }); const d = document.createElement("td"), l = document.createElement("a"); l.href = `assets/compute-credit-report.pdf#page=${p + 1}`; l.target = "_blank"; l.rel = "noopener"; l.textContent = `第 ${p} 页`; d.append(l); tr.append(d); $("#src").append(tr); });
+</script>
+</body>
+</html>

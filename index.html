@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shawn Zhang · AI Product Manager | Internship</title>
-<meta name="description" content="Shawn Zhang (张世昌), AI product manager and MSc candidate in Industrial Economics (Digital Finance track) at CUFE, graduating 2028. Open to AI product internships on finance and economics related products, or on pure AI products. Selected work, writing and background.">
+<title>张世昌 · 金融与 AI 的研究笔记</title>
+<meta name="description" content="张世昌的个人主页，金融与 AI 的研究笔记，欢迎留言讨论。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F4B32'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='25' letter-spacing='1' fill='%23F2F1EC' text-anchor='middle'%3ESZ%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191917" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shawn Zhang · AI Product Manager">
-<meta property="og:description" content="AI product manager and MSc candidate in Industrial Economics (Digital Finance track) at CUFE. Open to AI product internships in finance, economics or pure AI.">
-<meta property="og:image" content="https://eastr5.github.io/blog/assets/cards/2026-11-14-ai-sentinel-light.png">
+<meta property="og:title" content="张世昌 · 金融与 AI 的研究笔记">
+<meta property="og:description" content="最近的研究和笔记，欢迎留言讨论。">
+<meta property="og:image" content="https://eastr5.github.io/blog/reports/compute-credit/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js")</script>
 <script src="assets/js/marked.min.js"></script>
@@ -82,21 +82,11 @@
   transition:transform .9s cubic-bezier(.16,1,.3,1) .12s;
 }
 .js .reveal.in .sechead .line{transform:scaleX(1)}
-.entry{position:relative}
-.entry::before{
-  content:""; position:absolute; left:-24px; top:24px; bottom:22px; width:2px;
-  background:var(--green); transform:scaleY(0); transform-origin:top;
-  transition:transform .35s cubic-bezier(.16,1,.3,1);
-}
-.entry:hover::before{transform:scaleY(1)}
-.entry:hover .no{color:var(--green)}
-@media (max-width:860px){.entry::before{display:none}}
 @media (prefers-reduced-motion:reduce){
   .dotfield,.progress{display:none}
   html{scroll-behavior:auto}
   .js .reveal{opacity:1 !important; transform:none !important; transition:none}
   .sechead .line{transform:none !important; transition:none}
-  .entry::before{transition:none}
 }
 ::selection{background:var(--green-soft); color:var(--ink)}
 :focus-visible{outline:2px solid var(--green); outline-offset:3px}
@@ -179,60 +169,6 @@ h2.sec{
   margin:0 0 26px; letter-spacing:.02em; text-wrap:balance;
 }
 
-/* 五维侧重图：书页边插图式，无边框，用纸色晕影压住点阵；跟随“关于”分区滚动，放不下时隐藏 */
-#about{position:relative}
-.radar{
-  position:absolute; top:100px; right:calc(100% + 34px); z-index:-1;
-  width:min(330px, calc((100vw - var(--measure)) / 2 - 56px)); margin:0; padding:0;
-  background:var(--paper); border-radius:50%/40%;
-  box-shadow:0 0 22px 18px var(--paper);
-}
-.radar figcaption{display:flex; flex-direction:column; gap:2px; margin:0 0 6px; padding-bottom:8px; border-bottom:1px solid var(--line)}
-.radar figcaption .t{font-size:14px; letter-spacing:.06em; color:var(--tan); font-weight:600; line-height:1.5}
-.radar figcaption .n{font-size:12.5px; color:var(--muted); line-height:1.5}
-.radar-svg{display:block; width:100%; height:auto; overflow:visible}
-.radar-svg .grid{fill:none; stroke:var(--line); stroke-width:1}
-.radar-svg .grid-outer{fill:none; stroke:var(--muted); stroke-opacity:.45; stroke-width:1.1; stroke-linecap:round}
-.radar-svg .axis{stroke:var(--line); stroke-width:1; transition:stroke .2s, stroke-width .2s}
-.radar-svg .axis.act{stroke:var(--green); stroke-width:1.8}
-.radar-svg .hatch{fill:none; stroke:var(--green); stroke-width:1.1; stroke-opacity:.5; stroke-linecap:round}
-.radar-svg .area-tint{fill:var(--green); fill-opacity:.06}
-.radar-svg .line-ai{fill:none; stroke:var(--green); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-.radar-svg .line-gen{fill:none; stroke:var(--muted); stroke-width:1.5; stroke-dasharray:5 4}
-.radar-svg .pt-ai{fill:var(--green)}
-.radar-svg .pt-gen{fill:var(--paper); stroke:var(--muted); stroke-width:1.4}
-.radar-svg circle{transform-box:fill-box; transform-origin:center; transition:transform .2s}
-.radar-svg circle.act{transform:scale(1.6)}
-.radar-svg .lab{font-family:var(--hand); font-size:17px; fill:var(--soft); transition:fill .2s; cursor:default}
-html[lang="en"] .radar-svg .lab{font-size:18px}
-.radar-svg .lab.act{fill:var(--green); font-weight:700}
-.radar .legend{display:flex; justify-content:center; flex-wrap:wrap; gap:4px 16px; font-family:var(--hand); font-size:14.5px; color:var(--soft); margin-top:4px}
-.radar .legend .sw{display:inline-block; width:18px; vertical-align:middle; margin:-2px 6px 0 0; border-top:2px solid var(--green)}
-.radar .legend .sw.dash{border-top:1.5px dashed var(--muted)}
-.radar .hint{margin:6px 0 0; text-align:center; font-size:12px; color:var(--muted)}
-
-/* 维度气泡：出现在图的右侧，尾巴指向当前维度的高度 */
-.rd-bubble{
-  position:absolute; z-index:6; width:290px; padding:14px 16px 13px;
-  background:var(--paper); border:1px solid var(--line); border-radius:10px;
-  box-shadow:0 18px 44px -14px rgba(20,19,16,.32);
-  font-size:14px; line-height:1.75; color:var(--soft);
-  opacity:0; visibility:hidden; transform:translateX(-6px);
-  transition:opacity .18s, transform .18s, visibility .18s, top .22s cubic-bezier(.16,1,.3,1);
-}
-.rd-bubble.show{opacity:1; visibility:visible; transform:none}
-.rd-bubble::before{
-  content:""; position:absolute; left:-7px; top:var(--tail, 20px); width:12px; height:12px;
-  background:var(--paper); border-left:1px solid var(--line); border-bottom:1px solid var(--line);
-  transform:rotate(45deg); transition:top .22s cubic-bezier(.16,1,.3,1);
-}
-.rd-bubble b{display:block; font-family:var(--serif); font-size:16px; color:var(--green); margin-bottom:4px}
-.rd-bubble p{margin:0}
-.rd-bubble .lk{margin-top:9px; padding-top:8px; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:3px}
-.rd-bubble .lk a{font-size:13.5px; color:var(--green); border-bottom:0}
-.rd-bubble .lk a:hover{border-bottom:1px solid var(--green)}
-@media (max-width:1300px){.radar,.rd-bubble{display:none}}
-
 /* 回到顶部 */
 .totop{
   position:fixed; right:18px; bottom:22px; z-index:45; width:44px; height:44px; padding:0;
@@ -256,164 +192,121 @@ html[lang="en"] .radar-svg .lab{font-size:18px}
 .totop .arr{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 @media (max-width:640px){.totop{right:14px; bottom:16px; width:40px; height:40px}}
 
-/* 求职意向：整站最该被一眼看到的一行 */
-.available{
-  display:flex; align-items:baseline; gap:4px 16px; flex-wrap:wrap;
-  margin:0 0 34px; padding:12px 18px;
-  background:var(--green-soft); border-left:3px solid var(--green);
-  font-size:15.5px; line-height:1.75; color:var(--soft);
-}
-.available .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; white-space:nowrap}
-.available .flag{color:var(--green); font-weight:700}
-.available{position:relative}
-.available .cv-dl{
-  position:absolute; top:10px; right:14px; padding:0 10px; white-space:nowrap;
-  font-size:13.5px; letter-spacing:.06em; line-height:1.9; color:var(--green);
-  border:1px solid var(--green); border-radius:3px;
-}
-.available .cv-dl:hover{background:var(--green); color:var(--paper); border-bottom-color:var(--green)}
+/* 首页：一句话开场，然后是几件拆开的事 */
+.home main.wrap{max-width:1056px}
+.opening{margin:34px 0 26px}
+.opening .who{font-size:15px; letter-spacing:.06em; color:var(--tan); margin:0 0 12px}
+.opening h1{font-family:var(--serif); font-size:clamp(32px,5vw,52px); line-height:1.35; font-weight:700; margin:0 0 22px; letter-spacing:.01em; text-wrap:balance}
+.opening .intro{font-size:17.5px; line-height:1.9; color:var(--soft); max-width:720px; margin:0 0 12px}
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:20px 34px; margin:30px 0 24px}
+.cards > div{border-top:2px solid var(--green); padding-top:12px}
+.cards h2{font-family:var(--serif); font-size:18px; line-height:1.6; margin:0 0 4px}
+.cards ul{list-style:none; margin:0; padding:0; font-size:15.5px; line-height:1.75; color:var(--soft)}
+.cards li{margin:5px 0}
+.cards small{font-size:13px; color:var(--muted)}
+.wx{margin:0; font-size:16px; color:var(--soft)}
+.wx .copy,.reach .copy{margin-left:10px; padding:0 8px; border:1px solid var(--line); border-radius:3px; background:none; color:var(--muted); font:12.5px/1.7 var(--sans); cursor:pointer}
+.wx .copy:hover,.wx .copy.done{color:var(--green); border-color:var(--green)}
+.case .txt .ask{font-family:var(--serif); font-size:17.5px; font-weight:600; line-height:1.7; color:var(--ink); margin:16px 0 12px}
+.acts{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; font-size:15px}
+.acts a{color:var(--green); border-bottom:1px solid var(--green)}
+.say,.pass{font:15px/1.6 var(--sans); padding:5px 16px; border-radius:4px; cursor:pointer; border:1px solid var(--green)}
+.say{background:var(--green); color:var(--paper)}
+.say:hover{background:var(--green-deep); border-color:var(--green-deep); color:#fff}
+.pass{background:none; color:var(--green)}
+.pass:hover{background:var(--green-soft)}
+.acts.end{margin-top:46px; padding-top:22px; border-top:1px solid var(--line); color:var(--soft)}
+dialog.sayit{width:min(520px,calc(100vw - 32px)); padding:0; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 24px 60px -18px rgba(20,19,16,.45)}
+dialog.sayit::backdrop{background:rgba(20,19,16,.42)}
+.thread:not(:empty){margin-top:18px; flex-basis:100%; width:100%}
+.asks li{flex-wrap:wrap}
+.thread:empty{display:none}
+.asks li > span{flex:1 1 60%}
+.cl{list-style:none; margin:0; padding:0; border-left:2px solid var(--line)}
+.cl li{display:block!important; margin:0; padding:7px 0 7px 16px!important; border:0!important; font-size:15px}
+.cl b{font-weight:600; color:var(--ink); font-family:var(--sans); font-size:15px}
+.cl time{margin-left:10px; font-size:13px; color:var(--muted)}
+.cl em{margin-left:10px; font-style:normal; font-size:13px; color:var(--tan)}
+.case .cl p,.cl p{margin:2px 0 0; font-size:15.5px; line-height:1.8; color:var(--soft); white-space:pre-wrap; overflow-wrap:anywhere}
+.case .cl .re,.cl .re{margin:6px 0 2px; padding-left:14px; border-left:2px solid var(--green)}
+.cl .re b{color:var(--green); margin-right:10px}
+.cl .all{border:0; background:none; padding:0; color:var(--green); font:14px var(--sans); cursor:pointer}
+.cf{margin-top:12px}
+.cf textarea,.cf input{font:15.5px/1.7 var(--sans); color:var(--ink); background:none; border:1px solid var(--line); border-radius:4px; padding:8px 12px}
+.cf textarea{display:block; width:100%; resize:vertical}
+.cf textarea:focus,.cf input:focus{outline:none; border-color:var(--green)}
+.cf .row{display:flex; gap:10px; margin-top:8px}
+.cf .row input[name=name]{flex:1; min-width:0; max-width:240px}
+.cf .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+.cf .st{margin:8px 0 0!important; font-size:14px!important; color:var(--muted)}
+.asks .cf .say{background:var(--green); color:var(--paper); font-size:15px; padding:5px 16px}
+.sayit form{padding:24px 26px 20px; position:relative}
+.sayit h2{font-family:var(--serif); font-size:22px; line-height:1.4; margin:0 0 2px}
+.sayit .tp{margin:0 28px 14px 0; font-size:15px; line-height:1.7; color:var(--muted)}
+.sayit textarea,.sayit input{display:block; width:100%; font:16px/1.7 var(--sans); color:var(--ink); background:none; border:1px solid var(--line); border-radius:4px; padding:9px 12px; margin:0 0 10px; resize:vertical}
+.sayit textarea:focus,.sayit input:focus{outline:none; border-color:var(--green)}
+.sayit .st{margin:12px 0 0; font-size:14px; line-height:1.7; color:var(--muted)}
+.sayit .st.ok{color:var(--green); font-weight:600}
+.sayit .x{position:absolute; top:14px; right:14px; width:34px; height:34px; border:0; background:none; color:var(--muted); font-size:24px; line-height:1; cursor:pointer}
+.lead-in{margin:56px 0 22px}
+.lead-in h2{font-family:var(--serif); font-size:clamp(25px,3.4vw,34px); line-height:1.4; margin:0 0 10px; text-wrap:balance}
+html[lang="en"] .home .opening h1{letter-spacing:0}
+.key{display:flex; flex-wrap:wrap; gap:6px 26px; font-size:14.5px; color:var(--muted); margin:0}
+.key i{display:inline-block; width:13px; height:20px; margin-right:9px; vertical-align:-5px}
+.key .k0{border:1.5px dashed var(--muted)}
+.key .k1{border:1.8px solid var(--green); background:repeating-linear-gradient(135deg,var(--green) 0 1.2px,transparent 1.2px 5px)}
 
-/* Hero */
-h1.hero{
-  font-family:var(--serif); font-size:50px; line-height:1.25; font-weight:700;
-  margin:0 0 4px; letter-spacing:2px; text-wrap:balance;
-}
-.hero-latin{
-  font-family:var(--latin); font-style:italic; font-size:22px; color:var(--muted);
-  margin:0 0 26px; letter-spacing:.01em;
-}
-/* 英文版：拉丁字母不需要中文那样的字距；副名是中文，不能用斜体（会被机械倾斜） */
-html[lang="en"] .hero-latin{font-family:var(--serif); font-style:normal; letter-spacing:.12em}
-html[lang="en"] .masthead nav{letter-spacing:.08em}
-.statement{
-  font-family:var(--serif); font-size:22px; line-height:1.8; font-weight:500;
-  margin:0 0 24px; color:var(--ink);
-}
-.statement .hl{
-  color:var(--green);
-  background:linear-gradient(transparent 64%, var(--green-soft) 64%);
-}
-.facts{font-size:14.5px; letter-spacing:.04em; color:var(--muted); margin:0 0 26px; line-height:1.9}
-.facts .s{color:var(--line); margin:0 12px}
-.hero-text{font-size:17px; line-height:1.9; color:var(--soft)}
-.hero-text p{margin:0 0 16px}
-.now{
-  margin:26px 0 0; padding:2px 0 2px 16px; border-left:2px solid var(--tan);
-  font-size:16px; color:var(--soft); line-height:1.85;
-}
-.now .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; margin-right:12px}
-.focus{margin:26px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:10px}
-.focus .k{font-size:13px; letter-spacing:.18em; color:var(--tan); font-weight:600; margin-right:6px}
-.focus .tag{
-  font-family:var(--mono); font-size:13.5px; line-height:1.5; letter-spacing:.02em; color:var(--soft);
-  padding:4px 12px; border:1px solid var(--line); border-radius:3px;
-}
-.links{font-size:15px; letter-spacing:.08em; color:var(--muted)}
-.links a{border-bottom:1px solid var(--line); padding-bottom:1px}
-.links a:hover{border-bottom-color:var(--green)}
+.case{display:grid; grid-template-columns:400px 1fr; gap:20px 56px; align-items:center; padding:38px 0; border-top:1px solid var(--line)}
+.case .txt h2{font-family:var(--serif); font-size:clamp(22px,2.6vw,27px); line-height:1.45; font-weight:700; margin:0 0 12px; text-wrap:balance}
+.case .txt p{margin:0 0 12px; font-size:16.5px; line-height:1.9; color:var(--soft)}
+.case .think{color:var(--muted)!important; font-size:15.5px!important}
+.aside a{border-bottom:1px solid var(--line)}
+.case{scroll-margin-top:12px}
+.beam{display:block; width:100%; height:auto; overflow:visible}
+.beam path{fill:none; stroke-linecap:round}
+.beam .bg{fill:var(--paper)}
+.beam .ground{stroke:var(--muted); stroke-width:1.3}
+.beam .top{stroke:var(--ink); stroke-width:1.6}
+.beam .bt{font-family:var(--serif); font-weight:700; font-size:18px; fill:var(--ink)}
+.beam .pt{font-family:var(--serif); font-weight:600; font-size:15.5px; fill:var(--ink)}
+html[lang="en"] .beam .pt{font-size:13px}
+.beam .ha{stroke:var(--green); stroke-width:1.1; stroke-opacity:.42}
+.beam .real .ol{stroke:var(--green); stroke-width:1.8}
+.beam .real .pt{paint-order:stroke; stroke:var(--paper); stroke-width:5px; stroke-linejoin:round; fill:var(--green); font-weight:700}
+.beam .fake{transform-box:fill-box; transform-origin:50% 100%; transition:transform .7s cubic-bezier(.3,.9,.4,1) .55s}
+.beam .fake .ol{stroke:var(--ink); stroke-width:1.4; stroke-dasharray:none; transition:stroke .5s .55s}
+.beam .fake .pt{transition:fill .5s .55s}
+.case.in .fake{transform:scaleY(.86) rotate(var(--r))}
+.case.in .fake .ol{stroke:var(--muted); stroke-dasharray:5 5}
+.case.in .fake .pt{fill:var(--muted)}
+@media (prefers-reduced-motion:reduce){.beam .fake,.beam .fake .ol,.beam .fake .pt{transition:none}}
 
-/* 索引式条目 */
-.entry{border-top:1px solid var(--line); padding:24px 0 22px}
-.entry .head{display:flex; align-items:baseline; gap:16px}
-.entry .no{
-  font-family:var(--num); font-size:21px; font-weight:600; line-height:1;
-  color:var(--tan); letter-spacing:.03em; padding-right:2px;
-  flex:0 0 34px; transition:color .2s;
-}
-.entry h3{
-  font-family:var(--serif); font-size:clamp(19px,2.1vw,22px); font-weight:700; line-height:1.45;
-  margin:0; flex:1; letter-spacing:.01em; text-wrap:balance; transition:color .2s;
-}
-.entry .when{
-  font-family:var(--num),var(--mono); font-size:15.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap;
-}
-.entry .desc{margin:8px 0 0 50px; font-size:16.5px; line-height:1.85; color:var(--soft)}
-/* 项目：一句背景（左侧竖条 + 极浅底色，和简历一致）+ 要点 */
-.entry .lead{
-  margin:10px 0 0 50px; padding:6px 14px; border-left:2px solid var(--tan);
-  background:color-mix(in srgb, var(--tan) 7%, transparent);
-  font-size:16.5px; line-height:1.8; color:var(--ink);
-}
-.entry .points{margin:10px 0 0 50px; padding:0 0 0 1.15em; font-size:16px; line-height:1.85; color:var(--soft)}
-.entry .points li{margin:3px 0; padding-left:2px}
-.entry .points li::marker{color:var(--tan)}
-.entry .points b{color:var(--ink); font-weight:700}
-.entry .points b.nw{white-space:nowrap}
-.entry .more{margin:10px 0 0 50px; font-size:14px; letter-spacing:.08em; color:var(--muted)}
-.entry .more a{border-bottom:1px solid var(--line)}
-.entry .more a:hover{border-bottom-color:var(--green)}
-a.rowlink{display:block; border-bottom:0}
-a.rowlink:hover{border-bottom:0; color:inherit}
-a.rowlink:hover h3{color:var(--green)}
-.kind{font-size:13.5px; letter-spacing:.04em; color:var(--muted); display:block; margin:8px 0 0 50px}
-.kind .draft{color:var(--tan)}
-.section-note{font-size:14px; letter-spacing:.02em; color:var(--muted); margin:-14px 0 22px; line-height:1.8}
-
-/* GitHub 标识 */
-svg.gh{width:1em; height:1em; fill:currentColor; flex:0 0 auto}
-.repo-mark{display:inline-flex; vertical-align:-.08em; margin-left:.45em; color:var(--muted); font-size:.7em; transition:color .2s}
-.entry:hover .repo-mark{color:var(--green)}
-.entry .more a{display:inline-flex; align-items:center; gap:6px}
-
-/* 更多 GitHub 项目 */
-.repos{border-top:1px solid var(--line); padding-top:22px; margin-top:4px}
-.repos-head{
-  display:flex; align-items:center; gap:10px; margin:0 0 14px;
-  font-size:13.5px; letter-spacing:.14em; color:var(--tan); font-weight:600;
-}
-.repos-head .line{flex:1; height:1px; background:var(--line)}
-.repos ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.repos li a{
-  display:flex; flex-direction:column; gap:4px; height:100%;
-  padding:12px 14px; border:1px solid var(--line); border-radius:6px;
-  transition:border-color .2s, background .2s;
-}
-.repos li a:hover{border-color:var(--green); border-bottom-color:var(--green); background:var(--green-soft)}
-.repos .n{font-family:var(--mono); font-size:14px; color:var(--ink); word-break:break-all}
-.repos li a:hover .n{color:var(--green)}
-.repos .d{font-size:14px; line-height:1.7; color:var(--soft)}
-
-/* 经历 */
-.cv{border-top:1px solid var(--line); margin:0}
-.cv-row{
-  display:grid; grid-template-columns:180px 1fr; gap:6px 28px;
-  padding:18px 0; border-bottom:1px solid var(--line);
-}
-.cv-row dt{font-family:var(--num),var(--mono); font-size:15px; letter-spacing:.04em; color:var(--tan); padding-top:4px}
-.cv-row dd{margin:0}
-.cv-row dd b{font-family:var(--serif); font-size:19px; font-weight:700; display:block; line-height:1.55}
-.cv-row dd span{font-size:15.5px; color:var(--soft); line-height:1.8; display:block; margin-top:4px}
-
-/* 联系 */
-.closing{text-align:center; padding:6px 0 10px}
-.closing p{
-  font-family:var(--serif); font-size:clamp(20px,2.4vw,24px); line-height:1.8; font-weight:500;
-  margin:0 0 24px; color:var(--ink); text-wrap:balance;
-}
-.closing .links{letter-spacing:.12em}
-.contact{
-  display:grid; grid-template-columns:1.55fr 1fr 1fr; gap:12px;
-  margin:4px 0 22px; text-align:left;
-}
-.c-item{
-  position:relative; padding:14px 16px 13px; border:1px solid var(--line); border-radius:6px;
-  display:flex; flex-direction:column; gap:2px; min-width:0;
-  transition:border-color .2s;
-}
-.c-item:hover{border-color:var(--green)}
-.c-item .k{font-size:13px; letter-spacing:.16em; color:var(--tan); font-weight:600}
-.c-item .v{
-  font-family:var(--mono); font-size:14.5px; color:var(--ink); border-bottom:0;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-}
-.c-item a.v:hover{color:var(--green)}
-.c-item .copy{
-  position:absolute; top:11px; right:10px; padding:1px 8px; border:1px solid var(--line); border-radius:4px;
-  background:none; color:var(--muted); font:12.5px/1.6 var(--sans); letter-spacing:.06em; cursor:pointer;
-  transition:color .2s, border-color .2s;
-}
-.c-item .copy:hover{color:var(--green); border-color:var(--green)}
-.c-item .copy.done{color:var(--green); border-color:var(--green)}
+.two{display:grid; grid-template-columns:216px 1fr; gap:10px 40px; border-top:1px solid var(--line); padding-top:36px; margin-bottom:46px}
+.two .st{font-family:var(--serif); font-size:24px; line-height:1.4; font-weight:700; margin:0}
+.two h3{font-size:14px; letter-spacing:.1em; color:var(--tan); font-weight:600; margin:0 0 4px}
+.two h3:not(:first-child){margin-top:30px}
+.two p{margin:0 0 14px; color:var(--soft); font-size:16.5px; line-height:1.9}
+.two .aside{font-size:15px; color:var(--muted)}
+.list,.asks{list-style:none; margin:0; padding:0}
+.list li{display:flex; align-items:baseline; gap:20px; border-bottom:1px solid var(--line)}
+.list a{flex:1; display:block; padding:11px 0; border-bottom:0}
+.list a:hover{border-bottom:0; color:inherit}
+.list b{display:block; font-family:var(--serif); font-size:17.5px; line-height:1.55; transition:color .2s}
+.list a:hover b{color:var(--green)}
+.list span{display:block; font-size:15px; line-height:1.75; color:var(--muted)}
+.list time{font-family:var(--num),var(--mono); font-size:14.5px; color:var(--muted); white-space:nowrap}
+.asks li{display:flex; align-items:center; justify-content:space-between; gap:10px 24px; padding:13px 0; border-bottom:1px solid var(--line)}
+.asks span{font-family:var(--serif); font-size:17.5px; line-height:1.75}
+.asks .say{flex:none; background:none; color:var(--green); font-size:14px; padding:3px 13px}
+.asks .say:hover{background:var(--green-soft); color:var(--green)}
+.two .cv{margin-top:20px}
+.reach{display:grid; grid-template-columns:1fr 1fr; gap:10px 36px; margin:24px 0 0; font-size:15.5px}
+.reach div{display:flex; gap:14px; align-items:baseline; min-width:0}
+.reach dt{color:var(--muted); font-size:14px; flex:0 0 52px}
+.reach dd{margin:0; min-width:0; overflow-wrap:anywhere}
+.reach .copy:hover,.reach .copy.done{color:var(--green); border-color:var(--green)}
+@media (max-width:900px){.case{grid-template-columns:1fr}.case .fig{max-width:420px}.two{grid-template-columns:1fr}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.asks li{flex-direction:column; align-items:flex-start}.lead-in{margin-top:40px}.reach{grid-template-columns:1fr}.case{padding:30px 0}.opening{margin-top:20px}.list time{display:none}}
 
 /* 文章页 */
 h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bottom:14px}
@@ -529,33 +422,19 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
   .lang{position:static; justify-content:center; margin-top:14px}
   .masthead nav{flex-wrap:wrap; padding:10px 0; font-size:14px; letter-spacing:.08em}
   .masthead nav a{padding:4px 12px}
-  .available{padding:11px 14px; font-size:15px}
-  h1.hero{font-size:38px}
-  .statement{font-size:19px}
-  .hero-text{font-size:16.5px}
-  .entry .head{flex-wrap:wrap; column-gap:12px; row-gap:2px}
-  .entry .no{flex-basis:auto}
-  .entry .when{order:3; flex-basis:100%; font-size:14px}
-  .entry .desc,.entry .more,.kind,.entry .lead,.entry .points{margin-left:0}
-  .entry .desc{font-size:16px}
-  .cv-row{grid-template-columns:1fr; gap:4px}
-  .contact{grid-template-columns:1fr}
-  .repos ul{grid-template-columns:1fr}
-  .cv-row dt{padding-top:0}
   .body{font-size:17px}
   .body table{display:block; overflow-x:auto}
   .pager{grid-template-columns:1fr}
   .pager a + a{border-left:0; border-top:1px solid var(--line); padding-left:6px; text-align:left}
 }
 @media print{
-  .topline,.masthead nav,.foot,.back,.pager,.links,.lang,.dotfield,.progress,.toc,.radar,.rd-bubble,.totop{display:none}
+  .topline,.masthead nav,.foot,.back,.pager,.links,.lang,.dotfield,.progress,.toc,.totop{display:none}
   body{background:#fff; color:#000}
   main{padding-top:0}
   section{margin-bottom:32px}
   #app{padding-top:16px}
   a{color:#000; border-bottom:0}
-  .available{background:none}
-  .entry,.cv-row,.pager{border-color:#999}
+  .pager{border-color:#999}
 }
 </style>
 </head>
@@ -576,33 +455,23 @@ h2.sec.post-title{font-size:clamp(30px,4.4vw,40px); line-height:1.3; margin-bott
 
 <script>
 const POSTS = [
-  {file:"2026-11-09-academic-tikz-merge", title:"Skills 花样众多，损耗的是注意力，边际效益会下降", title_en:"Too Many Skills, Less Attention: Why Marginal Returns Fall", date:"2026-11-09", series:"AI 产品", series_en:"AI Products"},
-  {file:"2026-11-10-context-budget", title:"溢出的上下文，会损坏模型的智力吗", title_en:"Does Overflowing Context Damage a Model's Intelligence?", date:"2026-11-10", series:"AI 产品", series_en:"AI Products"},
-  {file:"2026-11-12-ai-security", title:"AI 把攻防的时间差压到了小时级", title_en:"AI Has Compressed the Attack and Defence Gap to Hours", date:"2026-11-12", series:"AI 产品", series_en:"AI Products"},
-  {file:"2026-11-14-ai-sentinel", title:"AI 哨兵该站在哪：安全正在从一次付费变成按次付费", title_en:"Where Should an AI Sentinel Stand: Security Moves to Per-Request Cost", date:"2026-11-14", series:"AI 产品", series_en:"AI Products"},
-  {file:"2026-11-18-knowledge-leverage", title:"懂到底层，就能撬动更多资源吗", title_en:"Does Deeper Knowledge Buy More Leverage?", date:"2026-11-18", series:"AI 产品", series_en:"AI Products"},
-  {file:"2026-12-03-fin-role-harness", title:"金融垂域 Agent 的强化：Harness、RAG 与知识图谱的角色化属性", title_en:"Strengthening Financial Agents: The Role-Centric Layer Across Harness, RAG and Knowledge Graphs", date:"2026-12-03", series:"AI 产品", series_en:"AI Products"},
-  {file:"2026-03-26-verifier-burden", title:"AI 越强，你反而越累", title_en:"Why Stronger AI Leaves You More Tired", date:"2026-03-26", series:"和 AI 协作的方式", series_en:"Working with AI", draft:false},
-  {file:"2026-03-24-n8n-chatbi-firewall", title:"让 AI 查数据库，它却先改写了我的指令", title_en:"I Asked AI to Query a Database and It Rewrote My Instruction First", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
-  {file:"2026-03-24-notion-block-model", title:"Notion 为什么值 110 亿美元", title_en:"Why Notion Is Worth $11 Billion", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
-  {file:"2026-03-24-vibe-design-moat", title:"Vibe Design 普及之后，护城河在哪", title_en:"After Vibe Design, Where Does the Moat Sit?", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
+  {file:"2026-11-09-academic-tikz-merge", sub:"把三个功能重复的画图技能合成一个", title:"Skills 花样众多，损耗的是注意力，边际效益会下降", title_en:"Too Many Skills, Less Attention: Why Marginal Returns Fall", date:"2026-11-09", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-10-context-budget", sub:"技能装得越多，能用上的越少", title:"溢出的上下文，会损坏模型的智力吗", title_en:"Does Overflowing Context Damage a Model's Intelligence?", date:"2026-11-10", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-12-ai-security", sub:"从币安 63 亿被盗，到网安行业的黑色十月", title:"AI 把攻防的时间差压到了小时级", title_en:"AI Has Compressed the Attack and Defence Gap to Hours", date:"2026-11-12", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-14-ai-sentinel", sub:"从几起安全公司收购说起", title:"AI 哨兵该站在哪：安全正在从一次付费变成按次付费", title_en:"Where Should an AI Sentinel Stand: Security Moves to Per-Request Cost", date:"2026-11-14", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-11-18-knowledge-leverage", sub:"多学一层，和能推动更多事是两回事", title:"懂到底层，就能撬动更多资源吗", title_en:"Does Deeper Knowledge Buy More Leverage?", date:"2026-11-18", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-12-03-fin-role-harness", sub:"同一家公司在不同合同里身份不一样，AI 得先分清", title:"金融垂域 Agent 的强化：Harness、RAG 与知识图谱的角色化属性", title_en:"Strengthening Financial Agents: The Role-Centric Layer Across Harness, RAG and Knowledge Graphs", date:"2026-12-03", series:"AI 产品", series_en:"AI Products"},
+  {file:"2026-03-26-verifier-burden", sub:"内容越完整，核对起来越费时间", title:"AI 越强，你反而越累", title_en:"Why Stronger AI Leaves You More Tired", date:"2026-03-26", series:"和 AI 协作的方式", series_en:"Working with AI", draft:false},
+  {file:"2026-03-24-n8n-chatbi-firewall", sub:"用 n8n 搭 ChatBI 时踩到的一个安全盲区", title:"让 AI 查数据库，它却先改写了我的指令", title_en:"I Asked AI to Query a Database and It Rewrote My Instruction First", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
+  {file:"2026-03-24-notion-block-model", sub:"它跟 Jasper 差在数据怎么存", title:"Notion 为什么值 110 亿美元", title_en:"Why Notion Is Worth $11 Billion", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
+  {file:"2026-03-24-vibe-design-moat", sub:"做产品变容易以后，优势来自哪里", title:"Vibe Design 普及之后，护城河在哪", title_en:"After Vibe Design, Where Does the Moat Sit?", date:"2026-03-24", series:"AI 产品", series_en:"AI Products", draft:false},
 ];
 POSTS.sort((a, b) => b.date.localeCompare(a.date));
 /* 草稿不在首页露出：列表、篇数、上下篇翻页、雷达图链接都只用已发布的 */
 const PUB = POSTS.filter(p => !p.draft);
 
-/* 其余公开仓库：首页只列一行简介 */
-const REPOS = [
-  {name:"research-topic-gate", zh:"研究动手前的选题判决：可行性、创新性、学科定位，输出一页《选题判决书》的 AI 技能包", en:"An AI skill that rules on a research topic's feasibility, novelty and discipline fit before work starts"},
-  {name:"literature-access-skills", zh:"文献与数据获取技能集：校内数据库访问、多引擎检索、DOI 批量下载全文、Zotero 归档", en:"Skills for literature access: campus databases, multi-engine search, DOI batch download, Zotero filing"},
-  {name:"github-profile-blocks", zh:"手绘风明暗双版 GitHub 主页区块、雷达图与时间线，一条命令发布", en:"Hand-drawn light/dark GitHub profile blocks, radar charts and timelines, published in one command"},
-  {name:"education-ecommerce-sql-analysis", zh:"教育管理与电商交易场景的 SQL 建模、复杂查询与性能优化练习", en:"SQL modelling, complex queries and tuning for education and e-commerce scenarios"},
-  {name:"steam-reviews-analysis", zh:"Steam 游戏评论情感分析：爬取、文本预处理、特征工程到模型评估", en:"Steam review sentiment analysis, from scraping and preprocessing to model evaluation"},
-  {name:"audio_review_analysis", zh:"亚马逊音频产品评论的方面级情感分析，附 Streamlit 可视化", en:"Aspect-level sentiment analysis of Amazon audio reviews, with a Streamlit dashboard"},
-  {name:"product-lifecycle-prediction", zh:"深度学习做产品生命周期与销售时序预测，M5 / WRMSSE 风格评估（课程项目）", en:"Deep-learning product lifecycle and sales forecasting with M5 / WRMSSE-style evaluation (course project)"}
-];
-const GH_ICON = '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
-const isRepo = link => /^https:\/\/github\.com\/Eastr5\/[^/]+/.test(link);
+/* 小工具与练习仓库：只在“关于”里列名字 */
+const REPOS = ["skill-router-v3","academic-tikz","research-topic-gate","literature-access-skills","github-profile-blocks"];
 
 const CONTACT = {
   email: ["2026212853", "email.cufe.edu.cn"].join("@"),
@@ -612,95 +481,105 @@ const CONTACT = {
 
 const I18N = {
   en: {
-    nav:[["About","#about"],["Work","#work"],["Writing","#writing"],["Background","#experience"],["GitHub","https://github.com/Eastr5"]],
+    nav:[["On my mind","#work"],["Written","#writing"],["Help me out","#open"],["About","#about"]],
     heroName:"Shawn Zhang", heroAlt:"张世昌",
-    statement:'AI product manager. I care more about <span class="hl">what a feature should do, and how we would know it worked</span>, than about what a model can do.',
-    bio1:"I am a master's student in Industrial Economics at the Central University of Finance and Economics, on the Digital Finance track, graduating in 2028. My undergraduate degree was in E-Commerce with a focus on business intelligence. From April to July 2026 I was an algorithm product manager on the AI platform team at AVIA (AviaGames), a US-funded mobile games company, working on overseas user acquisition.",
-    bio2:"Most of my work sits between a business question and a working system. I try to strip a surface request down to the real one, decide which parts belong to the model and which do not, and set up a way to tell whether the result is any good. I write about those decisions and build small, zero-install tools on the side.",
-    availabilityLabel:"AVAILABILITY", availability:'<span class="flag">OPEN TO INTERNSHIPS</span> as an AI product manager, on finance and economics related products or on pure AI products · MSc graduating 2028<a class="cv-dl" href="assets/resume-zhangshichang.pdf" target="_blank" rel="noopener">Résumé PDF (Chinese)</a>',
-    facts:["BEIJING, CHINA","CUFE · MSc 2028","AI PM · FINANCE / ECONOMY OR PURE AI"],
-    nowLabel:"NOW", now:"Just finished a 90-sample evaluation of three live financial customer-service agents; the report and redesign proposal are public (project 01 below).",
-    focusLabel:"FOCUS", focus:["Financial Agents","RAG","Evals","Agent Systems","SQL · Python"],
-    sec:[["ABOUT",""],["WORK & INTERNSHIP","Projects and internship"],["WRITING","AI Notebook"],["BACKGROUND","The short version"],["CONTACT",""]],
-    writingNote:"#N# essays, written in Chinese. Titles below are translated; articles open in the original language.",
-    projects:[
-      {name:"Financial customer-service agents, tested", year:"2026.12 · FINANCE AGENTS", lead:"Can the live customer-service agents of Du Xiaoman, Douyin Yuefu and Alipay resolve users' problems on their own? I tested them, traced the gaps and proposed a redesign.", points:["Used **self-service resolution** as the core metric; 30 questions covered both preset-card follow-ups and free-form input (including multi-turn switching and high-risk compliance cases), with 90 labelled samples.","Resolution rates were **3.3% / 10.0% / 83.3%**. The gap came from architecture, not wording: FAQ and rule cards are stable but miss compound questions, while the unified agent covers the most and fails mainly in generation.","Redesign: rules intercept high-risk requests, interest and fees always go through a calculator tool, and hand-offs carry the user's words and intent, with 8 release metrics. Report in Chinese."], more:"Read the report →", link:"reports/fin-cs-agent-eval/"},
-      {name:"AVIA · AI platform internship", year:"2026.04–07 · INTERNSHIP", lead:"Algorithm product manager on overseas user acquisition.", points:["VIP user tags: split recall needs into best contact time, declining activity and churn risk, wrote the PRD and aligned business, algorithm and data teams; the contact-time tag shipped across **millions of user records**.","Data-driven scoping: the first release covered only 63%, and 88.5% of the missing users had been inactive for over a year, so the population was redefined; quiet spells differ **about 8.5x** between VIP tiers, so per-user baselines replaced a uniform threshold.","Creative Agent: from a Dify prototype to a **multi-agent workflow orchestration (dispatcher + business expert agents)** on FastAPI, working end to end up to ad-creation preview; real delivery has not shipped.","Also ran a payback attribution study across 9 products and 40 weeks, and designed an L1–L3 user tagging system."]},
-      {name:"Qwen4-Max long-context evaluation", year:"2026.11 · MODEL EVALS", lead:"Context is a budget, not a container: does a model that reads more and thinks more lose focus and pick the wrong tool?", points:["Built a 38-question tool-selection task and varied history length (up to 900K tokens), thinking mode and a conflicting announcement: 14 runs, about 300M tokens.","Length alone did not hurt, with 84–95% accuracy up to 900K tokens, but one 74-token stale announcement that contradicted the tool list cut accuracy from about 90% to **24–37%**; turning thinking on cut another 10–13 points.","Takeaway for financial agents: current configuration should override history, with a hand-off on conflict. The report passed Qwen's official review."], more:"GitHub ↗", link:"https://github.com/Eastr5/qwen4max-context-evals"},
-      {name:"FinRoleRAG · financial knowledge-base QA", year:"2026.10–11 · FINANCE RAG", lead:"Stopping a finance RAG system from answering with the wrong company's or the wrong day's announcement.", points:["On 400 real A-share pledge, freeze and buyback announcements, a standard hybrid retrieval + reranker baseline ranked the target first only 65.3% of the time, because chunks lose the company name and date.","Back-filling that metadata lifted it to 90.7%; a dual-channel rerank scoped to the same company and date reached **99.3%**, with the same prompt and Top-5 budget.","Held up on a 1,000-chunk bilingual contract set; also found the model dropping zeros when copying large unformatted share counts."], more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
-      {name:"skill-router-v3", year:"2026 · OPEN SOURCE", desc:"A zero-install MCP-Skill-Tool router. One plain Markdown SKILL.md lets a model pick among skills, MCP servers and tools. I built a 38-case eval set; Top-1 is 86.7%, with methodology and variance documented in the README.", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
-      {name:"academic-tikz", year:"2025 · OPEN SOURCE", desc:"Merged three overlapping TikZ diagram skills into a single entry point, keeping every template, script and recipe, and redesigning only the routing.", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
+    tag:"Research notes on finance and AI", title:"Hi, I'm Shawn",
+    intro:["First-year master's student in industrial economics at CUFE, Beijing. This term I wrote a research report on loans for computing power and tested the AI customer service of three finance apps.","This page holds my recent research and notes. I would also like to meet people working in banking, industry research and AI products. If you have a view on any of these, please leave a comment."],
+    cards:[["Lately",["Finals","Finished the computing-power report","Careers work for the graduate union"],"Updated 30 December"],["Happy to talk about",["Financing computing power","AI customer service in finance apps","Using AI for research"],""],["Would love to ask you",["What happens to repossessed equipment","How AI permissions are handled at work","How to give a good talk"],""]],
+    statement:"Questions I have been thinking about", stateNote:"Key", key:["dashed: what I first thought it relied on","green: what it actually relies on"],
+    sec:["On my mind","Written","Help me out","About"],
+    cases:[
+      {id:"loan", q:"What pays back a loan for computing power?", beam:"The loan gets repaid", fake:["Receivables","Subsidiary equity","Equipment value","Parent guarantee"], real:["Who pays, how long"],
+       text:"A listed toy maker moved into computing power and raised over four billion yuan within months. At first I thought the security was ample: receivables, subsidiary equity, equipment and a parent guarantee. On a closer look, the value of all four depends on whether the same customers pay on time.",
+       think:"Equipment prices move too. I had thought the RTX 4090 never dropped; it reached 27,000 yuan in June and was back at 14,000 by early December.",
+       ask:"Have you worked on loans like this? What usually happens to repossessed equipment?", more:"See the map", link:"reports/compute-credit/"},
+      {id:"agent", q:"Which AI customer service actually works?", beam:"Solved on the spot", fake:["Standard answers","Rule cards"], real:["Account data","Rules for high risk"],
+       text:"Same 30 questions. Du Xiaoman got 1 fully right in one go, Douyin Yuefu 3, Alipay 25. Alipay can look up your bills and agreements, while the other two rely mainly on standard answers. Alipay also makes mistakes: it worked out 150 yuan of interest as 75.",
+       think:"One question described a fake agent asking me to move money to a “safe account”. One app replied that there was no need to worry and it was safe to use. This was one account over two days, so it is not a ranking.",
+       ask:"Which app's AI customer service have you used? How was it?", more:"Read the test", link:"reports/fin-cs-agent-eval/"},
+      {id:"firewall", q:"Told to change a database, why didn't the AI?", beam:"No accidental writes", fake:["Prompt rules","Model restraint"], real:["Read-only access","Rule check"],
+       text:"I built a small tool for querying a database in Chinese. To test the firewall, I told it to set every refund order to CANCELLED. The firewall did not trigger and I got a list of refund orders: the model had turned the change into a query by itself.",
+       think:"Another model might act differently, so the database account should be read-only.",
+       ask:"Does AI connect to live data where you work? How are permissions handled?", more:"Read the note", link:"?post=2026-03-24-n8n-chatbi-firewall"},
+      {id:"coverage", q:"Only 63% covered. What about the rest?", beam:"The coverage rate is sound", fake:["Is the data complete"], real:["Who belongs in it"],
+       text:"At AVIA we tagged VIP users with the best time to reach them. The first version covered only 63%, which looked like a data problem. Among the users left out, nearly nine in ten had stopped playing long ago, with 440 days since their last login on average.",
+       think:"So when coverage looks low, check who is in the denominator first.",
+       ask:"How long without a login do you count as churn?"},
+      {id:"leverage", q:"Does knowing more let you move more things?", beam:"Getting something moving", fake:["Knowing more"], real:["Position and mandate"],
+       text:"I used to think that learning front-end would let me move front-end work, and that back-end, databases and hardware would extend that further. Chips changed my mind: one tape-out costs millions and cannot be undone, and understanding it would not make the decision mine.",
+       think:"It may also work the other way round: the position comes first, then the chance to learn.",
+       ask:"Have you seen a counterexample?", more:"Read the note", link:"?post=2026-11-18-knowledge-leverage"}
     ],
-    moreRepos:"More on GitHub",
-    cv:[
-      {when:"APR – JUL 2026", what:"AVIA (AviaGames) · AI platform team", desc:"Algorithm product manager, overseas user acquisition"},
-      {when:"MSC 2028", what:"Central University of Finance and Economics", desc:"Industrial Economics, Digital Finance track · recommended admission"},
-      {when:"BSC", what:"Central University of Finance and Economics", desc:"E-Commerce, Business Intelligence track"}
+    exps:[
+      {name:"Qwen4-Max long-context test", d:"900K tokens of history didn't confuse it. One stale 74-token announcement did: accuracy fell from about 90% to 24–37%.", link:"https://github.com/Eastr5/qwen4max-context-evals"},
+      {name:"FinRoleRAG", d:"Ask about company A's filing, get company B's. Splitting the documents had cut off names and dates. With those put back and used for re-ranking, the first hit was right 99.3% of the time, up from 65.3%.", link:"https://github.com/Eastr5/FinRoleRAG"}
     ],
-    closing:"If you are hiring for an AI product internship in finance, economics or pure AI, or want to talk about skills governance, I would be glad to hear from you.",
-    contactLinks:'<a href="assets/resume-zhangshichang.pdf">Résumé (PDF, Chinese)</a> · <a href="https://github.com/Eastr5/blog">Blog source</a>',
-    radarLabel:"Where an AI PM's focus shifts",
-    radarNote:"A shift of emphasis by role, not a capability score",
-    radarAlt:"Radar comparing the relative emphasis of a general PM and an AI PM across five dimensions: true needs, resourcing, systems, harness and boundaries. It shows a shift of emphasis, not a capability score.",
-    radarLegend:["General PM","AI PM (hatched)"],
-    radarHint:"Hover near an axis to see what I mean by it",
-    radarAxes:[
-      {k:"True needs", d:"Strip a surface request down to the problem that actually needs solving. This is core product work, and general PMs are already strong here."},
-      {k:"Resourcing", d:"Line up algorithms, data and the business, and sequence who does what. AI products add one more call: what goes to the model and what stays with rules and people. Still core product work."},
-      {k:"Systems", d:"Know how data flows, how interfaces are called and where the system breaks. Digging deeper does not buy authority; it makes a plan hold up in engineering and lets you talk with engineers on equal terms. Equally important for general and AI PMs.", links:[{post:"2026-11-18-knowledge-leverage", title:"Does Deeper Knowledge Buy More Leverage? (in Chinese)"}]},
-      {k:"Harness", d:"Most of the extra weight sits here: write prompts as specs, build an eval set to tell whether a change helped or hurt, keep rules and validation in code, and leave only open generation and routing to the model.", links:[{post:"2026-03-26-verifier-burden", title:"Why Stronger AI Leaves You More Tired (in Chinese)"}]},
-      {k:"Boundaries", d:"Write down the delivery boundary first, and never imply a mock demo is ready to scale. In the AI era security has to be a product requirement from day one: attackers already use AI to shrink the gap from disclosure to exploit to hours, and the AI tools wired into your own systems can become the way in, so grant them permissions as you would an untrusted insider.", links:[{post:"2026-11-12-ai-security", title:"AI Has Compressed the Attack and Defence Gap to Hours (in Chinese)"},{post:"2026-11-14-ai-sentinel", title:"Where Should an AI Sentinel Stand (in Chinese)"}]}
-    ],
+    expLabel:"Experiments", noteLabel:"Written after talking with AI, in Chinese",
+    open:["How much have banks lent for computing power? I couldn't find a public number.","What does a repossessed GPU sell for? I found plenty of asking prices and not one actual sale.","One AI call passes through several resellers and each books it as business. How should that be counted?","AI just changed hundreds of things in one go. How do you undo it?"],
+    openNote:"", know:"Answer",
+    about:["I did e-commerce at the same university before this. My two internships had nothing in common: the summer of 2024 in the office of a provincial finance department, doing seating plans and records, and April to July 2026 at AVIA, a mobile games company, tagging users. I also look after careers information for my school's graduate union.","I like hip-hop."],
+    tools:"Small tools I made for fun",
+    wx:"Add me on WeChat, eastr5, and say you came from this page.",
+    reply:"Comment", share:"Share", shared:"Link copied",
+    cm:{name:"Name (optional)", send:"Post", sending:"Sending", anon:"Visitor", me:"Shawn", wait:"Public after review", done:"Received. It will appear after review.", short:"Please write something first.", links:"Too many links, please remove some.", busy:"Too many posts at once, please try again in a few minutes.", fail:"That did not go through. You can reach me on WeChat: eastr5.", more:"Show all"},
+    dlg:{title:"Leave a message", ph:"Your thoughts", name:"Name (optional)", copy:"Copy for WeChat", copied:"Copied. My WeChat ID is eastr5", mail:"Send by email", close:"Close", note:"Nothing is sent automatically.", empty:"Please write something first.", from:"From your page"},
+    postTalk:"Comments",
+    resume:'<a href="assets/resume-zhangshichang.pdf" target="_blank" rel="noopener">There is a proper résumé too (PDF, Chinese)</a>',
     toTop:"Back to top",
     contactLabels:{email:"Email", wechat:"WeChat", github:"GitHub", copy:"Copy", copied:"Copied"},
-    count:"essays", back:"← BACK TO HOME", older:"← OLDER", newer:"NEWER →",
+    back:"← BACK TO HOME", older:"← OLDER", newer:"NEWER →",
     minRead:"min read", draft:"Draft", chinese:"Chinese", chineseNotice:"This essay is written in Chinese.",
     footName:"SHAWN ZHANG · 张世昌",
     notFound:"Essay not found", loadFail:"Could not load the essay."
   },
   zh: {
-    nav:[["关于","#about"],["项目与实习","#work"],["写作","#writing"],["经历","#experience"],["GitHub","https://github.com/Eastr5"]],
+    nav:[["最近在想","#work"],["笔记","#writing"],["想请教","#open"],["关于我","#about"]],
     heroName:"张世昌", heroAlt:"Shawn Zhang",
-    statement:'AI 产品经理。比起模型能做什么，我更在意<span class="hl">一个功能该不该做，以及上线后用什么判断它有效</span>。',
-    bio1:"中央财经大学电子商务本科（商务智能方向），校内推免至产业经济学硕士（数字金融方向），2028 届。2026 年 4 月到 7 月，在 AVIA（AviaGames，美资手游公司）AI 中台做算法产品经理，负责海外投放。",
-    bio2:"做产品时我更在意两件事：把表面需求剥成真实需求，判断哪些交给模型、哪些不交；以及一个功能该不该做，上线后用什么判断它有效。业余时间把和 AI 的讨论整理成笔记，顺手做几个零安装的小工具。",
-    availabilityLabel:"求职意向", availability:'<span class="flag">寻找实习机会</span>，目标岗位 AI 产品经理，业务方向为金融经济相关或纯 AI 产品 · 2028 年硕士毕业<a class="cv-dl" href="assets/resume-zhangshichang.pdf" target="_blank" rel="noopener">下载简历 PDF</a>',
-    facts:["北京","中央财经大学 · 2028 届硕士","AI 产品经理 · 金融经济 / 纯 AI"],
-    nowLabel:"最近", now:"刚完成三款线上金融客服 Agent 的 90 条样本实测，报告与改造方案已公开（见下方项目 01）。",
-    focusLabel:"关注", focus:["金融 Agent","RAG","评测 · Evals","Agent 系统设计","SQL · Python"],
-    sec:[["关于",""],["项目与实习","项目以及实习经历"],["写作","AI 笔记簿"],["经历","简短版本"],["联系",""]],
-    writingNote:"共 #N# 篇，正文与标题均为中文。",
-    projects:[
-      {name:"金融客服 Agent 实测", year:"2026.12 · 金融 Agent", lead:"实测度小满、抖音月付、支付宝三款线上客服能否让用户自助解决问题，分析差距成因并提出改造方案。", points:["以**自助闭环率**为核心指标，30 道题覆盖预设卡片与自由输入两类入口（含多轮与高危合规），标注 90 条样本。","三家闭环率为 **3.3% / 10.0% / 83.3%**，差距来自架构而非话术：FAQ 与规则卡片稳定但接不住复合问题，统一 Agent 覆盖最广，错误集中在生成环节。","改造方案：高危问题先由规则拦截，利息费用一律走计算工具，转人工时带上原话与意图，配套 8 项上线验收指标。"], more:"阅读报告 →", link:"reports/fin-cs-agent-eval/"},
-      {name:"AVIA · AI 中台实习", year:"2026.04–07 · 实习", lead:"算法产品经理，负责海外投放。", points:["VIP 人群标签：把召回需求拆成触达时段、活跃度下降、流失风险三类，写 PRD 并组织业务、算法、数据三方对齐；触达时段标签已交付，覆盖**百万级用户记录**。","用数据定口径：首版覆盖率仅 63%，查明未覆盖者 88.5% 是一年以上未登录账号，推动重定人群池；高低等级 VIP 沉默天数相差**约 8.5 倍**，改用个人历史基线替代统一阈值。","一键创编 Agent：从 Dify 原型起步，定为**多 Agent 工作流编排（调度 Agent + 业务专家 Agent）**架构并迁移到 FastAPI，打通到广告创建预览，真实下发尚未上线。","另做过 9 款产品、40 周数据的回本模型归因，以及 L1–L3 用户行为标签分层。"]},
-      {name:"Qwen4-Max 长上下文评测", year:"2026.11 · 模型评测", lead:"上下文是预算，不是容器：模型读得越多、想得越多，会不会“失焦”选错工具？", points:["自建 38 题选工具任务，控制历史长度（最长 90 万 token）、思考开关、冲突公告等 4 个变量，共 14 组实验、约 3 亿 token。","长度不致失焦，90 万 token 内准确率保持在 84%–95%；但一条与工具清单矛盾的 74 token 过时公告，就让准确率从约 90% 跌到 **24%–37%**，开启思考后再降 10–13 个点。","金融 Agent 启示：让当前配置优先于历史记忆，冲突时转人工。报告通过千问官方评审。"], more:"GitHub ↗", link:"https://github.com/Eastr5/qwen4max-context-evals"},
-      {name:"金融知识库问答 FinRoleRAG", year:"2026.10–11 · 金融 RAG", lead:"解决银行与投研查公告时“张冠李戴”的问题：把别家公司或前几天的公告当成目标公告。", points:["在 400 份 A 股质押、冻结、回购公告上实测“混合检索 + 重排”基线，目标公告排首位的比例仅 65.3%，原因是切块后丢失公司名与日期。","入库回填公司名与日期后升至 90.7%，再改用同公司同日期优先的双通道重排，首位命中率达 **99.3%**，提示词与 Top-5 预算不变。","在 1,000 条中英合同库上复验同样有效；另发现模型抄写无千分位的大额股数时常漏零。"], more:"GitHub ↗", link:"https://github.com/Eastr5/FinRoleRAG"},
-      {name:"skill-router-v3", year:"2026 · 开源工具", desc:"零安装的 MCP-Skill-Tool 路由器。一个纯 Markdown 的 SKILL.md，让 AI 在自己的技能、MCP 和工具里选路。自建 38 条评测集，Top-1 86.7%，口径与波动都写在 README 里。", more:"GitHub ↗", link:"https://github.com/Eastr5/skill-router-v3"},
-      {name:"academic-tikz", year:"2025 · 开源工具", desc:"把三个互相抢触发的 TikZ 绘图技能合并成一个入口，模板、脚本与 recipes 全部保留，重新设计的是路由。", more:"GitHub ↗", link:"https://github.com/Eastr5/academic-tikz"}
+    tag:"金融与 AI 的研究笔记", title:"你好，我是张世昌",
+    intro:["在中财读产业经济学，研一。这学期写了一份算力贷款的研究报告，也测了三家金融 App 的 AI 客服。","这个主页放我最近的研究和笔记，也想借它认识一些做银行、行业研究和 AI 产品的朋友。对哪个话题有想法，欢迎留言。"],
+    cards:[["最近在忙",["期末复习","写完了算力报告","学院研会的就业工作"],"12 月 30 日更新"],["能跟你聊",["算力融资","金融 App 的 AI 客服","银行和互联网的招聘时间","用 AI 做研究"],""],["想跟你请教",["设备收回来以后怎么处置","单位里 AI 的权限怎么管","怎么做好一次展示"],""]],
+    statement:"最近在想的几个问题", stateNote:"图例", key:["虚线：起初以为的依靠","绿色：实际的依靠"],
+    sec:["最近在想","笔记","想请教","关于我"],
+    cases:[
+      {id:"loan", q:"算力贷款，靠什么还？", beam:"这笔贷款能还上", fake:["应收账款","子公司股权","设备残值","上市公司担保"], real:["谁付款付多久"],
+       text:"有家做玩具的上市公司转做算力，几个月融资四十多亿。我一开始觉得担保挺充足的，有应收账款、子公司股权、设备，还有上市公司担保。细看才发现，这几样的价值都取决于同一批客户能不能按时付款。",
+       think:"设备价格也不稳。我原以为 4090 一直没降过价，查了才知道 6 月到过 2.7 万，12 月初又回到 1.4 万。",
+       ask:"有做过这类业务的吗？设备收回来以后一般怎么处置？", more:"看机制图", link:"reports/compute-credit/"},
+      {id:"agent", q:"哪家的 AI 客服更能解决问题？", beam:"用户的问题当场解决", fake:["标准问答","规则卡片"], real:["读得到账户数据","高危问题先拦截"],
+       text:"同样 30 个问题，度小满一次答清 1 个，抖音月付 3 个，支付宝 25 个。支付宝能直接查到你的账单和协议，另外两家主要靠标准问答。不过支付宝也会算错，150 元的利息算成了 75 元。",
+       think:"有一道题问的是有人冒充客服、让我把钱转到安全账户怎么办，其中一家回复“您无需担心安全问题，可以放心使用”。这次只用一个账号测了两天，不能当排名看。",
+       ask:"你用过哪家的 AI 客服？体验怎么样？", more:"看实测", link:"reports/fin-cs-agent-eval/"},
+      {id:"firewall", q:"让 AI 改数据库，它为什么没改？", beam:"数据不会被误改", fake:["提示词约束","模型自觉"], real:["数据库只读","规则拦截"],
+       text:"我搭过一个用中文查数据库的小工具，测试时让它把退款订单全部改成 CANCELLED，想看防火墙会不会拦。结果防火墙没有触发，返回的是一张退款订单列表：模型自己把修改换成了查询。",
+       think:"换个模型就不一定这样了，所以数据库账号最好只给只读权限。",
+       ask:"你们单位会让 AI 直接连业务数据吗？权限怎么管？", more:"看这篇笔记", link:"?post=2026-03-24-n8n-chatbi-firewall"},
+      {id:"coverage", q:"只覆盖了 63%，剩下的人呢？", beam:"这个覆盖率可信", fake:["数据全不全"], real:["分母该算谁"],
+       text:"在 AVIA 实习时，我们给 VIP 用户打标签，算每个人什么时候联系最合适。第一版只覆盖了 63%，看着像数据有问题。查了没覆盖到的用户，将近九成是很久不玩的账号，平均 440 天没登录。",
+       think:"所以看到覆盖率低，要先确认分母算的是哪些人。",
+       ask:"你们一般把多久没登录的用户算作流失？"},
+      {id:"leverage", q:"懂得更多，就能推动更多事吗？", beam:"推动一件事", fake:["懂得比对方多"], real:["位置和授权"],
+       text:"我以前觉得，学会前端就能推动前端，再学后端、数据库、硬件，能推动的事会越来越多。后来想到芯片，流片一次几百万，做错了没法撤回，这种决定不会因为我懂就交给我。",
+       think:"也可能因果是反的，先有了那个位置，才有机会去弄懂。",
+       ask:"你见过反例吗？", more:"看这篇笔记", link:"?post=2026-11-18-knowledge-leverage"}
     ],
-    moreRepos:"更多 GitHub 项目",
-    cv:[
-      {when:"2026.04 — 2026.07", what:"AVIA（AviaGames）· AI 中台", desc:"算法产品经理，负责海外投放"},
-      {when:"2028 届 · 推免", what:"中央财经大学 · 产业经济学硕士", desc:"数字金融方向"},
-      {when:"本科", what:"中央财经大学 · 电子商务", desc:"商务智能方向"}
+    exps:[
+      {name:"Qwen4-Max 长上下文评测", d:"历史长到 90 万 token，准确率没有明显下降；加一条 74 token 的过时公告，准确率从 90% 左右降到 24%–37%。", link:"https://github.com/Eastr5/qwen4max-context-evals"},
+      {name:"FinRoleRAG", d:"检索公告时常把公司弄混，因为切分文档后丢了公司名和日期。补上这些信息并重新排序，首位命中率从 65.3% 升到 99.3%。", link:"https://github.com/Eastr5/FinRoleRAG"}
     ],
-    closing:"想聊金融经济场景或纯 AI 方向的 AI 产品，<br>或者 skills 治理，欢迎来信。",
-    contactLinks:'<a href="assets/resume-zhangshichang.pdf">简历 PDF</a> · <a href="https://github.com/Eastr5/blog">博客源仓库</a>',
-    radarLabel:"做 AI 产品，重心往哪移",
-    radarNote:"画的是岗位重心的迁移，不是能力打分",
-    radarAlt:"五维雷达图：比较通用 PM 与 AI PM 在需求穿透、资源编排、系统底层、Harness、边界安全五个维度上的相对侧重，画的是重心迁移，不是能力打分。",
-    radarLegend:["通用 PM","AI PM（斜线区域）"],
-    radarHint:"鼠标靠近某一维，看看我怎么理解它",
-    radarAxes:[
-      {k:"需求穿透", d:"把表面需求剥成真实需求：用户说要什么，和真正要解决什么，往往不是一回事。这是产品的基本功，传统 PM 在这一维本来就强。"},
-      {k:"资源编排", d:"拉通算法、数据和业务，排清楚谁先做、谁来做。做 AI 产品时还要多判断一层：哪些交给模型，哪些留给规则和人。同样是产品的基本功。"},
-      {k:"系统底层", d:"懂数据怎么流、接口怎么调、系统会在哪里坏。往下挖换来的不是调动权，而是方案在工程上站得住、能和工程师对上话。这一维传统 PM 和 AI PM 同样关键。", links:[{post:"2026-11-18-knowledge-leverage", title:"《懂到底层，就能撬动更多资源吗》"}]},
-      {k:"Harness", d:"AI PM 多出来的主要是这块：Prompt 当需求文档写，建测试集判断改好还是改坏；规则和校验留给代码，只把开放生成和路由交给模型。", links:[{post:"2026-03-26-verifier-burden", title:"《AI 越强，你反而越累》"}]},
-      {k:"边界安全", d:"先把交付边界写清楚，不拿 mock 演示暗示一键上量。AI 时代更要把安全当成需求前置：攻击侧已经用 AI 把披露到利用的窗口压到小时级，接进系统的 AI 工具本身也可能成为入口，权限要按“不可信的内部成员”来给。", links:[{post:"2026-11-12-ai-security", title:"《AI 把攻防的时间差压到了小时级》"},{post:"2026-11-14-ai-sentinel", title:"《AI 哨兵该站在哪》"}]}
-    ],
+    expLabel:"实验", noteLabel:"文章",
+    open:["银行的算力贷款一共有多少？我没有找到公开数据。","GPU 被处置时能卖多少钱？我只找到报价，没有找到成交价。","同一次 AI 调用经过几家公司，每家都计一次用量，应该怎么统计？","AI 一次改了几百处内容，怎么撤销比较好？"],
+    openNote:"", know:"回答",
+    about:["本科也在中财，读电子商务。实习去过财政厅办公室和手游公司 AVIA，前者做会务和台账，后者做用户标签。现在在学院研会负责就业信息。","平时喜欢听 Hip-hop。"],
+    tools:"做过的小工具",
+    wx:"微信 eastr5，加的时候说明从主页来。",
+    reply:"评论", share:"转发", shared:"链接已复制",
+    cm:{name:"昵称（可不填）", send:"发表", sending:"正在发送", anon:"访客", me:"张世昌", wait:"审核后公开", done:"已收到，审核后公开显示。", short:"请先写点内容。", links:"链接太多了，请删掉几个。", busy:"发得有点频繁，请过几分钟再试。", fail:"没有发送成功，可以加微信 eastr5 告诉我。", more:"查看全部"},
+    dlg:{title:"留言", ph:"写下你的看法", name:"昵称（可不填）", copy:"复制并用微信发送", copied:"已复制，微信号 eastr5", mail:"用邮件发送", close:"关闭", note:"内容不会自动发出。", empty:"请先写点内容。", from:"来自主页"},
+    postTalk:"评论",
+    resume:'<a href="assets/resume-zhangshichang.pdf" target="_blank" rel="noopener">简历 PDF</a>',
     toTop:"回到顶部",
     contactLabels:{email:"邮箱", wechat:"微信", github:"GitHub", copy:"复制", copied:"已复制"},
-    count:"篇", back:"← 返回主页", older:"← 上一篇", newer:"下一篇 →",
+    back:"← 返回主页", older:"← 上一篇", newer:"下一篇 →",
     minRead:"分钟", draft:"草稿", chinese:"中文", chineseNotice:"",
     footName:"张世昌 · Shawn Zhang",
     notFound:"文章不存在", loadFail:"正文加载失败。"
@@ -723,7 +602,6 @@ const T = () => I18N[LANG];
 function sechead(no, label){
   return `<div class="sechead"><span>${no}</span><span class="label">${label}</span><span class="line"></span></div>`;
 }
-function bold(x){ return esc(x).replace(/\*\*(.+?)\*\*/g, (m, w) => `<b${w.length <= 14 ? ' class="nw"' : ""}>${w}</b>`); }
 function postTitle(p){ return LANG === "en" ? p.title_en : p.title; }
 function seriesOf(p){ return LANG === "en" ? p.series_en : p.series; }
 
@@ -761,103 +639,82 @@ function renderFoot(){
     <p class="fm">${esc(t.footName)}</p>`;
 }
 
+/* 梁和柱：梁是“看上去成立的事”，虚柱是看上去在撑的，实柱是真正在撑的。手绘笔触，固定种子，每次一样 */
+function beamSVG(c, n){
+  const W = 400, H = 248, top = 58, gy = 224, rand = seeded(20261230 + n * 77), f = v => v.toFixed(1), en = LANG === "en";
+  const box = (x, y, w, h) => { const q = [[x,y],[x+w,y],[x+w,y+h],[x,y+h]]; return q.map((a, i) => sketchLine(a, q[(i+1)%4], rand, 2)).join(""); };
+  const all = [...c.fake.map(t => [t, 0]), ...c.real.map(t => [t, 1])], pw = 44, gap = (W - 56 - pw * all.length) / (all.length + 1);
+  // 实柱放在靠中间的位置，看起来才撑得住
+  const mid = Math.floor(c.fake.length / 2), order = c.real.length > 1 ? [all[c.fake.length], ...all.slice(0, c.fake.length), ...all.slice(c.fake.length + 1)] : [...all.slice(0, mid), all[all.length-1], ...all.slice(mid, -1)];
+  const pillars = order.map(([t, ok], i) => {
+    const x = all.length === 2 ? (ok ? (W - pw) / 2 : W * .74) : 28 + gap + i * (pw + gap), y = top + 2, h = gy - top - 3, cx = x + pw / 2, cy = y + h / 2, q = [[x,y],[x+pw,y],[x+pw,y+h],[x,y+h]];
+    const chars = [...t], st = Math.min(18, (h - 18) / chars.length);
+    const label = en ? `<text class="pt" transform="translate(${f(cx + 4.5)} ${f(cy)}) rotate(-90)" text-anchor="middle">${esc(t)}</text>`
+      : chars.map((ch, k) => `<text class="pt" x="${f(cx)}" y="${f(cy + (k - (chars.length - 1) / 2) * st + 5.5)}" text-anchor="middle">${esc(ch)}</text>`).join("");
+    return ok ? `<g class="pl real"><rect class="bg" x="${f(x)}" y="${f(y)}" width="${pw}" height="${f(h)}"/><path class="ha" d="${hachure(q, 6, -42, rand)}"/><path class="ol" d="${box(x, y, pw, h)}${box(x, y, pw, h)}"/>${label}</g>`
+      : `<g class="pl fake" style="--r:${(rand() * 5 + 2.5) * (i % 2 ? 1 : -1)}deg"><rect class="bg" x="${f(x)}" y="${f(y)}" width="${pw}" height="${f(h)}"/><path class="ol" d="${box(x, y, pw, h)}"/>${label}</g>`;
+  }).join("");
+  return `<svg class="beam" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.beam)}：${esc(T().key[0])} ${esc(c.fake.join("、"))}；${esc(T().key[1])} ${esc(c.real.join("、"))}">
+    <path class="ground" d="${sketchLine([6,gy],[W-6,gy],rand,3)}${sketchLine([14,gy+4],[W-20,gy+4],rand,3)}"/>${pillars}
+    <rect class="bg" x="18" y="16" width="${W-36}" height="${top-16}"/><path class="top" d="${box(18,16,W-36,top-16)}${box(18,16,W-36,top-16)}"/><text class="bt" x="${W/2}" y="${(16+top)/2+6}" text-anchor="middle">${esc(c.beam)}</text></svg>`;
+}
+
 function renderHome(instantReveal){
   const t = T();
-  document.title = LANG === "zh" ? "张世昌 · AI 产品经理 | 实习" : "Shawn Zhang · AI Product Manager | Internship";
-  const projs = t.projects.map((p,i) => {
-    const repo = isRepo(p.link);
-    return `
-    <article class="entry reveal">
-      <div class="head"><span class="no">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.name)}${repo ? `<span class="repo-mark" title="GitHub">${GH_ICON}</span>` : ""}</h3><span class="when">${esc(p.year)}</span></div>
-      ${p.points
-        ? `${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ""}<ul class="points">${p.points.map(x => `<li>${bold(x)}</li>`).join("")}</ul>`
-        : `<p class="desc">${esc(p.desc)}</p>`}
-      ${p.link ? `<div class="more"><a href="${p.link}"${repo ? ' target="_blank" rel="noopener"' : ""}>${repo ? GH_ICON : ""}${esc(p.more)}</a></div>` : ""}
-    </article>`;
-  }).join("");
-  const repos = `<div class="repos reveal">
-      <div class="repos-head">${GH_ICON}<span>${esc(t.moreRepos)}</span><span class="line"></span></div>
-      <ul>${REPOS.map(r => `<li><a href="https://github.com/Eastr5/${r.name}" target="_blank" rel="noopener"><span class="n">${esc(r.name)} ↗</span><span class="d">${esc(LANG === "en" ? r.en : r.zh)}</span></a></li>`).join("")}</ul>
-    </div>`;
-
-  const posts = PUB.map((p,i) => {
-    const no = String(PUB.length - i).padStart(2,"0");
-    return `<article class="entry reveal">
-      <a class="rowlink" href="?post=${p.file}&lang=${LANG}">
-        <div class="head"><span class="no">${no}</span><h3>${esc(postTitle(p))}</h3><span class="when">${fmtDate(p.date)}</span></div>
-        <span class="kind">${esc(seriesOf(p))} · ${t.chinese}${p.draft?' · <span class="draft">'+t.draft+'</span>':''}</span>
-      </a>
-    </article>`;
-  }).join("");
-
-  const cvs = t.cv.map(c => `<div class="cv-row"><dt>${esc(c.when)}</dt><dd><b>${esc(c.what)}</b><span>${esc(c.desc)}</span></dd></div>`).join("");
-
+  document.body.classList.add("home");
+  document.title = LANG === "zh" ? "张世昌 · 金融与 AI 的研究笔记" : "Shawn Zhang · Research notes on finance and AI";
+  const ext = l => l.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+  const href = l => l.startsWith("?") ? `${l}&lang=${LANG}` : l;
+  const cases = t.cases.map((c, i) => `
+    <article class="case reveal" id="t-${c.id}">
+      <div class="fig">${beamSVG(c, i)}</div>
+      <div class="txt"><h2>${esc(c.q)}</h2><p>${esc(c.text)}</p><p class="think">${esc(c.think)}</p>
+        <p class="ask">${esc(c.ask)}</p>
+        <div class="acts"><button type="button" class="say" data-topic="${esc(c.q)}" data-key="${c.id}" data-ph="${esc(c.ask)}">${esc(t.reply)}</button><button type="button" class="pass" data-id="${c.id}" data-topic="${esc(c.q)}">${esc(t.share)}</button>${c.link ? `<a href="${href(c.link)}">${esc(c.more)} →</a>` : ""}</div><div class="thread" data-thread="${c.id}"></div></div>
+    </article>`).join("");
+  const exps = t.exps.map(e => `<li><a href="${e.link}"${ext(e.link)}><b>${esc(e.name)} ↗</b><span>${esc(e.d)}</span></a></li>`).join("");
+  const posts = PUB.map(p => `<li><a href="?post=${p.file}&lang=${LANG}"><b>${esc(postTitle(p))}</b><span>${esc(LANG === "zh" ? p.sub || "" : "")}</span></a><time>${fmtDate(p.date).slice(0,7)}</time></li>`).join("");
   app.innerHTML = `
-  <section id="about" class="reveal">
-    <figure class="radar">
-      <figcaption><span class="t">${esc(t.radarLabel)}</span><span class="n">${esc(t.radarNote)}</span></figcaption>
-      ${radarSVG(t)}
-      <div class="legend"><span><i class="sw dash"></i>${esc(t.radarLegend[0])}</span><span><i class="sw"></i>${esc(t.radarLegend[1])}</span></div>
-      <p class="hint">${esc(t.radarHint)}</p>
-    </figure>
-    ${sechead("01", t.sec[0][0])}
-    <div class="available"><span class="k">${esc(t.availabilityLabel)}</span><span>${t.availability}</span></div>
-    <h1 class="hero">${esc(t.heroName)}</h1>
-    <p class="hero-latin">${esc(t.heroAlt)}</p>
-    <p class="statement">${t.statement}</p>
-    <p class="facts">${t.facts.map((f,i)=>(i?'<span class="s">/</span>':'')+esc(f)).join("")}</p>
-    <div class="hero-text"><p>${esc(t.bio1)}</p><p>${esc(t.bio2)}</p></div>
-    <p class="now"><span class="k">${esc(t.nowLabel)}</span>${esc(t.now)}</p>
-    <div class="focus"><span class="k">${esc(t.focusLabel)}</span>${t.focus.map(f=>`<span class="tag">${esc(f)}</span>`).join("")}</div>
+  <section class="opening reveal">
+    <p class="who">${esc(t.tag)}</p>
+    <h1>${esc(t.title)}</h1>
+    ${t.intro.map(x => `<p class="intro">${esc(x)}</p>`).join("")}
+    <div class="cards">${t.cards.map(([a, b, c]) => `<div><h2>${esc(a)}</h2><ul>${b.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${c ? `<small>${esc(c)}</small>` : ""}</div>`).join("")}</div>
+    <p class="wx">${esc(t.wx)}<button class="copy" type="button" data-copy="${CONTACT.wechat}">${esc(t.contactLabels.copy)}</button></p>
   </section>
-
-  <section id="work" class="reveal">
-    ${sechead("02", t.sec[1][0])}<h2 class="sec">${esc(t.sec[1][1])}</h2>${projs}${repos}
+  <section id="work"><div class="lead-in reveal"><h2>${esc(t.statement)}</h2>
+    <p class="key"><span>${esc(t.stateNote)}</span><span><i class="k0"></i>${esc(t.key[0])}</span><span><i class="k1"></i>${esc(t.key[1])}</span></p></div>${cases}</section>
+  <section id="writing" class="two reveal">
+    <h2 class="st">${esc(t.sec[1])}</h2>
+    <div><h3>${esc(t.expLabel)}</h3><ul class="list">${exps}</ul><h3>${esc(t.noteLabel)}</h3><ul class="list dated">${posts}</ul></div>
   </section>
-
-  <section id="writing" class="reveal">
-    ${sechead("03", t.sec[2][0])}<h2 class="sec">${esc(t.sec[2][1])}</h2>
-    <p class="section-note">${esc(t.writingNote.replace("#N#", PUB.length))}</p>${posts}
+  <section id="open" class="two reveal">
+    <h2 class="st">${esc(t.sec[2])}</h2>
+    <div><ul class="asks">${t.open.map((x, i) => `<li><span>${esc(x)}</span><button type="button" class="say" data-topic="${esc(x)}" data-key="q${i + 1}">${esc(t.know)}</button><div class="thread" data-thread="q${i + 1}"></div></li>`).join("")}</ul></div>
   </section>
-
-  <section id="experience" class="reveal">
-    ${sechead("04", t.sec[3][0])}<h2 class="sec">${esc(t.sec[3][1])}</h2><dl class="cv">${cvs}</dl>
-  </section>
-
-  <section id="contact" class="reveal">
-    ${sechead("05", t.sec[4][0])}<div class="closing"><p>${t.closing}</p>
-      <div class="contact">
-        <div class="c-item">
-          <span class="k">${esc(t.contactLabels.email)}</span>
-          <a class="v" href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a>
-          <button class="copy" type="button" data-copy="${CONTACT.email}">${esc(t.contactLabels.copy)}</button>
-        </div>
-        <div class="c-item">
-          <span class="k">${esc(t.contactLabels.wechat)}</span>
-          <span class="v">${esc(CONTACT.wechat)}</span>
-          <button class="copy" type="button" data-copy="${CONTACT.wechat}">${esc(t.contactLabels.copy)}</button>
-        </div>
-        <div class="c-item">
-          <span class="k">${esc(t.contactLabels.github)}</span>
-          <a class="v" href="https://github.com/${CONTACT.github}" target="_blank" rel="noopener">github.com/${esc(CONTACT.github)}</a>
-        </div>
-      </div>
-      <div class="links">${t.contactLinks}</div></div>
+  <section id="about" class="two reveal">
+    <h2 class="st">${esc(t.sec[3])}</h2>
+    <div>${t.about.map(x => `<p>${esc(x)}</p>`).join("")}
+      <p class="aside">${esc(t.tools)}${LANG === "zh" ? "：" : ": "}${REPOS.map(r => `<a href="https://github.com/Eastr5/${r}" target="_blank" rel="noopener">${r}</a>`).join(LANG === "zh" ? "、" : ", ")}</p>
+      <dl class="reach">
+        <div><dt>${esc(t.contactLabels.email)}</dt><dd><a href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a><button class="copy" type="button" data-copy="${CONTACT.email}">${esc(t.contactLabels.copy)}</button></dd></div>
+        <div><dt>${esc(t.contactLabels.wechat)}</dt><dd>${esc(CONTACT.wechat)}<button class="copy" type="button" data-copy="${CONTACT.wechat}">${esc(t.contactLabels.copy)}</button></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/${CONTACT.github}" target="_blank" rel="noopener">github.com/${esc(CONTACT.github)}</a></dd></div>
+      </dl><p class="aside cv">${t.resume}</p></div>
   </section>`;
-  bindRadar(t);
-  buildToc(["about","work","writing","experience","contact"].map((id,i) => {
-    const lab = t.sec[i][0];
-    return {el: document.getElementById(id), level: 2,
-            label: LANG === "en" ? lab.charAt(0) + lab.slice(1).toLowerCase() : lab};
-  }));
+  buildToc(["work","writing","open","about"].map((id, i) => ({el: document.getElementById(id), level: 2, label: t.sec[i]})));
+  loadComments();
   scheduleMotion(instantReveal);
+  // 从“转给朋友”的链接进来时，直接落到那个话题
+  const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if(at) requestAnimationFrame(() => at.scrollIntoView({block:"start", behavior:"auto"}));
 }
 
 async function renderPost(slug){
   const t = T();
   const idx = POSTS.findIndex(x => x.file === slug);
   const p = POSTS[idx];
-  if(!p){ document.title = LANG === "zh" ? "未找到 · 张世昌" : "Not Found · Shawn Zhang"; buildToc([]); app.innerHTML = `${sechead("00", t.sec[2][0])}<h2 class="sec">${esc(t.notFound)}</h2><a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`; return; }
+  if(!p){ document.title = LANG === "zh" ? "未找到 · 张世昌" : "Not Found · Shawn Zhang"; buildToc([]); app.innerHTML = `${sechead("00", t.sec[1])}<h2 class="sec">${esc(t.notFound)}</h2><a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`; return; }
   document.title = `${postTitle(p)} · ${LANG === "zh" ? "张世昌" : "Shawn Zhang"}`;
   const pidx = PUB.indexOf(p);
   const no = pidx >= 0 ? String(PUB.length - pidx).padStart(2,"0") : "··";
@@ -896,10 +753,12 @@ async function renderPost(slug){
     </div>
     ${picture?`<div class="hero-img">${picture[0]}</div>`:""}
     <div class="body">${body}</div>
+    <div class="acts end"><span>${esc(t.postTalk)}</span><button type="button" class="say" data-topic="${esc(postTitle(p))}" data-key="${p.file}">${esc(t.reply)}</button></div><div class="thread" data-thread="${p.file}"></div>
     ${pager}
     <a class="back" href="?lang=${LANG}">${esc(t.back)}</a>`;
   buildToc([...app.querySelectorAll(".body h2, .body h3")].map(h =>
     ({el: h, label: h.textContent.trim(), level: h.tagName === "H3" ? 3 : 2})));
+  loadComments();
   scheduleMotion();
 }
 
@@ -920,13 +779,83 @@ document.addEventListener("click", async e => {
   b._t = setTimeout(() => { b.textContent = t.contactLabels.copy; b.classList.remove("done"); }, 1600);
 });
 
-/* 五维雷达：数值是“侧重”，不是打分。顺序：需求穿透、资源编排、系统底层、Harness、边界安全 */
-const RADAR = {ai:[.86,.77,.78,.91,.95], gen:[.96,.92,.78,.30,.65]};
-const RV = {w:360, h:282, cx:180, cy:150, r:108};
-function rpt(i, k){
-  const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
-  return [RV.cx + Math.cos(a) * RV.r * k, RV.cy + Math.sin(a) * RV.r * k];
+/* 评论：先审后显。COMMENT_API 留空时，按钮退回“复制到微信 / 发邮件” */
+const COMMENT_API = location.hostname === "127.0.0.1" ? "http://127.0.0.1:8766/comments" : "";
+let CM = {};
+const MINE = "site-comments-pending";
+const mine = () => { try{ return JSON.parse(localStorage.getItem(MINE)) || []; }catch(e){ return []; } };
+const saveMine = v => { try{ localStorage.setItem(MINE, JSON.stringify(v)); }catch(e){} };
+async function loadComments(){
+  if(!COMMENT_API) return;
+  try{
+    const list = (await (await fetch(COMMENT_API)).json()).comments || [], ids = new Set(list.map(c => c.id));
+    CM = {}; list.forEach(c => (CM[c.topic] = CM[c.topic] || []).push(c));
+    saveMine(mine().filter(c => !ids.has(c.id)));
+  }catch(e){}
+  document.querySelectorAll("[data-thread]").forEach(b => paintThread(b));
 }
+function paintThread(box, all){
+  const t = T().cm, key = box.dataset.thread, pub = CM[key] || [], list = [...pub, ...mine().filter(c => c.topic === key).map(c => ({...c, wait:1}))];
+  const day = n => { const d = new Date(n); return `${d.getMonth() + 1}.${d.getDate()}`; };
+  const show = all ? list : list.slice(-3), old = box.querySelector(".cl"); if(old) old.remove();
+  const btn = document.querySelector(`button.say[data-key="${key}"]`);
+  if(btn){ btn.dataset.lab = btn.dataset.lab || btn.textContent; btn.textContent = btn.dataset.lab + (pub.length ? " " + pub.length : ""); }
+  if(!list.length) return;
+  const ul = document.createElement("ul"); ul.className = "cl";
+  ul.innerHTML = (show.length < list.length ? `<li><button type="button" class="all">${esc(t.more)} ${list.length}</button></li>` : "") + show.map(c => `<li><b>${esc(c.name || t.anon)}</b><time>${day(c.at)}</time>${c.wait ? `<em>${esc(t.wait)}</em>` : ""}<p>${esc(c.text)}</p>${c.reply ? `<p class="re"><b>${esc(t.me)}</b>${esc(c.reply)}</p>` : ""}</li>`).join("");
+  const more = ul.querySelector(".all"); if(more) more.addEventListener("click", () => paintThread(box, true));
+  box.prepend(ul);
+}
+function openForm(btn){
+  const t = T().cm, key = btn.dataset.key, box = document.querySelector(`[data-thread="${key}"]`), had = box.querySelector("form");
+  if(had){ had.remove(); return; }
+  const f = document.createElement("form"); f.className = "cf"; f.noValidate = true;
+  f.innerHTML = `<textarea rows="3" maxlength="500"></textarea><div class="row"><input name="name" type="text" maxlength="20" autocomplete="nickname"><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="say">${esc(t.send)}</button></div><p class="st" role="status"></p>`;
+  const area = f.querySelector("textarea"), who = f.querySelector("[name=name]"), st = f.querySelector(".st"), go = f.querySelector("button");
+  area.placeholder = btn.dataset.ph || T().dlg.ph; area.setAttribute("aria-label", btn.dataset.topic); who.placeholder = t.name; who.setAttribute("aria-label", t.name);
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); const text = area.value.trim(); if(text.length < 2){ st.textContent = t.short; area.focus(); return; }
+    go.disabled = true; st.textContent = t.sending;
+    try{
+      const r = await fetch(COMMENT_API, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({topic:key, text, name:who.value.trim(), website:f.website.value})}), d = await r.json();
+      if(!d.ok) throw d.error;
+      if(d.id) saveMine([...mine(), {id:d.id, topic:key, text, name:who.value.trim(), at:d.at}]);
+      area.value = ""; st.textContent = t.done; paintThread(box, true);
+    }catch(err){ st.textContent = t[err] || t.fail; }
+    go.disabled = false;
+  });
+  box.append(f); area.focus();
+}
+
+/* 没有评论后台时的退路：写完复制去微信，或者用邮件发。没有后台，不点就不会发出去 */
+async function toClip(x){
+  try{ await navigator.clipboard.writeText(x); }
+  catch(err){ const ta = document.createElement("textarea"); ta.value = x; (document.querySelector("dialog[open]") || document.body).appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+}
+function openSay(topic, ph){
+  const d = T().dlg, old = document.querySelector("dialog.sayit"); if(old) old.remove();
+  const box = document.createElement("dialog"); box.className = "sayit"; box.setAttribute("aria-label", d.title);
+  box.innerHTML = `<form method="dialog"><button class="x" value="x" aria-label="${esc(d.close)}">×</button><h2>${esc(d.title)}</h2><p class="tp"></p>
+    <textarea rows="4" aria-label="${esc(d.title)}"></textarea><input type="text" autocomplete="name">
+    <div class="acts"><button type="button" class="say go">${esc(d.copy)}</button><button type="button" class="pass ml">${esc(d.mail)}</button></div><p class="st" role="status">${esc(d.note)}</p></form>`;
+  const q = x => box.querySelector(x), area = q("textarea"), who = q("input"), st = q(".st");
+  q(".tp").textContent = topic; area.placeholder = ph || d.ph; who.placeholder = d.name; who.setAttribute("aria-label", d.name);
+  const msg = () => { const v = area.value.trim(); if(!v){ st.textContent = d.empty; area.focus(); return ""; } return `【${topic}】\n${v}${who.value.trim() ? "\n—— " + who.value.trim() : ""}`; };
+  q(".go").addEventListener("click", async () => { const m = msg(); if(m){ await toClip(m); st.textContent = d.copied; st.classList.add("ok"); } });
+  q(".ml").addEventListener("click", () => { const m = msg(); if(m) location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(d.from + "：" + topic)}&body=${encodeURIComponent(m)}`; });
+  box.addEventListener("click", e => { if(e.target === box) box.close(); }); box.addEventListener("close", () => box.remove());
+  document.body.appendChild(box); box.showModal(); area.focus();
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.say[data-topic]"), p = e.target.closest("button.pass[data-id]");
+  if(b){ if(COMMENT_API) openForm(b); else openSay(b.dataset.topic, b.dataset.ph); }
+  if(p){
+    const url = `${location.origin}${location.pathname}?lang=${LANG}#t-${p.dataset.id}`, t = T();
+    if(navigator.share && matchMedia("(pointer: coarse)").matches){ try{ await navigator.share({title:p.dataset.topic, url}); }catch(err){} return; }
+    await toClip(`${p.dataset.topic} ${url}`); p.textContent = t.shared; clearTimeout(p._t); p._t = setTimeout(() => p.textContent = T().share, 1800);
+  }
+});
+
 /* 手绘笔触（rough.js 式）：固定随机种子，每次渲染一模一样 */
 function seeded(seed){ let v = seed; return () => (v = v * 16807 % 2147483647) / 2147483647; }
 function sketchLine(a, b, rand, bow){
@@ -961,86 +890,6 @@ function hachure(pts, gap, deg, rand){
   }
   return d;
 }
-function radarSVG(t){
-  const f = v => v.toFixed(1);
-  const ptsOf = ks => ks.map((k, i) => rpt(i, k));
-  const poly = ks => ptsOf(ks).map(q => q.map(f).join(",")).join(" ");
-  const ring = k => poly([k, k, k, k, k]);
-  const rand = seeded(20261201);
-  const ai = ptsOf(RADAR.ai);
-  // 外框和 AI PM 轮廓各描两遍，像铅笔来回勾了一下
-  const outline = (P, bow) => [0, 1].map(() => P.map((q, i) => sketchLine(q, P[(i + 1) % P.length], rand, bow)).join("")).join("");
-  const axes = [0,1,2,3,4].map(i => { const [x, y] = rpt(i, 1);
-    return `<line class="axis" data-i="${i}" x1="${RV.cx}" y1="${RV.cy}" x2="${f(x)}" y2="${f(y)}"/>`; }).join("");
-  const labs = t.radarAxes.map((ax, i) => {
-    let [x, y] = rpt(i, 1.2), anchor = "middle";
-    if(i === 1 || i === 4){ [x, y] = rpt(i, 1.1); y += 5; anchor = i === 1 ? "start" : "end"; }
-    if(i === 0) y -= 2;
-    if(i === 2 || i === 3) y += 14;
-    return `<text class="lab" data-i="${i}" x="${f(x)}" y="${f(y)}" text-anchor="${anchor}">${esc(ax.k)}</text>`;
-  }).join("");
-  const dots = (ks, cls, r) => ks.map((k, i) => { const [x, y] = rpt(i, k);
-    return `<circle class="${cls}" data-i="${i}" cx="${f(x)}" cy="${f(y)}" r="${r}"/>`; }).join("");
-  return `<svg class="radar-svg" viewBox="0 0 ${RV.w} ${RV.h}" role="img" aria-label="${esc(t.radarAlt)}">
-    <polygon class="grid" points="${ring(.66)}"/>
-    <polygon class="grid" points="${ring(.33)}"/>
-    ${axes}
-    <path class="grid-outer" d="${outline(ptsOf([1,1,1,1,1]), 1.2)}"/>
-    <polygon class="area-tint" points="${poly(RADAR.ai)}"/>
-    <path class="hatch" d="${hachure(ai, 6.5, -42, rand)}"/>
-    <polygon class="line-gen" points="${poly(RADAR.gen)}"/>
-    <path class="line-ai" d="${outline(ai, 2.2)}"/>
-    ${dots(RADAR.gen, "pt-gen", 3.4)}${dots(RADAR.ai, "pt-ai", 3.8)}
-    ${labs}
-  </svg>`;
-}
-/* 鼠标靠近哪一维（按角度取最近的轴），就高亮那一维并在图右侧弹出气泡 */
-function bindRadar(t){
-  const fig = document.querySelector(".radar");
-  const about = document.getElementById("about");
-  const old = document.querySelector(".rd-bubble");
-  if(old) old.remove();
-  if(!fig || !about) return;
-  const svg = fig.querySelector("svg");
-  const bub = document.createElement("div");
-  bub.className = "rd-bubble";
-  bub.setAttribute("role", "tooltip");
-  about.appendChild(bub);
-  let cur = -1, hideT = 0;
-  const set = i => {
-    if(i === cur) return;
-    cur = i;
-    fig.querySelectorAll("[data-i]").forEach(el => el.classList.toggle("act", +el.dataset.i === i));
-    if(i < 0){ bub.classList.remove("show"); return; }
-    const ax = t.radarAxes[i];
-    const lks = (ax.links || []).filter(l => PUB.some(p => p.file === l.post));
-    bub.innerHTML = `<b>${esc(ax.k)}</b><p>${esc(ax.d)}</p>` + (lks.length ? `<div class="lk">${lks.map(l =>
-      `<a href="?post=${l.post}&lang=${LANG}">${esc(l.title)} →</a>`).join("")}</div>` : "");
-    const sr = svg.getBoundingClientRect(), ar = about.getBoundingClientRect();
-    const sc = sr.width / RV.w, vy = rpt(i, 1)[1];
-    const anchorY = sr.top - ar.top + vy * sc;
-    const top = Math.max(sr.top - ar.top - 10, anchorY - 26);
-    bub.style.left = (sr.right - ar.left + 16) + "px";
-    bub.style.top = top + "px";
-    bub.style.setProperty("--tail", (anchorY - top - 6) + "px");
-    bub.classList.add("show");
-  };
-  const pick = e => {
-    const r = svg.getBoundingClientRect(), k = RV.w / r.width;
-    const x = (e.clientX - r.left) * k - RV.cx, y = (e.clientY - r.top) * k - RV.cy;
-    if(Math.hypot(x, y) > RV.r * 1.7) return;
-    let a = Math.atan2(y, x) + Math.PI / 2;
-    if(a < 0) a += 2 * Math.PI;
-    set(Math.round(a / (2 * Math.PI / 5)) % 5);
-  };
-  const later = () => { clearTimeout(hideT); hideT = setTimeout(() => set(-1), 260); };
-  fig.addEventListener("pointermove", e => { clearTimeout(hideT); pick(e); });
-  fig.addEventListener("pointerdown", e => { clearTimeout(hideT); pick(e); });
-  fig.addEventListener("pointerleave", later);
-  bub.addEventListener("pointerenter", () => clearTimeout(hideT));
-  bub.addEventListener("pointerleave", later);
-}
-
 /* 回到顶部：滚过一屏后出现，外圈是阅读进度 */
 function renderToTop(){
   let b = document.querySelector(".totop");
@@ -1191,7 +1040,7 @@ function bindGlobalMotion(){
     cv.style.width = W + "px"; cv.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const gap = 26;
-    const pad = W <= 640 ? 20 : 28, lane = Math.min(760, W - 2 * pad);
+    const pad = W <= 640 ? 20 : 28, lane = Math.min(params.get("post") ? 760 : 1000, W - 2 * pad);
     const cx = W / 2, half = lane / 2 + 40;   // 版心两侧再留 40px 纯净边
     dots = [];
     for(let y = gap / 2; y < H; y += gap){
